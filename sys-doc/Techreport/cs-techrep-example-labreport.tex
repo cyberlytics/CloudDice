@@ -5,6 +5,7 @@
 \addbibresource{embedded.bib}       % its content is declared below, embedded within this tex-file
 \addbibresource{webdev_commons.bib} % includes REST, React, Angular, Vue, Svelte, Docker, AWS-*, Socket.IO, and many more!
 \addbibresource{cpn_all_all.bib}    % includes all previous CyberLytics@OTH-AW technical reports
+\addbibresource{bibliography.bib}    % includes all previous CyberLytics@OTH-AW technical reports
 
 % ======================================================================
 % EDIT THESE:
@@ -13,7 +14,7 @@
 \cstechrepAuthorListBib{Lukas Rupp and Franziska Rubenbauer and Christoph P. Neumann}
 
 % Capitalization: https://capitalizemytitle.com/style/Chicago/
-\cstechrepTitleTex{CloudDice: Kniffel Arena: Eine Cloud-Anwendung für das bekannte Würfelspiel Kniffel mit der Möglichkeit zum Multiplayer}
+\cstechrepTitleTex{CloudDice - Kniffel Arena: Eine Cloud-Anwendung für das bekannte Würfelspiel Kniffel mit der Möglichkeit zum Multiplayer}
  % IF you need manual linebreaks in the titel, then clone the title without linebreaks for BibTeX:
 \cstechrepTitleBib{{\cstechrepTitleTex}}
 
@@ -51,45 +52,6 @@
 \end{filecontents*}
 
 % ======================================================================
-% EDIT THIS:
-
-\begin{filecontents}[overwrite]{embedded.bib}
-@online{ieee2015howto,
-    author = {Michael Shell},
-    title = {How to Use the {IEEEtran} \LaTeX\ Class},
-    url = {http://mirrors.ctan.org/macros/latex/contrib/IEEEtran/IEEEtran_HOWTO.pdf},
-    year = {2015}
-}
-@online{ieee2018formattingrules,
-    author = {{IEEE}},
-    title = {Conference Template and Formatting Specifications},
-    url = {https://www.ieee.org/content/dam/ieee-org/ieee/web/org/conferences/Conference-template-A4.doc},
-    year = {2018}
-}
-@online{iaria2014formattingrules,
-    author = {{IARIA}},
-    title = {Formatting Rules},
-    url = {http://www.iaria.org/formatting.doc},
-    year = {2014}
-}
-@online{iaria2009editorialrules,
-    _author = {Cosmin Dini},
-    author = {{IARIA}},
-    title = {Editorial Rules},
-    url = {https://www.iaria.org/editorialrules.html},
-    year = {2009}
-}
-@online{languagetool,
-    author = {{LanguageTooler GmbH}},
-    title  = {{LangueTool}},
-    url    = {https://languagetool.org/overleaf}
-}
-@online{overleaf,
-    author = {{Digital Science UK Limited}},
-    title  = {{Overleaf}},
-    url    = {https://www.overleaf.com}
-}
-\end{filecontents}
 
 \usepackage{fontawesome} % i.a., \faWarning{}
 \usepackage{relsize}     % i.a., \textsmaller{...}
@@ -118,104 +80,126 @@
 \maketitle
 
 \begin{abstract}
-\lipsum[1][3-10]
-\{The abstract does neither mention a teaching module nor a team/project,
-it is a summary of the content of the technical report, thus, the objectives and architecture.\}
+    CloudDice ist eine cloud-basierte Webanwendung, die es dem Benutzer erlaubt das klassische Würfelspiel Kniffel online zu spielen. Kniffel oder auch Yahtzee genannt, wird mit fünf Würfeln, einem Würfelbecher und einem speziellen Spielblock gespielt. Das Spiel-Design orientiert sich am Original Pen and Paper/Brettspiel mit modernen Elementen. Das Hauptaugenmerkt der Anwendung liegt auf der Containerisierung, bzw. der Bereitstellung in der Cloud. Die Anwendung soll es ermöglichen, dass mehrere Spieler gleichzeitig in einer Lobby spielen können.
 \end{abstract}
 
 % A list of IEEE Computer Society appoved keywords can be obtained at
 % http://www.computer.org/mc/keywords/keywords.htm
-\begin{IEEEkeywords}
-template; lorem ipsum.
-\end{IEEEkeywords}
+%\begin{IEEEkeywords}
+%template; lorem ipsum.
+%\end{IEEEkeywords}
 
-\section{Einleitung \textbar{} Functional Requirements \textbar{} Problem Statement}
+\section{Einleitung}
 
-CloudDice: Kniffel Arena ist eine Web-Version des Spiels "Kniffel".
-Hierbei können 2-X Spieler gegeneinander Kniffel spielen. 
-Das Spiel-Design orientiert sich am Original Pen and Paper/Brettspiel 
-mit modernen Elementen.
+CloudDice ist eine cloud-basierte Webanwendung, die es dem Benutzer erlaubt das klassische Würfelspiel Kniffel online zu spielen. Kniffel oder auch Yahtzee genannt, wird mit fünf Würfeln, einem Würfelbecher und einem speziellen Spielblock gespielt. Das Spiel-Design orientiert sich am Original Pen and Paper/Brettspiel mit modernen Elementen. 
 Das Hauptaugenmerkt der Anwendung liegt auf der Containerisierung, bzw.
-der Bereitstellung in der Cloud.
+der Bereitstellung in der Cloud. Die Anwendung soll es ermöglichen, dass mehrere Spieler gleichzeitig in einer Lobby spielen können. 
+
+\section{Spielregeln}
+Kniffel ist ein rundenbasiertes Würfelspiel, indem es darum geht, bestimmte Kombinationen von Augenzahlen zu würfeln. Jeder Spieler hat pro Runde drei Würfe und kann dabei bestimmte Würfel behalten und andere erneut werfen. Nach dem dritten Wurf muss der Spieler eine Kombination in seinem Wertungsblatt eintragen. Ziel ist es, möglichst viele Punkte durch Kombinationen wie "Fünferpasch", "Full House" oder "Große Straße" zu sammeln. Der Spieler mit den meisten Punkten nach 13 Runden gewinnt.
+
+Jeder Spieler bekommt ein eigenes Wertungsblatt. In Papierform sieht es z.B. wie in Abb. \ref{fig:Kniffel-Spielblock} aus. Das Wertungsblatt ist zwei Teile aufgeteilt: Im oberen Teil wird die Anzahl an gleichen Augenzahlen von Einsern bis Sechsern eingetragen. Wenn die Summe des oberen Teils mindestens 63 Punkte (beispielsweise für jedes Feld drei Würfel) beträgt, wird ein Bonus von 35 Punkten gewährt. Im unteren Teil des Blocks werden die speziellen Kombinationen, wie z.B. "Full House oder "Große Straße", eingetragen.
+
+Die Kombinationen und die Punktevergabe des oberen Teils ist wie folgt: \\
+\textbf{Einser bis Sechser:} Die Summe aller Einser, Zweier, Dreier, Vierer, Fünfer oder Sechser wird eingetragen. Zum Beispiel, wenn drei Fünfen liegen, werden 15 Punkte eingetragen. \\
+
+Die Kombinationen und die Punktevergabe des unteren Teils ist wie folgt: \\
+\textbf{Dreierpasch:} Die Summe aller Würfel wird eingetragen, wenn mindestens drei Würfel die gleiche Augenzahl haben.\\
+\textbf{Viererpasch:} Ähnlich wie beim Dreierpasch, aber hier müssen mindestens vier Würfel die gleiche Augenzahl haben. \\
+\textbf{Full House:} 25 Punkte, wenn drei Würfel die gleiche Augenzahl haben und die anderen beiden auch die gleiche Augenzahl (also ein Drilling und ein Zweierpasch).\\
+\textbf{Kleine Straße:} 30 Punkte, wenn mindestens vier aufeinanderfolgende Augenzahlen gewürfelt werden.\\
+\textbf{Große Straße:} 40 Punkte, wenn alle fünf Würfel aufeinanderfolgende Augenzahlen zeigen. \\
+\textbf{Kniffel:} 50 Punkte, wenn alle fünf Würfel die gleiche Augenzahl haben.\\
+\textbf{Chance:} Die Summe aller Würfel wird eingetragen und kann für beliebige Kombinationen genutzt werden, wenn keine anderen passenden Kombinationen mehr übrig sind. \\
 
 
-\section{Verwandte Arbeiten \textbar{} State of the Art \textbar{} Methods \textbar{} Data Acquisition}
-https://onlinespiele.schmidtspiele.de/?/home
-facebook.login oder singleplayer
-
-https://www.spielaffe.de/Spiel/Yatzy-5-Wuerfel-spiele-affe
-https://www.silvergames.com/de/yatzy
-kacke, kein online
-
-https://www.playok.com/de/kniffel/
-schlechtes design
-
-https://www.wuerfeln.org/Spiel/
-actually gut, aber singleplayer und login nötig
-
-\section{Anforderungen - User Stories} % \textbar{} \textquote{Architekturziele}}
-A. Lobby öffnen
-     Ich als Spieler möchte durch einen Klick eine Lobby
-     öffnen, weil ich mit Freunden zusammen spielen können will.
-     Akzeptanzkriterien: Button "Lobby öffnen" öffnet eine Lobby
-                 welche konfiguriert werden kann.
- B. Freunde über Link oder Freundescode einladen
-
-    C. Darstellung des Rundenergebnis
-
-    D. Darstellung des Spielfeldes und der Würfel (mit Animation vielleicht)
-
-    E. Automatischer Würfel bei inaktivität
-
-    F. Nach Abschluss der Runde nochmal spielen
-
-    G. Chat und eigene Namensgebung
-
-    H. Dockerisierung, vllt. auch Anmeldung für Highscore
-
-\section{Technologiekonzept} % of FancyName \textbar{} Results \textbar{} Structural Design \textbar{}  \textquote{Bausteinsicht}}
-
-Docker, Angular, MongoDB?, Express?, Node.js
- MEAN oder MERN
-
-%\subsection{Technology Stack \textbar{} Overall System} %\textbar{} \textquote{Gesamtsystem}}
+Nachdem eine Kombination eingetragen wurde, ist sie für den Rest des Spiels gesperrt und kann nicht mehr genutzt werden. Das Ziel ist es, möglichst viele Punkte zu sammeln, indem man die Kombinationen auswählt, die am besten zu den gewürfelten Augenzahlen passen.
 
 
-%\subsection{Presentation Tier \textbar{} Frontend}
 
 
-%\subsection{Application Tier \textbar{} Backend \textbar{} \textquote{Anwendungskern}}
+\section{Verwandte Arbeiten}
+Folgende Webseiten bieten eine Online-Version von Kniffel. Jedoch weisen diese einige Verbesserungsmöglichkeiten auf. Entweder weisen diese einen Login auf \cite{oertlin_wurfeln_nodate}, der zum Teil auch nur über einen Facebook-Account möglich ist \cite{schmidtspiele_kniffel_nodate}, bieten nur Singleplayer an \cite{spielaffe_yatzy_2024,silvergames_yatzy_nodate} oder weisen eine schlechte Benutzeroberfläche auf \cite{playok_playok_nodate}. CloudDice soll diese Mängel beheben und eine moderne, benutzerfreundliche Version von Kniffel anbieten.
 
-%\subsection{Data Tier \textbar{} Persistence}
+\section{Anforderungen}
+Die Anforderungen werden in Form von Userstories mit Akzeptanzkriterien definiert. Die MUSS-Anforderungen definieren das MVP (Minimum Viable Product) und die SOLL-Anforderungen sind optionale Features, die nach dem MVP implementiert werden können. Die KANN-Anforderungen definieren mögliche Erweiterungen der Anwendung, die je nach Zeit und Ressourcen implementiert werden können.
 
-%\subsection{Optional: Infrastructure and Deployment \textbar{} Distribution Perspective \textbar{} \textquote{Verteilungssicht}}
+\subsection{MUSS-Anforderungen}
+\begin{enumerate}
+    \item Lobby erstellen \\
+    \textit{Ich als Spieler möchte durch einen Klick eine Lobby erstellen, um Freunden zusammen spielen zu können.} \\
+    \textbf{Akzeptanzkriterien:} Button "Lobby erstellen" öffnet eine Lobby, welche konfiguriert werden kann. \\
+    
+    \item Lobbybeitritt über Lobbycode \\
+    \textit{Ich als Spieler möchte die Möglichkeit haben meine Freunde in meine Lobby über einen Lobbycode einzuladen, damit ich nicht alleine spielen muss.}\\
+    \textbf{Akzeptanzkriterien:} Spieler können über einen Lobbycode einer Lobby beitreten. \\
+
+    \item Darstellung des Spielfeldes \\
+    \textit{Ich als Spieler möchte ein übersichtliches Spielfeld sehen, um ein gutes Spielerlebnis zu haben.} \\
+    \textbf{Akzeptanzkriterien:} Das Spielfeld wird klar und deutlich angezeigt, die Würfel werden geworfen und zeigen die Ergebnisse anschaulich an. \\
+
+    \item Würfeln und Kombinationen auswählen \\
+    \textit{Ich als Spieler möchte die Möglichkeit haben, die Würfel zu werfen und Kombinationen auszuwählen, um die Runde zu beenden.} \\
+    \textbf{Akzeptanzkriterien:} Spieler können die Würfel werfen und auswählen welche Würfel er behalten möchte. Danach kann er mit den restlichen Würfeln erneut würfeln. Nach drei Würfen muss er entscheiden, für welchen Bewertungspunkt die Augenzahl eingetragen werden soll. \\
+
+    \item Darstellung des Spielergebnises \\
+    \textit{Ich als Spieler möchte nach Abschluss eines Spiels das Ergebnis übersichtlich dargestellt bekommen, damit ich meinen Fortschritt verfolgen kann.} \\
+    \textbf{Akzeptanzkriterien:} Nach einem Spiel wird das Endergebnis mit Punktzahl und Platzierung angezeigt.
+\end{enumerate}
+
+\subsection{SOLL-Anforderungen}  
+\begin{enumerate}
+    \item Nach Abschluss eines Spiels nochmal spielen \\
+    \textit{Ich als Spieler möchte die Möglichkeit haben, nach Abschluss eines Spiels ein weiteres Spiel mit denselben Einstellungen zu starten.} \\
+    \textbf{Akzeptanzkriterien:} Am Ende eines Spiels wird dem Spieler die Option angeboten, ein weiteres Spiel mit den aktuellen Einstellungen zu starten. \\
+    \item Eigene Namensgebung \\
+    \textit{Ich als Spieler möchte meinen eigenen Namen festlegen können, um im Spiel identifizierbar zu sein.} \\
+    \textbf{Akzeptanzkriterien:} Jeder Spiel soll sich selbst einen Namen geben können, der im Spiel angezeigt wird.
+\end{enumerate}
+
+\subsection{KANN-Anforderungen}
+\begin{enumerate}
+    \item Automatisch Würfeln bei Inaktivität \\
+    \textit{Ich als Spieler möchte, dass das Spiel automatisch für meinen Mitspieler würfelt, wenn dieser für eine bestimmte Zeit inaktiv war, um den Spielfluss aufrechtzuerhalten.} \\
+    \textbf{Akzeptanzkriterien:} Nach einer definierten Inaktivitätszeit wird automatisch gewürfelt, ohne dass der Spieler manuell eingreifen muss. \\
+    \item Animierter Würfelvorgang \\
+    \textit{Ich als Spieler möchte einen Würfelanimation sehen, um ein gutes Spielerlebnis zu haben.} \\
+    \textbf{Akzeptanzkriterien:} Das Spiel beinhaltet eine Würfelanimation, um das Würfeln zu veranschaulichen.
+    \item Chat \\
+    \textit{Ich als Spieler möchte mit meinen Mitspielern kommunizieren können.} \\
+    \textbf{Akzeptanzkriterien:} Das Spiel enthält eine Chatfunktion, um mit anderen Spielern zu interagieren.
+\end{enumerate}
+
+
+\section{Technologiekonzept von CloudDice}
+%TODO: Datenbank ein MUSS?????
+
+\subsection{Frontend - React}
+Das Frontend wird mit React entwickelt. React ist eine JavaScript-Bibliothek, die es ermöglicht, Benutzeroberflächen zu erstellen. Damit soll das Spielfeld und die Benutzeroberfläche für den Spieler erstellt werden.
+
+\subsection{Backend - Express.js}
+Für das Backend wird Express.js verwendet. Express.js ist ein Web-Framework für Node.js, das es ermöglicht, Server zu erstellen. Damit wird die Kommunikation zwischen Frontend und Backend realisiert.
+
+\subsection{Deployment - AWS und Docker}
+Die Anwendung wird in der Cloud bereitgestellt. Dafür wird AWS (Amazon Web Services) verwendet. Die Anwendung wird in Docker-Containern bereitgestellt, um eine einfache Skalierbarkeit zu ermöglichen.
+
+\subsection{Bei Bedarf: Datenbank - MongoDB}
+Falls nötig, wird eine MongoDB-Datenbank verwendet, um die Spielerdaten zu speichern.
 
 
 \section{Methoden} % \textbar{} Evaluation \textbar{} \\ Lessons Learned \textbar{} Impediments}
-Hauptfokus liegt auf containeriesierung für einfache skalierbarkeit
+Der Hauptfokus bei der Anwendungsentwicklung liegt auf der  Containeriesierung. Mit einem Docker-Container lässt sich eine einfache Skalierbarkeit in der Cloud gewährleisten.
 
 
-\section{Conclusion and Future Work \textbar{} \\ \textquote{Fazit und Ausblick}}
-\lipsum[7]
+%\section{Conclusion and Future Work \textbar{} \\ \textquote{Fazit und Ausblick}}
 
-%%% Previous TechReps
-\nocite{ModA-TR-2023SS-WAE-TeamWeiss-Neunerln}
-\nocite{ModA-TR-2023SS-BDCC-TeamRot-CompVisPipeline}
-\nocite{ModA-TR-2023SS-BDCC-TeamBlau-NauticalNonsense}
-\nocite{ModA-TR-2023SS-BCN-TeamGruen-TorpedoTactics}
-\nocite{ModA-TR-2023SS-BCN-TeamCyan-Stockbird}
-\nocite{ModA-TR-2023SS-BCN-TeamBlau-FancyChess}
-\nocite{ModA-TR-2023WS-SWT-TeamRot-SGDb}
-\nocite{ModA-TR-2023WS-SWT-TeamGruen-OPCUANetzwerk}
-\nocite{ModA-TR-2022SS-WAE-TeamWeiss-WoIstMeinGeld}
-\nocite{ModA-TR-2022SS-BDCC-TeamWeiss-TwitterDash}
-\nocite{ModA-TR-2022SS-BDCC-TeamRot-Reddiment}
-\nocite{ModA-TR-2022SS-BDCC-TeamGruen-ExplosionGuy}
-\nocite{ModA-TR-2022SS-BDCC-TeamCyan-OTHWiki}
-\nocite{ModA-TR-2022WS-SWT-TeamGruen-Graphvio}
-\nocite{ModA-TR-2021SS-WAE-TeamWeiss-CovidDashboard}
-\nocite{ModA-TR-2021SS-WAE-TeamRot-FireForceDefense}
-\nocite{ModA-TR-2021SS-WAE-TeamGruen-MedPlanner}
+\section*{Anhang}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.45\textwidth]{kniffel_thumbnail.png}
+    \caption[Kniffel Spielblock]{Kniffel Spieleblock zur Veranschaulichung des Punktesystems \cite{kniffel_spielblock_2024}}
+    \label{fig:Kniffel-Spielblock}
+  \end{figure}
 
 % ======== References =========
 \sloppy

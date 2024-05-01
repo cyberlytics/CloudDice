@@ -1,15 +1,16 @@
 # Fdb version 4
-["biber cs-techrep-example-labreport"] 1714251348 "cs-techrep-example-labreport.bcf" "cs-techrep-example-labreport.bbl" "cs-techrep-example-labreport" 1714251417 0
+["biber cs-techrep-example-labreport"] 1714557378 "cs-techrep-example-labreport.bcf" "cs-techrep-example-labreport.bbl" "cs-techrep-example-labreport" 1714558057 0
+  "./bibliography.bib" 1714553686 2328 ba175cb04e6086271a48735d96c2f0d0 ""
   "./cpn_all_all.bib" 1714229167 29777 87db841eaf28fb0397017c70423954f7 ""
-  "./embedded.bib" 1714251404 1227 73ed0abd4cd7f975fb74dea6a65f63c2 ""
-  "./selfref.bib" 1714251404 370 950ca5235381fa5c42fef217520bc9fb ""
+  "./embedded.bib" 1714553282 1227 d0d8401cbadf5a4f968ba67c21cdbaef ""
+  "./selfref.bib" 1714558046 370 950ca5235381fa5c42fef217520bc9fb ""
   "./webdev_commons.bib" 1714229168 12954 589338fa60120c82d51c58bebea25762 ""
-  "cs-techrep-example-labreport.bcf" 1714251410 109450 e2fc85d8a3b00b26a64c8d151f3f65f2 "pdflatex"
+  "cs-techrep-example-labreport.bcf" 1714558051 108275 d9314db8b0d9033588abbefb794d5b7e "pdflatex"
   (generated)
   "cs-techrep-example-labreport.bbl"
   "cs-techrep-example-labreport.blg"
   (rewritten before read)
-["pdflatex"] 1714251393 "c:/Users/franz/OneDrive/Dokumente/Master/Cloud Computing Technologies/cs-techrep-latex-template/cs-techrep-example-labreport.tex" "cs-techrep-example-labreport.pdf" "cs-techrep-example-labreport" 1714251417 0
+["pdflatex"] 1714558040 "c:/Users/franz/OneDrive/Dokumente/GitHub/cct-2024ss-teamgruen-clouddice/sys-doc/Techreport/cs-techrep-example-labreport.tex" "cs-techrep-example-labreport.pdf" "cs-techrep-example-labreport" 1714558057 0
   "C:/Users/franz/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1714229419 103851 d62295eb56811db1ae9b245809503c9c ""
   "C:/Users/franz/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1697461260 24175185 5c7e4cfd428eb4eb900fcec64b4e3302 ""
   "C:/Users/franz/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc" 1458473887 4993 80dc9bab7f31fb78a000ccfed0e27cab ""
@@ -66,6 +67,7 @@
   "C:/Users/franz/AppData/Local/Programs/MiKTeX/tex/generic/atbegshi/atbegshi.sty" 1575571100 24708 5584a51a7101caf7e6bbf1fc27d8f7b1 ""
   "C:/Users/franz/AppData/Local/Programs/MiKTeX/tex/generic/babel/babel.sty" 1696003893 148153 9c54923e1dc8a9549df289a28e494974 ""
   "C:/Users/franz/AppData/Local/Programs/MiKTeX/tex/generic/babel/locale/de/babel-de.ini" 1696003895 4096 fa1802f91144b2c083d61dddf097a6d2 ""
+  "C:/Users/franz/AppData/Local/Programs/MiKTeX/tex/generic/babel/locale/de/babel-german.tex" 1696003895 699 565e921a0b7b8366adf163b0ecc00e44 ""
   "C:/Users/franz/AppData/Local/Programs/MiKTeX/tex/generic/babel/locale/de/babel-ngerman.tex" 1696003895 336 b80d4d282e518e78a8b5f9cc543e7f94 ""
   "C:/Users/franz/AppData/Local/Programs/MiKTeX/tex/generic/babel/locale/en/babel-en.ini" 1696003896 3966 caeee5a9e5771d4446aa1ca9015ba1b2 ""
   "C:/Users/franz/AppData/Local/Programs/MiKTeX/tex/generic/babel/locale/en/babel-english.tex" 1696003896 336 ed676b5e7dfd862bc78d634f6a973f37 ""
@@ -303,17 +305,17 @@
   "C:/Users/franz/AppData/Local/Programs/MiKTeX/tex/latex/xstring/xstring.sty" 1693735632 123 a302f2c651a95033260db60e51527ae8 ""
   "C:/Users/franz/AppData/Local/Programs/MiKTeX/tex/latex/zref/zref-base.sty" 1695383086 20785 f7d1133a287929598a897c93f8f4c44b ""
   "C:/Users/franz/AppData/Local/Programs/MiKTeX/tex/latex/zref/zref-savepos.sty" 1695383086 3611 780ba3c0645b9c6ffca0e5cd73ef2bfd ""
-  "c:/Users/franz/OneDrive/Dokumente/Master/Cloud Computing Technologies/cs-techrep-latex-template/cs-techrep-example-labreport.tex" 1714251325 8353 dbafba8ab6f01924eaf3a58d61016d33 ""
-  "cs-techrep-example-labreport.aux" 1714251409 7555 43f5f54ef02d0c47cca282bf2ec6396c "pdflatex"
-  "cs-techrep-example-labreport.bbl" 1714251356 52243 93c4a44284b4b02af8d2520040e0f4ff "biber cs-techrep-example-labreport"
-  "cs-techrep-example-labreport.out" 1714251410 518 8ec1c117dbe970504d1b891359eabd71 "pdflatex"
-  "cs-techrep-example-labreport.run.xml" 1714251410 2641 4e944ae4d6dac8e14e1e649ad629748c "pdflatex"
-  "cs-techrep-example-labreport.tex" 1714251325 8353 dbafba8ab6f01924eaf3a58d61016d33 ""
-  "cs-techrep-example-labreport.upa" 1714251408 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "cs-techrep-example-labreport.upb" 1714251409 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "c:/Users/franz/OneDrive/Dokumente/GitHub/cct-2024ss-teamgruen-clouddice/sys-doc/Techreport/cs-techrep-example-labreport.tex" 1714558038 13490 8ae33aeea0e12512828329811a8a7cb1 ""
+  "cs-techrep-example-labreport.aux" 1714558051 4740 19f024611e30d9db019de2e2973cdbbd "pdflatex"
+  "cs-techrep-example-labreport.bbl" 1714557385 9452 933915889bbcb51a3309fa168000b215 "biber cs-techrep-example-labreport"
+  "cs-techrep-example-labreport.out" 1714558051 842 541164e48e2ddb7b52a0cf9b8b1d0e94 "pdflatex"
+  "cs-techrep-example-labreport.run.xml" 1714558051 2677 aaeab321966808a9df56774815158744 "pdflatex"
+  "cs-techrep-example-labreport.tex" 1714558038 13490 8ae33aeea0e12512828329811a8a7cb1 ""
+  "cs-techrep-example-labreport.upa" 1714558050 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "cs-techrep-example-labreport.upb" 1714558051 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
   "cs-techrep.cls" 1714229168 17884 cbea46a61f02387932e56dda8d37f065 ""
-  "embedded.bib" 1714251404 1227 73ed0abd4cd7f975fb74dea6a65f63c2 "pdflatex"
-  "selfref.bib" 1714251404 370 950ca5235381fa5c42fef217520bc9fb "pdflatex"
+  "kniffel_thumbnail.png" 1714551349 43565 1b04158d93348ebcefdbf26b7b079246 ""
+  "selfref.bib" 1714558046 370 950ca5235381fa5c42fef217520bc9fb "pdflatex"
   (generated)
   "cs-techrep-example-labreport.aux"
   "cs-techrep-example-labreport.bcf"
@@ -323,7 +325,6 @@
   "cs-techrep-example-labreport.run.xml"
   "cs-techrep-example-labreport.upa"
   "cs-techrep-example-labreport.upb"
-  "embedded.bib"
   "selfref.bib"
   (rewritten before read)
   "cs-techrep-example-labreport.upa"

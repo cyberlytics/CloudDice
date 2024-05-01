@@ -41,7 +41,7 @@
   >
 ]>
 <requests version="1.0">
-  <internal package="biblatex" priority="9" active="0">
+  <internal package="biblatex" priority="9" active="1">
     <generic>latex</generic>
     <provides type="dynamic">
       <file>cs-techrep-example-labreport.bcf</file>
@@ -85,6 +85,7 @@
       <file>embedded.bib</file>
       <file>webdev_commons.bib</file>
       <file>cpn_all_all.bib</file>
+      <file>bibliography.bib</file>
     </requires>
   </external>
 </requests>
