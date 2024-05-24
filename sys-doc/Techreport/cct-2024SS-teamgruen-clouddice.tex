@@ -14,7 +14,7 @@
 \cstechrepAuthorListBib{Lukas Rupp and Franziska Rubenbauer and Christoph P. Neumann}
 
 % Capitalization: https://capitalizemytitle.com/style/Chicago/
-\cstechrepTitleTex{CloudDice - Kniffel Arena: Eine Cloud-Anwendung für das bekannte Würfelspiel Kniffel mit der Möglichkeit zum Multiplayer}
+\cstechrepTitleTex{CloudDice: Cloud-Mehrspieleranwendung des Würfelspiel Kniffel}
  % IF you need manual linebreaks in the titel, then clone the title without linebreaks for BibTeX:
 \cstechrepTitleBib{{\cstechrepTitleTex}}
 
@@ -96,9 +96,9 @@ Das Hauptaugenmerkt der Anwendung liegt auf der Containerisierung, bzw.
 der Bereitstellung in der Cloud. Die Anwendung soll es ermöglichen, dass mehrere Spieler gleichzeitig in einer Lobby spielen können. 
 
 \section{Spielregeln}
-Kniffel ist ein rundenbasiertes Würfelspiel, indem es darum geht, bestimmte Kombinationen von Augenzahlen zu würfeln. Jeder Spieler hat pro Runde drei Würfe und kann dabei bestimmte Würfel behalten und andere erneut werfen. Nach dem dritten Wurf muss der Spieler eine Kombination in seinem Wertungsblatt eintragen. Ziel ist es, möglichst viele Punkte durch Kombinationen wie "Fünferpasch", "Full House" oder "Große Straße" zu sammeln. Der Spieler mit den meisten Punkten nach 13 Runden gewinnt.
+Kniffel ist ein rundenbasiertes Würfelspiel, indem es darum geht, bestimmte Kombinationen von Augenzahlen zu würfeln. Jeder Spieler hat pro Runde drei Würfe und kann dabei bestimmte Würfel behalten und andere erneut werfen. Nach dem dritten Wurf muss der Spieler eine Kombination in seinem Wertungsblatt eintragen. Ziel ist es, möglichst viele Punkte durch Kombinationen wie Fünferpasch, Full House oder Große Straße zu sammeln. Der Spieler mit den meisten Punkten nach 13 Runden gewinnt.
 
-Jeder Spieler bekommt ein eigenes Wertungsblatt. In Papierform sieht es z.B. wie in Abb. \ref{fig:Kniffel-Spielblock} aus. Das Wertungsblatt ist zwei Teile aufgeteilt: Im oberen Teil wird die Anzahl an gleichen Augenzahlen von Einsern bis Sechsern eingetragen. Wenn die Summe des oberen Teils mindestens 63 Punkte (beispielsweise für jedes Feld drei Würfel) beträgt, wird ein Bonus von 35 Punkten gewährt. Im unteren Teil des Blocks werden die speziellen Kombinationen, wie z.B. "Full House oder "Große Straße", eingetragen.
+Jeder Spieler bekommt ein eigenes Wertungsblatt. In Papierform sieht es z.B. wie in Abb. \ref{fig:Kniffel-Spielblock} aus. Das Wertungsblatt ist zwei Teile aufgeteilt: Im oberen Teil wird die Anzahl an gleichen Augenzahlen von Einsern bis Sechsern eingetragen. Wenn die Summe des oberen Teils mindestens 63 Punkte (beispielsweise für jedes Feld drei Würfel) beträgt, wird ein Bonus von 35 Punkten gewährt. Im unteren Teil des Blocks werden die speziellen Kombinationen, wie z.B. Full House oder Große Straße, eingetragen.
 
 Die Kombinationen und die Punktevergabe des oberen Teils ist wie folgt: \\
 \textbf{Einser bis Sechser:} Die Summe aller Einser, Zweier, Dreier, Vierer, Fünfer oder Sechser wird eingetragen. Zum Beispiel, wenn drei Fünfen liegen, werden 15 Punkte eingetragen. \\
@@ -123,12 +123,13 @@ Folgende Webseiten bieten eine Online-Version von Kniffel. Jedoch weisen diese e
 
 \section{Anforderungen}
 Die Anforderungen werden in Form von Userstories mit Akzeptanzkriterien definiert. Die MUSS-Anforderungen definieren das MVP (Minimum Viable Product) und die SOLL-Anforderungen sind optionale Features, die nach dem MVP implementiert werden können. Die KANN-Anforderungen definieren mögliche Erweiterungen der Anwendung, die je nach Zeit und Ressourcen implementiert werden können.
+%Muss viel genauer werden -> Testbarkeit in Akzeptanzkriterien nicht vergessen
 
 \subsection{MUSS-Anforderungen}
 \begin{enumerate}
     \item Lobby erstellen \\
     \textit{Ich als Spieler möchte durch einen Klick eine Lobby erstellen, um Freunden zusammen spielen zu können.} \\
-    \textbf{Akzeptanzkriterien:} Button "Lobby erstellen" öffnet eine Lobby, welche konfiguriert werden kann. \\
+    \textbf{Akzeptanzkriterien:} Button "`Lobby erstellen'" öffnet eine Lobby, welche konfiguriert werden kann. \\ 
     
     \item Lobbybeitritt über Lobbycode \\
     \textit{Ich als Spieler möchte die Möglichkeit haben meine Freunde in meine Lobby über einen Lobbycode einzuladen, damit ich nicht alleine spielen muss.}\\
@@ -144,7 +145,7 @@ Die Anforderungen werden in Form von Userstories mit Akzeptanzkriterien definier
 
     \item Darstellung des Spielergebnises \\
     \textit{Ich als Spieler möchte nach Abschluss eines Spiels das Ergebnis übersichtlich dargestellt bekommen, damit ich meinen Fortschritt verfolgen kann.} \\
-    \textbf{Akzeptanzkriterien:} Nach einem Spiel wird das Endergebnis mit Punktzahl und Platzierung angezeigt.
+    \textbf{Akzeptanzkriterien:} Nach einem Spiel wird das Endergebnis mit Punktzahl und Platzierung angezeigt. \\
 \end{enumerate}
 
 \subsection{SOLL-Anforderungen}  
@@ -164,7 +165,7 @@ Die Anforderungen werden in Form von Userstories mit Akzeptanzkriterien definier
     \textbf{Akzeptanzkriterien:} Nach einer definierten Inaktivitätszeit wird automatisch gewürfelt, ohne dass der Spieler manuell eingreifen muss. \\
     \item Animierter Würfelvorgang \\
     \textit{Ich als Spieler möchte einen Würfelanimation sehen, um ein gutes Spielerlebnis zu haben.} \\
-    \textbf{Akzeptanzkriterien:} Das Spiel beinhaltet eine Würfelanimation, um das Würfeln zu veranschaulichen.
+    \textbf{Akzeptanzkriterien:} Das Spiel beinhaltet eine Würfelanimation, um das Würfeln zu veranschaulichen. \\
     \item Chat \\
     \textit{Ich als Spieler möchte mit meinen Mitspielern kommunizieren können.} \\
     \textbf{Akzeptanzkriterien:} Das Spiel enthält eine Chatfunktion, um mit anderen Spielern zu interagieren.
@@ -188,7 +189,7 @@ Falls nötig, wird eine MongoDB-Datenbank verwendet, um die Spielerdaten zu spei
 
 
 \section{Methoden} % \textbar{} Evaluation \textbar{} \\ Lessons Learned \textbar{} Impediments}
-Der Hauptfokus bei der Anwendungsentwicklung liegt auf der  Containeriesierung. Mit einem Docker-Container lässt sich eine einfache Skalierbarkeit in der Cloud gewährleisten.
+Der Hauptfokus bei der Anwendungsentwicklung liegt auf der  Containeriesierung. Mit einem Docker-Container lässt sich ein einfaches Deployment in der Cloud gewährleisten.
 
 
 %\section{Conclusion and Future Work \textbar{} \\ \textquote{Fazit und Ausblick}}
