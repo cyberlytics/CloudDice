@@ -1,14 +1,71 @@
-import React from "react";
-import Button from "@mui/material/Button";
-import Typography from "@mui/material/Typography";
-import Divider from "@mui/material/Divider";
-import Stack from "@mui/material/Stack";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
-import ListItemText from "@mui/material/ListItemText";
-import ListItemButton from "@mui/material/ListItemButton";
+import React, { useState, useEffect } from "react";
+import {
+  Button,
+  Typography,
+  List,
+  ListItem,
+  ListItemText,
+  Divider,
+  ListItemButton,
+} from "@mui/material";
+import { useNavigate } from "react-router-dom";
 
 function Home() {
+  const [lobbies, setLobbies] = useState([]);
+  const navigate = useNavigate();
+
+  const fetchLobbies = async () => {
+    const response = await fetch("/api/lobbies");
+    const data = await response.json();
+    setLobbies(data);
+  };
+
+  const createNewLobby = async () => {
+    navigate("/lobby", { state: { host: true } });
+    const response = await fetch("/lobby", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        /* hier können Sie Daten senden, die der Server zum Erstellen einer Lobby benötigt */
+      }),
+    });
+
+    if (response.ok) {
+      fetchLobbies();
+      navigate("/lobby", { state: { host: true } });
+    } else {
+      console.error(
+        "Fehler beim Erstellen einer neuen Lobby:",
+        response.statusText
+      );
+    }
+  };
+
+  const joinLobby = async (lobbyId) => {
+    const response = await fetch(`/lobby/${lobbyId}/join`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        /* hier können Sie Daten senden, die der Server zum Beitreten einer Lobby benötigt */
+      }),
+    });
+
+    if (response.ok) {
+      fetchLobbies();
+      navigate("/lobby", { state: { host: false, id: lobbyId } });
+    } else {
+      console.error("Fehler beim Beitreten der Lobby:", response.statusText);
+    }
+  };
+
+  useEffect(() => {
+    fetchLobbies();
+  }, []);
+
   return (
     <div>
       <Typography variant="h2" component="h2">
@@ -17,23 +74,27 @@ function Home() {
       <Typography variant="h3" component="h3">
         Eine Kniffel-Mehrspielerarena
       </Typography>
-      <Button variant="contained">Neue Lobby erstellen</Button>
+      <Button variant="contained" onClick={createNewLobby}>
+        Neue Lobby erstellen
+      </Button>
 
       <List>
-        {/*HIER NUR DUMMIE WERTE*/}
         <ListItem>
-          <ListItemText primary="Lobby Nr. 1 : 3/4" />
-          <ListItemButton>
-            <ListItemText primary="Lobby beitreten" />
-          </ListItemButton>
+          <ListItemText primary="Vorhandene Lobbies:" />
         </ListItem>
         <Divider />
-        <ListItem>
-          <ListItemText primary="Lobby Nr. 2 : 1/4" />
-          <ListItemButton>
-            <ListItemText primary="Lobby beitreten" />
-          </ListItemButton>
-        </ListItem>
+        {lobbies.map((lobby, index) => (
+          <ListItem key={index}>
+            <ListItemText
+              primary={`Lobby Nr. ${index + 1} : ${lobby.players.length}/${
+                lobby.maxPlayers
+              }`}
+            />
+            <ListItemButton onClick={() => joinLobby(lobby.id)}>
+              <ListItemText primary="Lobby beitreten" />
+            </ListItemButton>
+          </ListItem>
+        ))}
       </List>
     </div>
   );
