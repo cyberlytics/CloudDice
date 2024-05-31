@@ -45,18 +45,19 @@ function Home() {
   const createNewLobby = async () => {
     const response = await fetch("http://localhost:3000/lobby", {
       method: "POST",
-    });
-
-    if (response.ok) {
-      console.log(response.ok);
-      joinLobby(response.code, playerName);
-      //navigate("/lobby", { state: { host: true } });
-    } else {
-      console.error(
-        "Fehler beim Erstellen einer neuen Lobby:",
-        response.statusText
-      );
-    }
+      headers: {
+        "Content-Type": "application/json",
+      },
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        console.log(data.code);
+        //joinLobby(data.code, playerName);
+        //navigate("/lobby", { state: { host: true } });
+      })
+      .catch((error) => {
+        console.error("Fehler beim Erstellen einer neuen Lobby:", error);
+      });
   };
 
   const joinLobby = async (lobbyId, playerName) => {
