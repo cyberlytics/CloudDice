@@ -127,7 +127,7 @@ describe('GET /open-lobbies', () => {
     });
 });
 
-describe('DELETE /lobbies/:lobbyCode/players/:playerName', () => {
+describe('DELETE /lobby/:lobbyCode/players/:playerName', () => {
     it('should remove a player from a lobby', async () => {
         const lobby = await request(app)
             .post('/lobby')
@@ -138,7 +138,7 @@ describe('DELETE /lobbies/:lobbyCode/players/:playerName', () => {
             .send({ playerName: 'Test Player' });
 
         const res = await request(app)
-            .delete(`/lobbies/${lobby.body.code}/players/${player.body.name}`)
+            .delete(`/lobby/${lobby.body.code}/players/${player.body.name}`)
             .send();
 
         expect(res.statusCode).toEqual(200);
@@ -148,7 +148,7 @@ describe('DELETE /lobbies/:lobbyCode/players/:playerName', () => {
 
     it('should return an error if the lobby does not exist', async () => {
         const res = await request(app)
-            .delete('/lobbies/NonexistentLobby/players/TestPlayer')
+            .delete('/lobby/NonexistentLobby/players/TestPlayer')
             .send();
 
         expect(res.statusCode).toEqual(400);
@@ -161,7 +161,7 @@ describe('DELETE /lobbies/:lobbyCode/players/:playerName', () => {
             .send();
 
         const res = await request(app)
-            .delete(`/lobbies/${lobby.body.code}/players/NonexistentPlayer`)
+            .delete(`/lobby/${lobby.body.code}/players/NonexistentPlayer`)
             .send();
 
         expect(res.statusCode).toEqual(400);

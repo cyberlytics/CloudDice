@@ -53,7 +53,7 @@ router.get('/open-lobbies', (req, res) => {
     }
 });
 
-router.delete('/lobbies/:lobbyCode/players/:playerName', (req, res) => {
+router.delete('/lobby/:lobbyCode/players/:playerName', (req, res) => {
     try {
         disconnectFromLobby(req.params.lobbyCode, req.params.playerName);
         res.status(200).send({ message: 'Player disconnected from the lobby' });
