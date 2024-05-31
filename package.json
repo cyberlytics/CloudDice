@@ -5,6 +5,7 @@
     "@fontsource/roboto": "^5.0.13",
     "@mui/icons-material": "^5.15.18",
     "@mui/material": "^5.15.18",
+    "cors": "^2.8.5",
     "react-router-dom": "^6.23.1"
   }
 }
