@@ -20,9 +20,9 @@ const app = express();
 const server = http.createServer(app);
 const io = socketIo(server);
 
+app.use(cors(corsOptions));
 app.use(express.json());
 app.use(routes);
-app.use(cors(corsOptions));
 
 app.use(express.static(path.join(__dirname, "public")));
 

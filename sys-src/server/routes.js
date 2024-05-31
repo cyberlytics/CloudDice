@@ -12,8 +12,7 @@ const {
 router.post("/lobby", (req, res) => {
   try {
     const lobby = createLobby();
-    const newLobbyJSON = JSON.stringify(lobby);
-    res.json(newLobbyJSON);
+    res.json(lobby);
   } catch (error) {
     res.status(400).json({ error: error.message });
   }
