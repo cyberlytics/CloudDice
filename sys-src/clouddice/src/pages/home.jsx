@@ -51,16 +51,14 @@ function Home() {
     })
       .then((response) => response.json())
       .then((data) => {
-        console.log(data.code);
-        //joinLobby(data.code, playerName);
-        //navigate("/lobby", { state: { host: true } });
+        joinLobby(data.code, playerName, true);
       })
       .catch((error) => {
         console.error("Fehler beim Erstellen einer neuen Lobby:", error);
       });
   };
 
-  const joinLobby = async (lobbyId, playerName) => {
+  const joinLobby = async (lobbyId, playerName, isHost) => {
     const response = await fetch(
       `http://localhost:3000/lobby/${lobbyId}/join`,
       {
@@ -75,7 +73,7 @@ function Home() {
     );
 
     if (response.ok) {
-      navigate("/lobby", { state: { host: false, id: lobbyId } });
+      navigate("/lobby", { state: { host: isHost, id: lobbyId } });
     } else {
       console.error("Fehler beim Beitreten der Lobby:", response.statusText);
     }
@@ -144,7 +142,7 @@ function Home() {
             ) : (
               <ListItemButton
                 onClick={() => {
-                  joinLobby(lobby.code, playerName);
+                  joinLobby(lobby.code, playerName, false);
                 }}
               >
                 <ListItemText primary="Lobby beitreten" />
