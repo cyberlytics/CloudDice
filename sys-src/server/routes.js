@@ -5,7 +5,8 @@ const { createLobby, joinLobby, rollDice, selectCombination, getOpenLobbies, dis
 router.post('/lobby', (req, res) => {
     try {
         const lobby = createLobby();
-        res.json(lobby);
+        const newLobbyJSON = JSON.stringify(lobby);
+        res.json(newLobbyJSON);
     } catch (error) {
         res.status(400).json({ error: error.message });
     }
@@ -15,7 +16,7 @@ router.post('/lobby/:lobbyCode/join', (req, res) => {
     const playerName = req.body.playerName;
     try {
         const player = joinLobby(lobbyCode, playerName);
-        res.json(player);
+        res.json(JSON.stringify(player));
     } catch (error) {
         res.status(400).json({ error: error.message });
     }
@@ -25,7 +26,7 @@ router.post('/lobby/:lobbyCode/roll-dice', (req, res) => {
     try {
         const count_dices = req.body.count_dices;
         const diceResults = rollDice(count_dices);
-        res.json(diceResults);
+        res.json(JSON.stringify(diceResults));
     } catch (error) {
         res.status(400).json({ error: error.message });
     }
@@ -38,7 +39,7 @@ router.post('/lobby/:lobbyCode/select-combination', (req, res) => {
     const diceResults = req.body.diceResults;
     try {
         const updatedScore = selectCombination(lobbyCode, playerName, combination, diceResults);
-        res.json(updatedScore);
+        res.json(JSON.stringify(updatedScore));
     } catch (error) {
         res.status(400).json({ error: error.message });
     }
@@ -47,7 +48,7 @@ router.post('/lobby/:lobbyCode/select-combination', (req, res) => {
 router.get('/lobby/open-lobbies', (req, res) => {
     try {
         const openLobbies = getOpenLobbies();
-        res.json(openLobbies);
+        res.json(JSON.stringify(openLobbies));
     } catch (error) {
         res.status(400).json({ error: error.message });
     }
