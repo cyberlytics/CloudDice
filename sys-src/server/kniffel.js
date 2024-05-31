@@ -26,7 +26,7 @@ function generateLobbyCode() {
     return code;
 }
 
-function getOpenLobbies(lobbies) {
+function getOpenLobbies() {
     return lobbies.map(lobby => {
         return {
             code: lobby.code,

@@ -44,9 +44,9 @@ router.post('/lobby/:lobbyCode/select-combination', (req, res) => {
     }
 });
 
-router.get('/open-lobbies', (req, res) => {
+router.get('/lobby/open-lobbies', (req, res) => {
     try {
-        const openLobbies = getOpenLobbies(lobbies);
+        const openLobbies = getOpenLobbies();
         res.json(openLobbies);
     } catch (error) {
         res.status(400).json({ error: error.message });

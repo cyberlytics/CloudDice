@@ -3,17 +3,6 @@ const request = require('supertest');
 const app = require('./server'); 
 const http = require('http');
 
-let server;
-
-beforeAll((done) => {
-    server = http.createServer(app);
-    server.listen(done);
-});
-
-afterAll((done) => {
-    server.close(done);
-});
-
 describe('createLobby', () => {
     test('should create a lobby with correct properties', () => {
         const lobby = createLobby();
@@ -80,6 +69,17 @@ describe('getOpenLobbies', () => {
     });
 });
 
+let server;
+
+beforeAll((done) => {
+    server = http.createServer(app);
+    server.listen(done);
+});
+
+afterAll((done) => {
+    server.close(done);
+});
+
 describe('POST /lobby', () => {
     it('should create a new lobby and return it', async () => { 
         const res = await request(app)        
@@ -114,9 +114,9 @@ describe('POST /lobby/:lobbyCode/join', () => {
     });
 });
 
-describe('GET /open-lobbies', () => {
+describe('GET /lobby/open-lobbies', () => {
     it('should return a list of open lobbies', async () => {
-        const res = await request(app).get('/open-lobbies');
+        const res = await request(app).get('/lobby/open-lobbies');
         expect(res.statusCode).toEqual(200);
         expect(res.body).toBeInstanceOf(Array);
         res.body.forEach(lobby => {
