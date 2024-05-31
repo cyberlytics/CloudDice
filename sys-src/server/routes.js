@@ -1,12 +1,15 @@
 const express = require('express');
 const router = express.Router();
-const { createLobby, joinLobby, rollDice, selectCombination } = require('./kniffel');
+const { createLobby, joinLobby, rollDice, selectCombination, getOpenLobbies, disconnectFromLobby } = require('./kniffel');
 
 router.post('/lobby', (req, res) => {
-    const lobby = createLobby();
-    res.json(lobby);
+    try {
+        const lobby = createLobby();
+        res.json(lobby);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
 });
-
 router.post('/lobby/:lobbyCode/join', (req, res) => {
     const lobbyCode = req.params.lobbyCode;
     const playerName = req.body.playerName;
@@ -19,17 +22,44 @@ router.post('/lobby/:lobbyCode/join', (req, res) => {
 });
 
 router.post('/lobby/:lobbyCode/roll-dice', (req, res) => {
-    const count_dices = req.body.count_dices;
-    const diceResults = rollDice(count_dices);
-    res.json(diceResults);
+    try {
+        const count_dices = req.body.count_dices;
+        const diceResults = rollDice(count_dices);
+        res.json(diceResults);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
 });
 
 router.post('/lobby/:lobbyCode/select-combination', (req, res) => {
     const lobbyCode = req.params.lobbyCode;
+    const playerName = req.body.playerName;
     const combination = req.body.combination;
-    
-    const updatedScore = selectCombination(lobbyCode, combination);
-    res.json(updatedScore);
+    const diceResults = req.body.diceResults;
+    try {
+        const updatedScore = selectCombination(lobbyCode, playerName, combination, diceResults);
+        res.json(updatedScore);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+});
+
+router.get('/open-lobbies', (req, res) => {
+    try {
+        const openLobbies = getOpenLobbies(lobbies);
+        res.json(openLobbies);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+});
+
+router.delete('/lobbies/:lobbyCode/players/:playerName', (req, res) => {
+    try {
+        disconnectFromLobby(req.params.lobbyCode, req.params.playerName);
+        res.status(200).send({ message: 'Player disconnected from the lobby' });
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
 });
 
 module.exports = router;

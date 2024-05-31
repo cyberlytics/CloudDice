@@ -2,8 +2,9 @@ const express = require('express');
 const http = require('http');
 const socketIo = require('socket.io');
 const path = require('path');
-const { createLobby, joinLobby, rollDice, selectCombination } = require('./kniffel');
 const routes = require('./routes');
+
+const { createLobby, joinLobby, rollDice, selectCombination } = require('./kniffel');
 
 const app = express();
 const server = http.createServer(app);
@@ -13,6 +14,7 @@ app.use(express.json());
 app.use(routes);
 
 app.use(express.static(path.join(__dirname, 'public')));
+
 app.get('/socket.io/socket.io.js', (req, res) => {
     res.sendFile(path.resolve(__dirname, 'node_modules', 'socket.io', 'client-dist', 'socket.io.js'));
 });
@@ -40,3 +42,5 @@ const port = 3000;
 server.listen(port, () => {
     console.log(`Server running on port ${port}`);
 });
+
+module.exports = app;

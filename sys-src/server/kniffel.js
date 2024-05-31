@@ -26,7 +26,7 @@ function generateLobbyCode() {
     return code;
 }
 
-function getOpenLobbies() {
+function getOpenLobbies(lobbies) {
     return lobbies.map(lobby => {
         return {
             code: lobby.code,
@@ -61,6 +61,18 @@ function selectCombination(lobbyCode, combination) {
     return { success: true, combination };
 }
 
+function disconnectFromLobby(lobbyCode, playerName) {
+    const lobby = lobbies.find(lobby => lobby.code === lobbyCode);
+    if (!lobby) {
+        throw new Error('Lobby with this code does not exist');
+    }
+    const playerIndex = lobby.players.findIndex(player => player.name === playerName);
+    if (playerIndex === -1) {
+        throw new Error('Player not found in this lobby');
+    }
+    lobby.players.splice(playerIndex, 1);
+}
+
 module.exports = {
-    createLobby, joinLobby, rollDice, selectCombination
+    createLobby, joinLobby, rollDice, selectCombination, getOpenLobbies, disconnectFromLobby
 };
