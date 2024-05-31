@@ -26,10 +26,23 @@ function generateLobbyCode() {
     return code;
 }
 
+function getOpenLobbies() {
+    return lobbies.map(lobby => {
+        return {
+            code: lobby.code,
+            playerCount: lobby.players.length,
+            isFull: lobby.players.length >= 4
+        };
+    });
+}
+
 function joinLobby(lobbyCode, playerName) {
     const lobby = lobbies.find(lobby => lobby.code === lobbyCode);
     if (!lobby) {
         throw new Error('Lobby with this code does not exist');
+    }
+    if (lobby.players.length >= 4) {
+        throw new Error('Lobby is full');
     }
     const player = { name: playerName };
     lobby.players.push(player);
