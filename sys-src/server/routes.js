@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { createLobby, joinLobby, rollDice, selectCombination, getOpenLobbies, disconnectFromLobby } = require('./kniffel');
+const { createLobby, closeLobby, joinLobby, rollDice, selectCombination, getOpenLobbies, disconnectFromLobby } = require('./kniffel');
 
 router.post('/lobby', (req, res) => {
     try {
@@ -11,22 +11,43 @@ router.post('/lobby', (req, res) => {
         res.status(400).json({ error: error.message });
     }
 });
+
+router.delete('/lobby/:lobbyCode/close', (req, res) => {
+    const lobbyCode = req.params.lobbyCode;
+    try {
+        closeLobby(lobbyCode);
+        res.status(200).json({ message: 'Lobby closed successfully' });
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+});
+
 router.post('/lobby/:lobbyCode/join', (req, res) => {
     const lobbyCode = req.params.lobbyCode;
     const playerName = req.body.playerName;
     try {
         const player = joinLobby(lobbyCode, playerName);
-        res.json(JSON.stringify(player));
+        res.json(player);
     } catch (error) {
         res.status(400).json({ error: error.message });
     }
 });
 
 router.post('/lobby/:lobbyCode/roll-dice', (req, res) => {
+    const lobbyCode = req.params.lobbyCode;
+    const playerName = req.body.playerName;
+    const reroll = req.body.reroll || [true, true, true, true, true];
     try {
-        const count_dices = req.body.count_dices;
-        const diceResults = rollDice(count_dices);
-        res.json(JSON.stringify(diceResults));
+        const lobby = lobbies.find(lobby => lobby.code === lobbyCode);
+        if (!lobby) {
+            throw new Error('Lobby with this code does not exist');
+        }
+        const player = lobby.players.find(player => player.name === playerName);
+        if (!player) {
+            throw new Error('Player not found in this lobby');
+        }
+        const result = rollDice(player, reroll);
+        res.json(result);
     } catch (error) {
         res.status(400).json({ error: error.message });
     }
@@ -36,10 +57,9 @@ router.post('/lobby/:lobbyCode/select-combination', (req, res) => {
     const lobbyCode = req.params.lobbyCode;
     const playerName = req.body.playerName;
     const combination = req.body.combination;
-    const diceResults = req.body.diceResults;
     try {
-        const updatedScore = selectCombination(lobbyCode, playerName, combination, diceResults);
-        res.json(JSON.stringify(updatedScore));
+        const result = selectCombination(lobbyCode, playerName, combination);
+        res.json(result);
     } catch (error) {
         res.status(400).json({ error: error.message });
     }
@@ -48,7 +68,7 @@ router.post('/lobby/:lobbyCode/select-combination', (req, res) => {
 router.get('/lobby/open-lobbies', (req, res) => {
     try {
         const openLobbies = getOpenLobbies();
-        res.json(JSON.stringify(openLobbies));
+        res.json(openLobbies);
     } catch (error) {
         res.status(400).json({ error: error.message });
     }
