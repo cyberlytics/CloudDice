@@ -16,6 +16,13 @@ class Player {
     endTurn() {
         this.results = { ...this.results, ...this.currentTurn.getRollResults() };
         this.currentTurn = new Turn();
+        this.checkBonus();
+        if (this.bonusAchieved) {
+            this.combinations.push({
+                name: 'Bonus',
+                points: this.usedCombinations['Bonus']
+            });
+        }
     }
 
     hasUsedCombination(combination) {
@@ -233,14 +240,9 @@ function selectCombination(lobbyCode, playerName, combination) {
 
     let points = 0;
     const diceResults = player.currentTurn.getRollResults();
-    if (combination === 'Kniffel' && diceResults && diceResults.every(die => die === diceResults[0])) {
-        points = 50;
-    } else {
-        const possibleCombinations = getPossibleCombinations(player);
-        const selectedCombination = possibleCombinations.find(comb => comb.value === combination);
-        points = selectedCombination ? selectedCombination.count : 0;
-    }
-
+    const possibleCombinations = getPossibleCombinations(player);
+    const selectedCombination = possibleCombinations.find(comb => comb.value === combination);
+    points = selectedCombination ? selectedCombination.count : 0;
     player.useCombination(combination, points);
     player.endTurn();
     return { success: true, combination, points };
@@ -248,23 +250,23 @@ function selectCombination(lobbyCode, playerName, combination) {
 
 // Beispielaufruf zur Überprüfung
 
-// const lobby = createLobby();
-// const player = joinLobby(lobby.code, 'Alice');
-// console.log(rollDice(player));
-// console.log(rollDice(player, [true, true, false, false, false]));
-// console.log(rollDice(player, [false, false, false, true, true]));
-// console.log(selectCombination(lobby.code, player.name, 'Chance'));
-// console.log(player.results);
-// console.log(player.usedCombinations);
-// console.log(rollDice(player));
-// console.log(rollDice(player, [true, true, false, false, false]));
-// console.log(rollDice(player, [false, false, false, true, true]));
-// console.log(selectCombination(lobby.code, player.name, 'Kniffel'));
-// console.log(player.results);
-// console.log(player.usedCombinations);
-// console.log('Upper Section Points:', player.calculateUpperSectionPoints());
-// console.log('Lower Section Points:', player.calculateLowerSectionPoints());
-// console.log('Total Points:', player.calculateTotalPoints());
+const lobby = createLobby();
+const player = joinLobby(lobby.code, 'Alice');
+console.log(rollDice(player));
+console.log(rollDice(player, [true, true, false, false, false]));
+console.log(rollDice(player, [false, false, false, true, true]));
+console.log(selectCombination(lobby.code, player.name, 'Chance'));
+console.log(player.results);
+console.log(player.usedCombinations);
+console.log(rollDice(player));
+console.log(rollDice(player, [true, true, false, false, false]));
+console.log(rollDice(player, [false, false, false, true, true]));
+console.log(selectCombination(lobby.code, player.name, 'Kniffel'));
+console.log(player.results);
+console.log(player.usedCombinations);
+console.log('Upper Section Points:', player.calculateUpperSectionPoints());
+console.log('Lower Section Points:', player.calculateLowerSectionPoints());
+console.log('Total Points:', player.calculateTotalPoints());
 
 module.exports = {
     createLobby, closeLobby, joinLobby, rollDice, selectCombination, getOpenLobbies, disconnectFromLobby, getPossibleCombinations, Player

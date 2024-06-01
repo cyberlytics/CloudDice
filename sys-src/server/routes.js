@@ -74,6 +74,39 @@ router.get('/lobby/open-lobbies', (req, res) => {
     }
 });
 
+router.get('/lobby/:lobbyCode/player/:playerName', (req, res) => {
+    const lobbyCode = req.params.lobbyCode;
+    const playerName = req.params.playerName;
+    const requestedProperties = req.query.properties;
+
+    try {
+        const lobby = lobbies.find(lobby => lobby.code === lobbyCode);
+        if (!lobby) {
+            throw new Error('Lobby with this code does not exist');
+        }
+        const player = lobby.players.find(player => player.name === playerName);
+        if (!player) {
+            throw new Error('Player not found in this lobby');
+        }
+
+        const allowedProperties = ['name', 'results', 'usedCombinations', 'totalPoints', 'bonusAchieved'];
+        const propertiesToReturn = requestedProperties ? requestedProperties.split(',').filter(prop => allowedProperties.includes(prop)) : allowedProperties;
+
+        const playerInfo = {};
+        propertiesToReturn.forEach(prop => {
+            if (prop === 'totalPoints') {
+                playerInfo[prop] = player.calculateTotalPoints();
+            } else {
+                playerInfo[prop] = player[prop];
+            }
+        });
+
+        res.json(playerInfo);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+});
+
 router.delete('/lobby/:lobbyCode/players/:playerName', (req, res) => {
     try {
         disconnectFromLobby(req.params.lobbyCode, req.params.playerName);
