@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client 1</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const socket = io();
+            const lobbyCode = prompt("Enter the lobby code:");
+            const playerName = prompt("Enter your player name:");
+
+            socket.emit('joinLobby', { lobbyCode, playerName });
+
+            socket.on('playerJoined', (player) => {
+                console.log('A new player joined:', player);
+            });
+
+            socket.on('error', (message) => {
+                console.error('Error:', message);
+            });
+        });
+    </script>
+</head>
+<body>
+    <h1>Client 1</h1>
+</body>
+</html>
