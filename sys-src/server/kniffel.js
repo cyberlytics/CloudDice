@@ -250,23 +250,23 @@ function selectCombination(lobbyCode, playerName, combination) {
 
 // Beispielaufruf zur Überprüfung
 
-const lobby = createLobby();
-const player = joinLobby(lobby.code, 'Alice');
-console.log(rollDice(player));
-console.log(rollDice(player, [true, true, false, false, false]));
-console.log(rollDice(player, [false, false, false, true, true]));
-console.log(selectCombination(lobby.code, player.name, 'Chance'));
-console.log(player.results);
-console.log(player.usedCombinations);
-console.log(rollDice(player));
-console.log(rollDice(player, [true, true, false, false, false]));
-console.log(rollDice(player, [false, false, false, true, true]));
-console.log(selectCombination(lobby.code, player.name, 'Kniffel'));
-console.log(player.results);
-console.log(player.usedCombinations);
-console.log('Upper Section Points:', player.calculateUpperSectionPoints());
-console.log('Lower Section Points:', player.calculateLowerSectionPoints());
-console.log('Total Points:', player.calculateTotalPoints());
+// const lobby = createLobby();
+// const player = joinLobby(lobby.code, 'Alice');
+// console.log(rollDice(player));
+// console.log(rollDice(player, [true, true, false, false, false]));
+// console.log(rollDice(player, [false, false, false, true, true]));
+// console.log(selectCombination(lobby.code, player.name, 'Chance'));
+// console.log(player.results);
+// console.log(player.usedCombinations);
+// console.log(rollDice(player));
+// console.log(rollDice(player, [true, true, false, false, false]));
+// console.log(rollDice(player, [false, false, false, true, true]));
+// console.log(selectCombination(lobby.code, player.name, 'Kniffel'));
+// console.log(player.results);
+// console.log(player.usedCombinations);
+// console.log('Upper Section Points:', player.calculateUpperSectionPoints());
+// console.log('Lower Section Points:', player.calculateLowerSectionPoints());
+// console.log('Total Points:', player.calculateTotalPoints());
 
 module.exports = {
     createLobby, closeLobby, joinLobby, rollDice, selectCombination, getOpenLobbies, disconnectFromLobby, getPossibleCombinations, Player

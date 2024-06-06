@@ -5,7 +5,7 @@ const { createLobby, closeLobby, joinLobby, rollDice, selectCombination, getOpen
 router.post('/lobby', (req, res) => {
     try {
         const lobby = createLobby();
-        const newLobbyJSON = JSON.stringify(lobby);
+        const newLobbyJSON = lobby;
         res.json(newLobbyJSON);
     } catch (error) {
         res.status(400).json({ error: error.message });
