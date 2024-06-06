@@ -11,7 +11,6 @@ const {
   rollDice,
   selectCombination,
 } = require("./kniffel");
-
 const corsOptions = {
   allowedHeaders: ["Content-Type"],
 };

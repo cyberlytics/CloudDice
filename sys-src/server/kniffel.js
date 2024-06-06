@@ -1,103 +1,117 @@
-const lobbies = [
-  { code: "123", players: [{ name: "Player1" }, { name: "Player2" }] },
-  {
-    code: "456",
-    players: [
-      { name: "Player3" },
-      { name: "Player4" },
-      { name: "Player5" },
-      { name: "Player6" },
-    ],
-  },
-];
+let lobbies = [];
 
 class Player {
-    constructor(name) {
-        this.name = name;
-        this.results = {};
-        this.usedCombinations = {};
-        this.currentTurn = new Turn();
-        this.bonusAchieved = false;
-    }
+  constructor(name) {
+    this.name = name;
+    this.results = {};
+    this.usedCombinations = {};
+    this.currentTurn = new Turn();
+    this.bonusAchieved = false;
+  }
 
-    addRoll(roll) {
-        this.currentTurn.addRoll(roll);
-    }
+  addRoll(roll) {
+    this.currentTurn.addRoll(roll);
+  }
 
-    endTurn() {
-        this.results = { ...this.results, ...this.currentTurn.getRollResults() };
-        this.currentTurn = new Turn();
-        this.checkBonus();
-        if (this.bonusAchieved) {
-            this.combinations.push({
-                name: 'Bonus',
-                points: this.usedCombinations['Bonus']
-            });
-        }
+  endTurn() {
+    this.results = { ...this.results, ...this.currentTurn.getRollResults() };
+    this.currentTurn = new Turn();
+    this.checkBonus();
+    if (this.bonusAchieved) {
+      this.combinations.push({
+        name: "Bonus",
+        points: this.usedCombinations["Bonus"],
+      });
     }
+  }
 
-    hasUsedCombination(combination) {
-        return this.usedCombinations.hasOwnProperty(combination);
-    }
+  hasUsedCombination(combination) {
+    return this.usedCombinations.hasOwnProperty(combination);
+  }
 
-    useCombination(combination, points) {
-        this.usedCombinations[combination] = points;
-        this.checkBonus();
-    }
+  useCombination(combination, points) {
+    this.usedCombinations[combination] = points;
+    this.checkBonus();
+  }
 
-    checkBonus() {
-        const upperSectionCombinations = ['Einser', 'Zweier', 'Dreier', 'Vierer', 'Fünfer', 'Sechser'];
-        let upperSectionPoints = 0;
-        for (const comb of upperSectionCombinations) {
-            upperSectionPoints += this.usedCombinations[comb] || 0;
-        }
-        if (upperSectionPoints >= 63 && !this.bonusAchieved) {
-            this.bonusAchieved = true;
-            this.usedCombinations['Bonus'] = 35;
-        }
+  checkBonus() {
+    const upperSectionCombinations = [
+      "Einser",
+      "Zweier",
+      "Dreier",
+      "Vierer",
+      "Fünfer",
+      "Sechser",
+    ];
+    let upperSectionPoints = 0;
+    for (const comb of upperSectionCombinations) {
+      upperSectionPoints += this.usedCombinations[comb] || 0;
     }
+    if (upperSectionPoints >= 63 && !this.bonusAchieved) {
+      this.bonusAchieved = true;
+      this.usedCombinations["Bonus"] = 35;
+    }
+  }
 
-    calculateUpperSectionPoints() {
-        const upperSectionCombinations = ['Einser', 'Zweier', 'Dreier', 'Vierer', 'Fünfer', 'Sechser'];
-        let points = 0;
-        for (const comb of upperSectionCombinations) {
-            points += this.usedCombinations[comb] || 0;
-        }
-        return points;
+  calculateUpperSectionPoints() {
+    const upperSectionCombinations = [
+      "Einser",
+      "Zweier",
+      "Dreier",
+      "Vierer",
+      "Fünfer",
+      "Sechser",
+    ];
+    let points = 0;
+    for (const comb of upperSectionCombinations) {
+      points += this.usedCombinations[comb] || 0;
     }
+    return points;
+  }
 
-    calculateLowerSectionPoints() {
-        const lowerSectionCombinations = ['Dreierpasch', 'Viererpasch', 'Full House', 'Kleine Straße', 'Große Straße', 'Kniffel', 'Chance', 'Bonus'];
-        let points = 0;
-        for (const comb of lowerSectionCombinations) {
-            points += this.usedCombinations[comb] || 0;
-        }
-        return points;
+  calculateLowerSectionPoints() {
+    const lowerSectionCombinations = [
+      "Dreierpasch",
+      "Viererpasch",
+      "Full House",
+      "Kleine Straße",
+      "Große Straße",
+      "Kniffel",
+      "Chance",
+      "Bonus",
+    ];
+    let points = 0;
+    for (const comb of lowerSectionCombinations) {
+      points += this.usedCombinations[comb] || 0;
     }
+    return points;
+  }
 
-    calculateTotalPoints() {
-        return this.calculateUpperSectionPoints() + this.calculateLowerSectionPoints();
-    }
+  calculateTotalPoints() {
+    return (
+      this.calculateUpperSectionPoints() + this.calculateLowerSectionPoints()
+    );
+  }
 }
 
 class Turn {
-    constructor() {
-        this.rolls = [];
-    }
+  constructor() {
+    this.rolls = [];
+  }
 
-    addRoll(roll) {
-        if (this.rolls.length >= 3) {
-            throw new Error('You can only roll three times per turn');
-        }
-        this.rolls.push(roll);
+  addRoll(roll) {
+    if (this.rolls.length >= 3) {
+      throw new Error("You can only roll three times per turn");
     }
+    this.rolls.push(roll);
+  }
 
-    getRollResults() {
-        if (this.rolls.length === 0) {
-            return {};
-        }
-        return this.rolls[this.rolls.length - 1];
+  getRollResults() {
+    if (this.rolls.length === 0) {
+      return {};
     }
+    return this.rolls[this.rolls.length - 1];
+  }
 }
 
 function createLobby() {
@@ -112,12 +126,12 @@ function createLobby() {
 }
 
 function closeLobby(lobbyCode) {
-    const lobbyIndex = lobbies.findIndex(lobby => lobby.code === lobbyCode);
-    if (lobbyIndex !== -1) {
-        lobbies.splice(lobbyIndex, 1);
-    } else {
-        throw new Error('Lobby with this code does not exist');
-    }
+  const lobbyIndex = lobbies.findIndex((lobby) => lobby.code === lobbyCode);
+  if (lobbyIndex !== -1) {
+    lobbies.splice(lobbyIndex, 1);
+  } else {
+    throw new Error("Lobby with this code does not exist");
+  }
 }
 
 function generateLobbyCode() {
@@ -136,16 +150,6 @@ function generateLobbyCode() {
   return code;
 }
 
-function getOpenLobbies() {
-  return lobbies.map((lobby) => {
-    return {
-      code: lobby.code,
-      playerCount: lobby.players.length,
-      isFull: lobby.players.length >= 4,
-    };
-  });
-}
-
 function joinLobby(lobbyCode, playerName) {
   const lobby = lobbies.find((lobby) => lobby.code === lobbyCode);
   if (!lobby) {
@@ -154,21 +158,19 @@ function joinLobby(lobbyCode, playerName) {
   if (lobby.players.length >= 4) {
     throw new Error("Lobby is full");
   }
-  const player = { name: playerName };
+  const player = new Player(playerName);
   lobby.players.push(player);
-  return player;
+  return lobby.players;
 }
 
-function rollDice(count_dices) {
-  let diceResults = [];
-  for (let i = 0; i < count_dices; i++) {
-    diceResults.push(Math.floor(Math.random() * 6) + 1);
-  }
-  return diceResults;
-}
-
-function selectCombination(lobbyCode, combination) {
-  return { success: true, combination };
+function getOpenLobbies() {
+  return lobbies.map((lobby) => {
+    return {
+      code: lobby.code,
+      playerCount: lobby.players.length,
+      isFull: lobby.players.length >= 4,
+    };
+  });
 }
 
 function disconnectFromLobby(lobbyCode, playerName) {
@@ -186,92 +188,121 @@ function disconnectFromLobby(lobbyCode, playerName) {
 }
 
 function rollDice(player, reroll = [true, true, true, true, true]) {
-    let lastRoll = player.currentTurn.getRollResults() || [0, 0, 0, 0, 0];
-    if (!Array.isArray(lastRoll)) {
-        lastRoll = [0, 0, 0, 0, 0];
-    }
-    let diceResults = lastRoll.map((result, index) => reroll[index] ? Math.floor(Math.random() * 6) + 1 : result);
-    player.addRoll(diceResults);
-    let possibleCombinations = getPossibleCombinations(player);
-    return { diceResults, possibleCombinations };
+  let lastRoll = player.currentTurn.getRollResults() || [0, 0, 0, 0, 0];
+  if (!Array.isArray(lastRoll)) {
+    lastRoll = [0, 0, 0, 0, 0];
+  }
+  let diceResults = lastRoll.map((result, index) =>
+    reroll[index] ? Math.floor(Math.random() * 6) + 1 : result
+  );
+  player.addRoll(diceResults);
+  let possibleCombinations = getPossibleCombinations(player);
+  return { diceResults, possibleCombinations };
 }
 
 function getPossibleCombinations(player) {
-    let diceResults = player.currentTurn.getRollResults();
-    if (!Array.isArray(diceResults)) {
-        return [];
-    }
+  let diceResults = player.currentTurn.getRollResults();
+  if (!Array.isArray(diceResults)) {
+    return [];
+  }
 
-    let combinations = [];
-    const upperSectionCombinations = ['Einser', 'Zweier', 'Dreier', 'Vierer', 'Fünfer', 'Sechser'];
-    let sortedResults = diceResults.slice().sort((a, b) => a - b);
-    let count = 1;
-    let maxCount = 1;
-    let lastResult = sortedResults[0];
-    let sum = lastResult;
+  let combinations = [];
+  const upperSectionCombinations = [
+    "Einser",
+    "Zweier",
+    "Dreier",
+    "Vierer",
+    "Fünfer",
+    "Sechser",
+  ];
+  let sortedResults = diceResults.slice().sort((a, b) => a - b);
+  let count = 1;
+  let maxCount = 1;
+  let lastResult = sortedResults[0];
+  let sum = lastResult;
 
-    for (let i = 1; i < sortedResults.length; i++) {
-        if (sortedResults[i] === lastResult) {
-            count++;
-            sum += sortedResults[i];
-        } else {
-            combinations.push({ value: upperSectionCombinations[lastResult - 1], count, sum });
-            maxCount = Math.max(maxCount, count);
-            count = 1;
-            sum = sortedResults[i];
-            lastResult = sortedResults[i];
-        }
+  for (let i = 1; i < sortedResults.length; i++) {
+    if (sortedResults[i] === lastResult) {
+      count++;
+      sum += sortedResults[i];
+    } else {
+      combinations.push({
+        value: upperSectionCombinations[lastResult - 1],
+        count,
+        sum,
+      });
+      maxCount = Math.max(maxCount, count);
+      count = 1;
+      sum = sortedResults[i];
+      lastResult = sortedResults[i];
     }
-    if (upperSectionCombinations[lastResult - 1]) {
-        combinations.push({ value: upperSectionCombinations[lastResult - 1], count, sum });
-    }
-    maxCount = Math.max(maxCount, count);
+  }
+  if (upperSectionCombinations[lastResult - 1]) {
+    combinations.push({
+      value: upperSectionCombinations[lastResult - 1],
+      count,
+      sum,
+    });
+  }
+  maxCount = Math.max(maxCount, count);
 
-    let totalSum = sortedResults.reduce((a, b) => a + b, 0);
-    if (maxCount >= 3) {
-        combinations.push({ value: 'Dreierpasch', count: totalSum });
-    }
-    if (maxCount >= 4) {
-        combinations.push({ value: 'Viererpasch', count: totalSum });
-    }
-    if (combinations.some(comb => comb.count === 2) && combinations.some(comb => comb.count === 3)) {
-        combinations.push({ value: 'Full House', count: 25 });
-    }
-    if (sortedResults.join(',').includes('1,2,3,4') || sortedResults.join(',').includes('2,3,4,5') || sortedResults.join(',').includes('3,4,5,6')) {
-        combinations.push({ value: 'Kleine Straße', count: 30 });
-    }
-    if (sortedResults.join(',') === '1,2,3,4,5' || sortedResults.join(',') === '2,3,4,5,6') {
-        combinations.push({ value: 'Große Straße', count: 40 });
-    }
-    if (maxCount === 5) {
-        combinations.push({ value: 'Kniffel', count: 50 });
-    }
-    combinations.push({ value: 'Chance', count: totalSum });
+  let totalSum = sortedResults.reduce((a, b) => a + b, 0);
+  if (maxCount >= 3) {
+    combinations.push({ value: "Dreierpasch", count: totalSum });
+  }
+  if (maxCount >= 4) {
+    combinations.push({ value: "Viererpasch", count: totalSum });
+  }
+  if (
+    combinations.some((comb) => comb.count === 2) &&
+    combinations.some((comb) => comb.count === 3)
+  ) {
+    combinations.push({ value: "Full House", count: 25 });
+  }
+  if (
+    sortedResults.join(",").includes("1,2,3,4") ||
+    sortedResults.join(",").includes("2,3,4,5") ||
+    sortedResults.join(",").includes("3,4,5,6")
+  ) {
+    combinations.push({ value: "Kleine Straße", count: 30 });
+  }
+  if (
+    sortedResults.join(",") === "1,2,3,4,5" ||
+    sortedResults.join(",") === "2,3,4,5,6"
+  ) {
+    combinations.push({ value: "Große Straße", count: 40 });
+  }
+  if (maxCount === 5) {
+    combinations.push({ value: "Kniffel", count: 50 });
+  }
+  combinations.push({ value: "Chance", count: totalSum });
 
-    return combinations;
+  return combinations;
 }
 
 function selectCombination(lobbyCode, playerName, combination) {
-    const lobby = lobbies.find(lobby => lobby.code === lobbyCode);
-    if (!lobby) {
-        throw new Error('Lobby with this code does not exist');
-    }
-    const player = lobby.players.find(player => player.name === playerName);
-    if (!player) {
-        throw new Error('Player not found in this lobby');
-    }
-    if (player.hasUsedCombination(combination)) {
-        throw new Error('Combination already selected');
-    }
+  const lobby = lobbies.find((lobby) => lobby.code === lobbyCode);
+  if (!lobby) {
+    throw new Error("Lobby with this code does not exist");
+  }
+  const player = lobby.players.find((player) => player.name === playerName);
+  if (!player) {
+    throw new Error("Player not found in this lobby");
+  }
+  if (player.hasUsedCombination(combination)) {
+    throw new Error("Combination already selected");
+  }
 
-    let points = 0;
-    const diceResults = player.currentTurn.getRollResults();
-    const possibleCombinations = getPossibleCombinations(player);
-    const selectedCombination = possibleCombinations.find(comb => comb.value === combination);
-    points = selectedCombination ? selectedCombination.count : 0;
-    player.useCombination(combination, points);
-    player.endTurn();
-    return { success: true, combination, points };
+  let points = 0;
+  const diceResults = player.currentTurn.getRollResults();
+  const possibleCombinations = getPossibleCombinations(player);
+  const selectedCombination = possibleCombinations.find(
+    (comb) => comb.value === combination
+  );
+  points = selectedCombination ? selectedCombination.count : 0;
+  player.useCombination(combination, points);
+  player.endTurn();
+  return { success: true, combination, points };
 }
 
 // Beispielaufruf zur Überprüfung
@@ -296,9 +327,12 @@ function selectCombination(lobbyCode, playerName, combination) {
 
 module.exports = {
   createLobby,
+  closeLobby,
   joinLobby,
   rollDice,
   selectCombination,
   getOpenLobbies,
   disconnectFromLobby,
+  getPossibleCombinations,
+  Player,
 };
