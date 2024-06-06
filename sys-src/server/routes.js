@@ -17,7 +17,6 @@ router.post("/lobby", (req, res) => {
     res.status(400).json({ error: error.message });
   }
 });
-
 router.post("/lobby/:lobbyCode/join", (req, res) => {
   const lobbyCode = req.params.lobbyCode;
   const playerName = req.body.playerName;
@@ -60,7 +59,6 @@ router.post("/lobby/:lobbyCode/select-combination", (req, res) => {
 router.get("/lobby/open-lobbies", (req, res) => {
   try {
     const openLobbies = getOpenLobbies();
-    //const openLobbyJSON = JSON.stringify(openLobbies);
     res.json(openLobbies);
   } catch (error) {
     res.status(400).json({ error: error.message });
