@@ -11,24 +11,18 @@ import { useLocation, useNavigate } from "react-router-dom";
 function Lobby() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { host } = location.state || { host: false }; // Standardwert verwenden, wenn kein Zustand übergeben wurde
-  const { LobbyId } = location.state || { id: 0 };
-  const [players, setPlayers] = useState([]);
-
-  const fetchPlayers = async () => {
-    const response = await fetch(`/lobby/${LobbyId}/players`);
-    const data = await response.json();
-    setPlayers(data);
-  };
-
-  useEffect(() => {
-    fetchPlayers();
-  }, []);
+  const {
+    host = false,
+    id: LobbyId = 0,
+    players = [],
+    ownName = "Default",
+  } = location.state || {};
 
   function startGame() {
-    // Hier könnte der Server informiert werden, dass das Spiel gestartet werden soll
-
-    navigate("/game");
+    console.log(LobbyId);
+    navigate("/game", {
+      state: { id: LobbyId, players: players, ownName: ownName },
+    });
   }
 
   return (
@@ -49,7 +43,7 @@ function Lobby() {
       <List>
         {players.map((player, index) => (
           <ListItem key={index}>
-            <ListItemText primary={player.name} />
+            <ListItemText primary={player} />
           </ListItem>
         ))}
       </List>
