@@ -1,0 +1,150 @@
+\documentclass[conference,a4paper,flushend]{cs-techrep}
+\pdfoutput=1 % pdflatex hint for arxiv.org (within first 5 lines)
+
+% Class cs-techrep.cls loads biblatex / biber with predefined options
+\addbibresource{embedded.bib}       % its content is declared below, embedded within this tex-file
+\addbibresource{webdev_commons.bib} % includes REST, React, Angular, Vue, Svelte, Docker, AWS-*, Socket.IO, and many more!
+\addbibresource{cpn_all_all.bib}    % includes all previous CyberLytics@OTH-AW technical reports
+\addbibresource{bibliography.bib}    % includes all previous CyberLytics@OTH-AW technical reports
+
+% ======================================================================
+% EDIT THESE:
+
+\cstechrepAuthorListTex{Lukas Rupp, Franziska Rubenbauer, Christoph P.\ Neumann\,\orcidlink{0000-0002-5936-631X}}
+\cstechrepAuthorListBib{Lukas Rupp and Franziska Rubenbauer and Christoph P. Neumann}
+
+% Capitalization: https://capitalizemytitle.com/style/Chicago/
+\cstechrepTitleTex{CloudDice: Cloud-Mehrspieleranwendung des Würfelspiel Kniffel}
+ % IF you need manual linebreaks in the titel, then clone the title without linebreaks for BibTeX:
+\cstechrepTitleBib{{\cstechrepTitleTex}}
+
+%\cstechrepDepartment{CyberLytics\-/Lab at the Department of Electrical Engineering, Media, and Computer Science}
+\cstechrepDepartment{CyberLytics\-/Lab an der Fakultät Elektrotechnik, Medien und Informatik} % DE
+\cstechrepInstitution{Ostbayerische Technische Hochschule Amberg\-/Weiden}
+%\cstechrepAddress{Amberg, Germany}
+\cstechrepAddress{Amberg, Deutschland} % DE
+%\cstechrepSeries{Technical Reports}
+\cstechrepSeries{Technische Berichte} % DE
+\cstechrepYear{2024}
+\cstechrepMonth{3}
+\cstechrepNumber{CL-\cstechrepYear{}-42}
+%\cstechrepLang{english}  % en-US
+\cstechrepLang{ngerman} % DE
+
+% Special remark on babel/csquotes terminology in regard with US-vs-UK:
+% en-US  = [english]/[american]/[usenglish] (+ [canadian])
+% en-UK  =           [british] /[ukenglish] (+ [australian]) <OXFORD>
+% For cs-techrep (like ACM), the recommended english variant is en-US!
+
+% DO NOT DELETE THIS:
+\filecontentsForceExpansion|[] % force command expansion inside a filecontents* environment
+\begin{filecontents*}[overwrite]{selfref.bib}
+    @TECHREPORT{selfref,
+        author = {|cstechrepAuthorListBib},
+        title  = {\cstechrepTitleBib},
+        institution = {\cstechrepInstitution, \cstechrepDepartment},
+        series = {\cstechrepSeries},
+        number = {\cstechrepNumber},
+        year   = {|cstechrepYear},
+        month  = {|cstechrepMonth},
+        langid  = {|cstechrepLang},
+    }
+\end{filecontents*}
+
+% ======================================================================
+
+\usepackage{fontawesome} % i.a., \faWarning{}
+\usepackage{relsize}     % i.a., \textsmaller{...}
+\usepackage{lipsum}      % for blindtext
+
+% ======================================================================
+
+% cf. https://ctan.org/pkg/acronym
+% Usage:
+% singular, within sentence       = \ac{gui}
+% singular, beginning of sentence = \Ac{gui}
+% plural, within sentence         = \acp{gui}
+% plural, beginning of sentence   = \Acp{gui}
+\begin{acronym}
+    \acro{gui}[GUI]{Graphical User Interface}
+    \acro{ide}[IDE]{Integrated Development Environment}
+\end{acronym}
+
+% https://www.silbentrennung24.de/
+% https://www.hyphenation24.com/
+\hyphenation{block-chain block-chains Ethe-re-um}
+
+\begin{document}
+\selectlanguage{\cstechrepLang}
+
+\maketitle
+
+\begin{abstract}
+    Web-Anwendung - React - Express - AWS - Docker - JavaScript - Node.js - Socket.io - REST
+\end{abstract}
+
+% A list of IEEE Computer Society appoved keywords can be obtained at
+% http://www.computer.org/mc/keywords/keywords.htm
+%\begin{IEEEkeywords}
+%template; lorem ipsum.
+%\end{IEEEkeywords}
+
+\section{Mission Statement}
+    CloudDice ist eine cloud-basierte Webanwendung, die es Benutzern ermöglicht, das klassische Würfelspiel Kniffel online zu spielen. 
+    Dieses Spiel, auch bekannt als Yahtzee, wird mit fünf Würfeln, einem Würfelbecher und einem speziellen Spielblock gespielt und orientiert sich im Design am Original Pen-and-Paper/Brettspiel. 
+    Das Hauptaugenmerk der Anwendung liegt auf der Containerisierung und der Bereitstellung in der Cloud, wodurch mehrere Spieler gleichzeitig in einer Lobby spielen können, um geographische Distanzen zu überwinden. 
+    Alles, was dafür benötigt wird, ist ein Gerät mit Webbrowser und eine Internetverbindung
+
+\section{Kontextabgrenzung}
+    Die Webanwendung wird im Rahmen einer Studienarbeit an der OTH Amberg-Weiden entwickelt. 
+    Sie dient zu Lern- und Testzwecken und wird nicht kommerziell genutzt. 
+    Es besteht die Möglichkeit, die Anwendung bei persönlichem Interesse in Zukunft weiterzuentwickeln.
+
+\section{Qualitätsziele}
+-	Gute Benutzbarkeit: CloudDice ist intuitiv und ohne Erklärung für Benutzer aller Altersklassen bedienbar.
+-	Hohe Zuverlässigkeit: Das System steht den Spielern jederzeit zur Verfügung und stellt offene Lobbies in Echtzeit dar.
+-	Gute Wartbarkeit: Die Webanwendung ist ohne großen Administrationsaufwand betreibbar und leicht um zusätzliche Features erweiterbar. 
+                      Der Code ist ausreichend kommentiert und sauber geschrieben. 
+                      Die Funktionen der Anwendung sind durch Tests geprüft und funktionieren wie erwartet.
+Vielleicht:
+            o	Skalierbarkeit: Das System kann problemlos auf eine größere Anzahl von Benutzern und Spielelobbys skaliert werden, ohne Leistungseinbußen.
+            o	Kompatibilität: CloudDice läuft auf verschiedenen Geräten und Webbrowsern reibungslos und gewährleistet eine konsistente Benutzererfahrung.
+
+
+\section{Rahmenbedingungn}
+-	Zeitlicher Rahmen: Das Projekt ist innerhalb von fünf Kalenderwochen abzuschließen.
+-	Technischer Anspruch: Die Anwendung soll so einfach gestaltet werden, dass sie im gegebenen Zeitraum umgesetzt werden kann. 
+                          Zudem muss sie eindeutig dem Themenbereich Cloud-Computing zugeordnet werden können.
+
+\section{Architekturentscheidung}
+Bei der Umsetzung von CloudDice haben wir uns für eine Web-Anwendung entschieden, um eine breite Zugänglichkeit über verschiedene Geräte und Plattformen hinweg zu gewährleisten. 
+Es wird die bewährte Skriptsprache JavaScript verwendet, welche eine dynamische Typisierung ermöglicht und eine flexible Entwicklung unterstützt.
+
+Für die Entwicklung der Benutzeroberfläche wird das REACT-Framwork verwendet, zusatzlich Vyte % Ergänzen durch Franzi
+
+Für die serverseitige Entwicklung wird die plattformübergreifende Node.js-Laufzeitumgebung genutzt. 
+Der serverseitige Code wird in JavaScript geschrieben. 
+Node.js bietet eine effiziente und skalierbare Plattform für die Ausführung der Webanwendung.
+Außerdem wird das Express.js-Framework wird eingesetzt, da es zahlreiche leistungsfähige Features und Funktionen für Webanwendungen bietet und Node.js erweitert.
+
+Für die Echtzeitkommunikation wird die JavaScript-Bibliothek Socket.io verwendet. 
+Diese ermöglicht eine bidirektionale Kommunikation zwischen Server und Client und nutzt das WebSocket-Protokoll.
+
+Die ordnungsgemäße Kombination dieser Technologien und Frameworks ermöglicht die Erstellung einer benutzerfreundlichen und leistungsfähigen Webanwendung, die ein umfangreiches Spielerlebnis bietet.
+
+%AWS für Deployment
+%Docker für Containerisierung
+%REST-Schnittstelle?
+%Eine Datenbank ist nicht nötig, da die Daten nur pro Spiel gespeichert werden.
+
+\section{Beschreibung der Containerisierung}
+
+\section{Herausforderungen während der Entwicklung}
+
+\section{Ausblick}
+
+% ======== References =========
+\sloppy
+\printbibliography[notcategory=selfref]
+
+\end{document}
