@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState, useRef, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import Avatar from "@mui/material/Avatar";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
@@ -8,38 +9,70 @@ import ListItem from "@mui/material/ListItem";
 import ListItemAvatar from "@mui/material/ListItemAvatar";
 import ListItemText from "@mui/material/ListItemText";
 import Button from "@mui/material/Button";
-import TextField from "@mui/material/TextField";
+import FormGroup from "@mui/material/FormGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Switch from "@mui/material/Switch";
+import DiceSelection from "../components/DiceSelection";
+import Scorecard from "../components/ScoreCard";
 
 function Game() {
-  // Dummy-Spielerdaten
-  const players = [
-    { name: "Spieler 1", points: 10 },
-    { name: "Spieler 2", points: 20 },
-    { name: "Spieler 3", points: 30 },
-  ];
+  const navigate = useNavigate();
+  const location = useLocation();
+  const {
+    id: LobbyId = 0,
+    players: playerNames = [],
+    ownName = "Default",
+  } = location.state || {};
+  const players = playerNames.map((name) => ({ name, points: 0 }));
 
-  // Dummy-Würfeldaten
-  const dice = [1, 2, 3, 4, 5];
+  const dice = [true, true, true, true, true];
+  const [checked, setChecked] = useState(dice.map(() => true));
+  const [diceResults, setDiceResults] = useState([0, 0, 0, 0, 0]);
+  const [possibleCombinations, setPossibleCombinations] = useState([]);
+  const [countWurf, setCountWurf] = useState(0);
 
-  // Ergebnisblatt-Kategorien
-  const scorecardCategories = [
-    "Einsen",
-    "Zweien",
-    "Dreien",
-    "Vieren",
-    "Fünfen",
-    "Sechsen",
-    "Gesamter oberer Bereich",
-    "Bonus (bei 63 Punkten oder mehr)",
-    "Dreierpasch",
-    "Viererpasch",
-    "Full House (25 Punkte)",
-    "Kleine Straße (30 Punkte)",
-    "Große Straße (40 Punkte)",
-    "Kniffel (50 Punkte)",
-    "Chance",
-    "Gesamtsumme",
-  ];
+  function roll_dice() {
+    return Math.floor(Math.random() * 6) + 1;
+  }
+
+  function clickWuerfeln(count_dices = [true, true, true, true, true]) {
+    //setCountWurf(countWurf + 1);
+    if (countWurf > 3) {
+      //Es darf nicht mehr als drei mal gewürfelt werden
+      return;
+    } else {
+      console.log(count_dices);
+      const newDiceResults = count_dices.map((shouldRoll, index) =>
+        shouldRoll ? roll_dice() : diceResults[index]
+      );
+      setDiceResults(newDiceResults);
+      setPossibleCombinations(["Einser", "Vierer"]);
+      // fetch(`http://localhost:3000/lobby/${LobbyId}/roll-dice`, {
+      //   method: "POST",
+      //   headers: {
+      //     "Content-Type": "application/json",
+      //   },
+      //   body: JSON.stringify({ playerName: ownName, reroll: count_dices }),
+      // })
+      //   .then((response) => response.json())
+      //   .then((data) => {
+      //     console.log(data);
+      //     setDiceResults(data.diceResults);
+      //      setPossibleCombinations(data.possibleCombinations);
+      //   })
+      //   .catch((error) => {
+      //     console.error("Error:", error);
+      //   });
+    }
+  }
+
+  const handleChange = (index) => {
+    setChecked((prevChecked) => {
+      const newChecked = [...prevChecked];
+      newChecked[index] = !newChecked[index];
+      return newChecked;
+    });
+  };
 
   return (
     <div>
@@ -77,16 +110,16 @@ function Game() {
         </Grid>
         <Grid item xs={6}>
           <Box border={1} p={2} m={2}>
-            <Typography variant="h5">Würfelbereich:</Typography>
-            {dice.map((die, index) => (
-              <Typography variant="h6" key={index}>
-                Würfel {index + 1}: {die}
-              </Typography>
-            ))}
+            <Typography variant="h6">Würfelbereich:</Typography>
+            <DiceSelection
+              diceResults={diceResults}
+              checked={checked}
+              handleChange={handleChange}
+            />
             <Button
               variant="contained"
               onClick={() => {
-                /* Hier würfeln Funktion aufrufen */
+                clickWuerfeln(checked);
               }}
             >
               Würfeln
@@ -94,15 +127,11 @@ function Game() {
           </Box>
         </Grid>
         <Grid item xs={3}>
-          <Box border={1} p={2} m={2}>
-            <Typography variant="h5">Ergebnisblatt:</Typography>
-            {scorecardCategories.map((category, index) => (
-              <div key={index}>
-                <Typography variant="h6">{category}:</Typography>
-                <TextField variant="outlined" />
-              </div>
-            ))}
-          </Box>
+          <Scorecard
+            LobbyId={LobbyId}
+            ownName={ownName}
+            possibleCombinations={possibleCombinations}
+          />
         </Grid>
       </Grid>
     </div>
