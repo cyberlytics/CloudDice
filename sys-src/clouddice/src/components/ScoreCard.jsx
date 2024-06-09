@@ -44,6 +44,8 @@ const Scorecard = ({ LobbyId, ownName, possibleCombinations }) => {
     }, {})
   );
 
+  const [usedCombinations, setUsedCombinations] = useState([]);
+
   // Funktion handleClickCategory hier einfügen
   function handleClickCategory(combination) {
     // const url = `http://localhost:3000/lobby/${LobbyId}/select-combination`;
@@ -94,8 +96,12 @@ const Scorecard = ({ LobbyId, ownName, possibleCombinations }) => {
     );
 
     // Dann aktivieren wir die Buttons, die in den möglichen Kombinationen enthalten sind
+    // und nicht in usedCombinations enthalten sind
     combinationsState.forEach((combination) => {
-      if (buttonRefs.current[combination]) {
+      if (
+        buttonRefs.current[combination] &&
+        !usedCombinations.includes(combination)
+      ) {
         buttonRefs.current[combination].disabled = false;
         setButtonDisabled((prevState) => ({
           ...prevState,
@@ -103,11 +109,50 @@ const Scorecard = ({ LobbyId, ownName, possibleCombinations }) => {
         }));
       }
     });
+
+    // Buttons, die in usedCombinations enthalten sind, bleiben deaktiviert
+    usedCombinations.forEach((combination) => {
+      if (buttonRefs.current[combination]) {
+        buttonRefs.current[combination].disabled = true;
+        setButtonDisabled((prevState) => ({
+          ...prevState,
+          [combination]: true,
+        }));
+      }
+    });
   };
+
+  function getUsedCombinations() {
+    const url = `http://localhost:3000/lobby/${LobbyId}/player/${ownName}`;
+
+    fetch(url, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        playerName: ownName,
+        requestedProperties: "usedCombinations",
+      }),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Netzwerkantwort war nicht ok");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        console.log(data);
+        setUsedCombinations(data.usedCombinations);
+      })
+      .catch((error) => {
+        console.error("Es gab ein Problem mit der Fetch-Operation:", error);
+      });
+  }
 
   useEffect(() => {
     console.log(possibleCombinations, "HIER");
     enableButtonsBasedOnCombinations(possibleCombinations);
+    getUsedCombinations();
   }, [possibleCombinations]);
 
   return (

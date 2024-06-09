@@ -9,9 +9,6 @@ import ListItem from "@mui/material/ListItem";
 import ListItemAvatar from "@mui/material/ListItemAvatar";
 import ListItemText from "@mui/material/ListItemText";
 import Button from "@mui/material/Button";
-import FormGroup from "@mui/material/FormGroup";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import Switch from "@mui/material/Switch";
 import DiceSelection from "../components/DiceSelection";
 import Scorecard from "../components/ScoreCard";
 
@@ -134,6 +131,15 @@ function Game() {
           />
         </Grid>
       </Grid>
+      <Button
+        onClick={() => {
+          navigate("/result", {
+            state: { id: LobbyId, players: players, ownName: ownName },
+          });
+        }}
+      >
+        Spiel beenden
+      </Button>
     </div>
   );
 }
