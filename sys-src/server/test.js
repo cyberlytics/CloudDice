@@ -115,11 +115,11 @@ describe('kniffel.js-Test', () => {
         player.addRoll([1, 1, 1, 2, 3]);
         const combinations = getPossibleCombinations(player);
         expect(combinations).toEqual(expect.arrayContaining([
-            { value: 'Einser', count: 3, sum: 3 },
-            { value: 'Zweier', count: 1, sum: 2 },
-            { value: 'Dreier', count: 1, sum: 3 },
-            { value: 'Dreierpasch', count: 8},
-            { value: 'Chance', count: 8 },
+            { value: 'Einser', sum: 3 },
+            { value: 'Zweier',  sum: 2 },
+            { value: 'Dreier', sum: 3 },
+            { value: 'Dreierpasch', sum: 8},
+            { value: 'Chance', sum: 8 },
         ]));
     });
 
@@ -187,15 +187,15 @@ describe('kniffel.js-Test', () => {
     //Lobbies werden nicht global gespeichert, deshalb kann dieser Test nicht funktionieren
     test('getOpenLobbies - should return a list of open lobbies', () => {
         const lobbies = getLobbies();
-        lobbies.length = 0; // Leert das Array
+        lobbies.length = 0;
         lobbies.push(
             { code: '123', players: [{ name: 'Player1' }, { name: 'Player2' }] },
             { code: '456', players: [{ name: 'Player3' }, { name: 'Player4' }, { name: 'Player5' }, { name: 'Player6' }] }
         );
         const openLobbies = getOpenLobbies();
         const expectedOpenLobbies = [
-            { code: '123', playerCount: 2, isFull: false },
-            { code: '456', playerCount: 4, isFull: true }
+            { code: '123', playerCount: 2, isGameStarted: false, isFull: false, players: ['Player1', 'Player2' ]},
+            { code: '456', playerCount: 4, isGameStarted: false, isFull: true, players: ['Player3', 'Player4', 'Player5', 'Player6' ] }
         ];
         expect(openLobbies).toEqual(expectedOpenLobbies);
     });
