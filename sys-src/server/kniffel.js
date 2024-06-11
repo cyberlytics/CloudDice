@@ -146,11 +146,11 @@ function getOpenLobbies() {
         return {
             code: lobby.code,
             playerCount: lobby.players.length,
-            isFull: lobby.players.length >= 4
+            isFull: lobby.players.length >= 4,
+            players: lobby.players.map(player => player.name)
         };
     });
 }
-
 
 function disconnectFromLobby(lobbyCode, playerName) {
     const lobby = getLobbies().find(lobby => lobby.code === lobbyCode);
@@ -339,9 +339,9 @@ function resetScores(lobbyCode) {
 
 // Beispielaufruf zur Überprüfung
 
-
 const lobby = createLobby();
 const player = joinLobby(lobby.code, 'Alice');
+console.log(getOpenLobbies());
 console.log(startGame(lobby.code));
 console.log(rollDice(player));
 console.log(rollDice(player, [true, true, false, false, false]));
