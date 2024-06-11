@@ -94,7 +94,7 @@ function createLobby() {
     const newLobby = {
         code: lobbyCode,
         players: [],
-        gameData: {}
+        gameData: { }
     };
     addLobby(newLobby);
     return newLobby;
@@ -147,7 +147,8 @@ function getOpenLobbies() {
             code: lobby.code,
             playerCount: lobby.players.length,
             isFull: lobby.players.length >= 4,
-            players: lobby.players.map(player => player.name)
+            players: lobby.players.map(player => player.name),
+            isGameStarted: lobby.gameData ? lobby.gameData.started : false
         };
     });
 }
@@ -202,7 +203,7 @@ function getPossibleCombinations(player) {
             count++;
             sum += sortedResults[i];
         } else {
-            combinations.push({ value: upperSectionCombinations[lastResult - 1], count, sum });
+            combinations.push({ value: upperSectionCombinations[lastResult - 1], sum });
             maxCount = Math.max(maxCount, count);
             count = 1;
             sum = sortedResults[i];
@@ -210,30 +211,30 @@ function getPossibleCombinations(player) {
         }
     }
     if (upperSectionCombinations[lastResult - 1]) {
-        combinations.push({ value: upperSectionCombinations[lastResult - 1], count, sum });
+        combinations.push({ value: upperSectionCombinations[lastResult - 1], sum });
     }
     maxCount = Math.max(maxCount, count);
 
     let totalSum = sortedResults.reduce((a, b) => a + b, 0);
     if (maxCount >= 3) {
-        combinations.push({ value: 'Dreierpasch', count: totalSum });
+        combinations.push({ value: 'Dreierpasch', sum: totalSum });
     }
     if (maxCount >= 4) {
-        combinations.push({ value: 'Viererpasch', count: totalSum });
+        combinations.push({ value: 'Viererpasch', sum: totalSum });
     }
     if (combinations.some(comb => comb.count === 2) && combinations.some(comb => comb.count === 3)) {
-        combinations.push({ value: 'Full House', count: 25 });
+        combinations.push({ value: 'Full House', sum: 25 });
     }
     if (sortedResults.join(',').includes('1,2,3,4') || sortedResults.join(',').includes('2,3,4,5') || sortedResults.join(',').includes('3,4,5,6')) {
-        combinations.push({ value: 'Kleine Straße', count: 30 });
+        combinations.push({ value: 'Kleine Straße', sum: 30 });
     }
     if (sortedResults.join(',') === '1,2,3,4,5' || sortedResults.join(',') === '2,3,4,5,6') {
-        combinations.push({ value: 'Große Straße', count: 40 });
+        combinations.push({ value: 'Große Straße', sum: 40 });
     }
     if (maxCount === 5) {
-        combinations.push({ value: 'Kniffel', count: 50 });
+        combinations.push({ value: 'Kniffel', sum: 50 });
     }
-    combinations.push({ value: 'Chance', count: totalSum });
+    combinations.push({ value: 'Chance', sum: totalSum });
 
     return combinations;
 }
@@ -255,7 +256,7 @@ function selectCombination(lobbyCode, playerName, combination) {
     const diceResults = player.currentTurn.getRollResults();
     const possibleCombinations = getPossibleCombinations(player);
     const selectedCombination = possibleCombinations.find(comb => comb.value === combination);
-    points = selectedCombination ? selectedCombination.count : 0;
+    points = selectedCombination ? selectedCombination.sum : 0;
     player.useCombination(combination, points);
     player.endTurn();
     return { success: true, combination, points };
@@ -346,21 +347,21 @@ console.log(startGame(lobby.code));
 console.log(rollDice(player));
 console.log(rollDice(player, [true, true, false, false, false]));
 console.log(rollDice(player, [false, false, false, true, true]));
-console.log(selectCombination(lobby.code, player.name, 'Chance'));
+console.log(selectCombination(lobby.code, player.name, 'Zweier'));
 console.log(player.results);
 console.log(player.usedCombinations);
 console.log(endTurnAndSelectNextPlayer(lobby.code));
-console.log(rollDice(player));
-console.log(rollDice(player, [true, true, false, false, false]));
-console.log(rollDice(player, [false, false, false, true, true]));
-console.log(selectCombination(lobby.code, player.name, 'Kniffel'));
-console.log(player.results);
-console.log(player.usedCombinations);
-console.log(endTurnAndSelectNextPlayer(lobby.code));
-console.log('Upper Section Points:', player.calculateUpperSectionPoints());
-console.log('Lower Section Points:', player.calculateLowerSectionPoints());
-console.log('Total Points:', player.calculateTotalPoints());
-console.log(resetScores(lobby.code));
+//console.log(rollDice(player));
+//console.log(rollDice(player, [true, true, false, false, false]));
+//console.log(rollDice(player, [false, false, false, true, true]));
+//console.log(selectCombination(lobby.code, player.name, 'Kniffel'));
+//console.log(player.results);
+//console.log(player.usedCombinations);
+//console.log(endTurnAndSelectNextPlayer(lobby.code));
+//console.log('Upper Section Points:', player.calculateUpperSectionPoints());
+//console.log('Lower Section Points:', player.calculateLowerSectionPoints());
+//console.log('Total Points:', player.calculateTotalPoints());
+//console.log(resetScores(lobby.code));
 
 
 module.exports = {
