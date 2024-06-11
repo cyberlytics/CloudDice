@@ -148,7 +148,8 @@ function getOpenLobbies() {
             playerCount: lobby.players.length,
             isFull: lobby.players.length >= 4,
             players: lobby.players.map(player => player.name),
-            isGameStarted: lobby.gameData ? lobby.gameData.started : false
+            isGameStarted: lobby.gameData ? lobby.gameData.started : false,
+            currentPlayerIndex: lobby.gameData ? lobby.gameData.currentPlayerIndex : null
         };
     });
 }
@@ -344,6 +345,7 @@ const lobby = createLobby();
 const player = joinLobby(lobby.code, 'Alice');
 console.log(getOpenLobbies());
 console.log(startGame(lobby.code));
+console.log(getOpenLobbies());
 console.log(rollDice(player));
 console.log(rollDice(player, [true, true, false, false, false]));
 console.log(rollDice(player, [false, false, false, true, true]));
