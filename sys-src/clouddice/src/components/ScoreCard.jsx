@@ -123,17 +123,9 @@ const Scorecard = ({ LobbyId, ownName, possibleCombinations }) => {
   };
 
   function getUsedCombinations() {
-    const url = `http://localhost:3000/lobby/${LobbyId}/player/${ownName}`;
+    const url = `http://localhost:3000/lobby/${LobbyId}/player/${ownName}?properties=usedCombinations`;
 
-    fetch(url, {
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        playerName: ownName,
-        requestedProperties: "usedCombinations",
-      }),
-    })
+    fetch(url)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Netzwerkantwort war nicht ok");
