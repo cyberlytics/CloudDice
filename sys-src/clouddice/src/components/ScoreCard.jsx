@@ -22,7 +22,12 @@ const scorecardCategories = [
   "Gesamtsumme",
 ];
 
-const Scorecard = ({ LobbyId, ownName, possibleCombinations }) => {
+const Scorecard = ({
+  LobbyId,
+  ownName,
+  possibleCombinations,
+  setWaitingForPlayer,
+}) => {
   const buttonRefs = useRef(
     scorecardCategories.reduce((acc, category) => {
       acc[category] = null;
@@ -48,41 +53,39 @@ const Scorecard = ({ LobbyId, ownName, possibleCombinations }) => {
 
   // Funktion handleClickCategory hier einfügen
   function handleClickCategory(combination) {
-    // const url = `http://localhost:3000/lobby/${LobbyId}/select-combination`;
-    // const requestOptions = {
-    //   method: "POST",
-    //   headers: {
-    //     "Content-Type": "application/json",
-    //   },
-    //   body: JSON.stringify({
-    //     playerName: ownName,
-    //     combination: combination,
-    //   }),
-    // };
-    // fetch(url, requestOptions)
-    //   .then((response) => {
-    //     if (!response.ok) {
-    //       throw new Error("Fehler beim Auswählen der Kombination");
-    //     }
-    //     return response.json();
-    //   })
-    //   .then((data) => {
-    //     console.log("Erfolg:", data);
-    //     if (data.success) {
-    //       setCategoryScores((prevScores) => ({
-    //         ...prevScores,
-    //         [data.combination]: data.points,
-    //       }));
-    //     }
-    //   })
-    //   .catch((error) => {
-    //     console.error("Fehler:", error);
-    //   });
-    setCategoryScores((prevScores) => ({
-      ...prevScores,
-      [combination]: 10,
-    }));
+    const url = `http://localhost:3000/lobby/${LobbyId}/select-combination`;
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        playerName: ownName,
+        combination: combination,
+      }),
+    };
+    fetch(url, requestOptions)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Fehler beim Auswählen der Kombination");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        console.log("Erfolg:", data);
+        if (data.success) {
+          setCategoryScores((prevScores) => ({
+            ...prevScores,
+            [data.combination]: data.points,
+          }));
+          endTurn();
+        }
+      })
+      .catch((error) => {
+        console.error("Fehler:", error);
+      });
   }
+
   const enableButtonsBasedOnCombinations = (combinationsState) => {
     // Zuerst deaktivieren wir alle Buttons
     Object.values(buttonRefs.current).forEach((button) => {
@@ -97,27 +100,38 @@ const Scorecard = ({ LobbyId, ownName, possibleCombinations }) => {
 
     // Dann aktivieren wir die Buttons, die in den möglichen Kombinationen enthalten sind
     // und nicht in usedCombinations enthalten sind
-    combinationsState.forEach((combination) => {
-      if (
-        buttonRefs.current[combination] &&
-        !usedCombinations.includes(combination)
-      ) {
-        buttonRefs.current[combination].disabled = false;
-        setButtonDisabled((prevState) => ({
-          ...prevState,
-          [combination]: false,
-        }));
-      }
-    });
-
-    // Buttons, die in usedCombinations enthalten sind, bleiben deaktiviert
-    usedCombinations.forEach((combination) => {
-      if (buttonRefs.current[combination]) {
-        buttonRefs.current[combination].disabled = true;
-        setButtonDisabled((prevState) => ({
-          ...prevState,
-          [combination]: true,
-        }));
+    Object.entries(combinationsState).forEach((combination) => {
+      //console.log(combination[1].value, "combination");
+      if (usedCombinations === undefined) {
+        if (buttonRefs.current[combination[1].value]) {
+          buttonRefs.current[combination[1].value].disabled = false;
+          setButtonDisabled((prevState) => ({
+            ...prevState,
+            [combination[1].value]: false,
+          }));
+        }
+      } else {
+        if (
+          buttonRefs.current[combination[1].value] &&
+          !(combination[1].value in usedCombinations)
+        ) {
+          buttonRefs.current[combination[1].value].disabled = false;
+          setButtonDisabled((prevState) => ({
+            ...prevState,
+            [combination[1].value]: false,
+          }));
+        }
+        /// Buttons, die in usedCombinations enthalten sind, bleiben deaktiviert
+        usedCombinations.forEach((usedCombination) => {
+          const combinationValue = usedCombination.value; // Zugriff auf den Wert der Kombination
+          if (buttonRefs.current[combinationValue]) {
+            buttonRefs.current[combinationValue].disabled = true;
+            setButtonDisabled((prevState) => ({
+              ...prevState,
+              [combinationValue]: true,
+            }));
+          }
+        });
       }
     });
   };
@@ -133,18 +147,48 @@ const Scorecard = ({ LobbyId, ownName, possibleCombinations }) => {
         return response.json();
       })
       .then((data) => {
-        console.log(data);
-        setUsedCombinations(data.usedCombinations);
+        setUsedCombinations(data.usedCombinations.value);
       })
       .catch((error) => {
         console.error("Es gab ein Problem mit der Fetch-Operation:", error);
       });
   }
 
+  function endTurn() {
+    const url = `http://localhost:3000/lobby/${LobbyId}/endturn`;
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    };
+    fetch(url, requestOptions)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Fehler beim Auswählen der Kombination");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        console.log("Erfolg:", data);
+        if (data.success) {
+          if (data.nextPlayer === ownName) {
+            console.log("setWaitingForPlayer");
+            setWaitingForPlayer(false);
+          } else {
+            console.log("setWaitingForPlayer");
+            setWaitingForPlayer(true);
+          }
+        }
+      })
+      .catch((error) => {
+        console.error("Fehler:", error);
+      });
+  }
+
   useEffect(() => {
-    console.log(possibleCombinations, "HIER");
-    enableButtonsBasedOnCombinations(possibleCombinations);
     getUsedCombinations();
+    enableButtonsBasedOnCombinations(possibleCombinations);
   }, [possibleCombinations]);
 
   return (

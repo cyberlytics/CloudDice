@@ -11,6 +11,7 @@ import ListItemText from "@mui/material/ListItemText";
 import Button from "@mui/material/Button";
 import DiceSelection from "../components/DiceSelection";
 import Scorecard from "../components/ScoreCard";
+import AlertWaitingForNextPlayer from "../components/AlertWaitingForNextPlayer";
 
 function Game() {
   const navigate = useNavigate();
@@ -19,6 +20,7 @@ function Game() {
     id: LobbyId = 0,
     players: playerNames = [],
     ownName = "Default",
+    starting = false,
   } = location.state || {};
   const players = playerNames.map((name) => ({ name, points: 0 }));
 
@@ -27,39 +29,29 @@ function Game() {
   const [diceResults, setDiceResults] = useState([0, 0, 0, 0, 0]);
   const [possibleCombinations, setPossibleCombinations] = useState([]);
   const [countWurf, setCountWurf] = useState(0);
-
-  function roll_dice() {
-    return Math.floor(Math.random() * 6) + 1;
-  }
+  const [waitingForPlayer, setWaitingForPlayer] = useState(false);
 
   function clickWuerfeln(count_dices = [true, true, true, true, true]) {
-    //setCountWurf(countWurf + 1);
+    setCountWurf(countWurf + 1);
     if (countWurf > 3) {
       //Es darf nicht mehr als drei mal gewürfelt werden
       return;
     } else {
-      console.log(count_dices);
-      const newDiceResults = count_dices.map((shouldRoll, index) =>
-        shouldRoll ? roll_dice() : diceResults[index]
-      );
-      setDiceResults(newDiceResults);
-      setPossibleCombinations(["Einser", "Vierer"]);
-      // fetch(`http://localhost:3000/lobby/${LobbyId}/roll-dice`, {
-      //   method: "POST",
-      //   headers: {
-      //     "Content-Type": "application/json",
-      //   },
-      //   body: JSON.stringify({ playerName: ownName, reroll: count_dices }),
-      // })
-      //   .then((response) => response.json())
-      //   .then((data) => {
-      //     console.log(data);
-      //     setDiceResults(data.diceResults);
-      //      setPossibleCombinations(data.possibleCombinations);
-      //   })
-      //   .catch((error) => {
-      //     console.error("Error:", error);
-      //   });
+      fetch(`http://localhost:3000/lobby/${LobbyId}/roll-dice`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ playerName: ownName, reroll: count_dices }),
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          setDiceResults(data.diceResults);
+          setPossibleCombinations(data.possibleCombinations);
+        })
+        .catch((error) => {
+          console.error("Error:", error);
+        });
     }
   }
 
@@ -70,6 +62,11 @@ function Game() {
       return newChecked;
     });
   };
+
+  useEffect(() => {
+    console.log(starting, "Starting");
+    setWaitingForPlayer(!starting);
+  }, [starting]);
 
   return (
     <div>
@@ -128,8 +125,14 @@ function Game() {
             LobbyId={LobbyId}
             ownName={ownName}
             possibleCombinations={possibleCombinations}
+            setWaitingForPlayer={setWaitingForPlayer}
           />
         </Grid>
+      </Grid>
+      <Grid item xs={6}>
+        <AlertWaitingForNextPlayer
+          isOpen={waitingForPlayer}
+        ></AlertWaitingForNextPlayer>
       </Grid>
       <Button
         onClick={() => {

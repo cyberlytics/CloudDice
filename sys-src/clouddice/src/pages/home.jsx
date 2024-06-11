@@ -51,6 +51,7 @@ function Home() {
     })
       .then((response) => response.json())
       .then((data) => {
+        console.log(data);
         joinLobby(data.code, ownName, true);
       })
       .catch((error) => {
@@ -73,14 +74,10 @@ function Home() {
     );
 
     if (response.ok) {
-      const playerData = await response.json();
-      const playerNames = playerData.map((player) => player.name);
-      console.log(playerNames);
       navigate("/lobby", {
         state: {
           host: isHost,
           id: lobbyId,
-          players: playerNames,
           ownName: ownName,
         },
       });
