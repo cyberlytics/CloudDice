@@ -35,11 +35,10 @@ function Lobby() {
         throw new Error("Netzwerkantwort war nicht ok");
       }
       const data = await response.json();
-      console.log(data.startingPlayer);
+      console.log(data.startingPlayer.name);
       if (data.success) {
-        setStartingPlayer(data.startingPlayer);
-        if (startingPlayer === ownName) {
-          console.log(ownName, true);
+        setStartingPlayer(data.startingPlayer.name);
+        if (data.startingPlayer.name === ownName) {
           navigate("/game", {
             state: {
               id: LobbyId,
@@ -49,7 +48,6 @@ function Lobby() {
             },
           });
         } else {
-          console.log(ownName, true);
           navigate("/game", {
             state: {
               id: LobbyId,
@@ -89,7 +87,6 @@ function Lobby() {
     if (matchingLobby.isGameStarted) {
       clearTimeout(checkLobbyStatusTimeout);
       if (startingPlayer === ownName) {
-        console.log(ownName, true);
         navigate("/game", {
           state: {
             id: LobbyId,
@@ -99,7 +96,6 @@ function Lobby() {
           },
         });
       } else {
-        console.log(ownName, false);
         navigate("/game", {
           state: {
             id: LobbyId,

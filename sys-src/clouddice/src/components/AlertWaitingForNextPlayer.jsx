@@ -5,16 +5,27 @@ import Alert from "@mui/material/Alert";
 
 function AlertWaitingForNextPlayer({ isOpen }) {
   const [open, setOpen] = useState(false);
+  const [checkLobbyStatusTimeout, setCheckLobbyStatusTimeout] = useState(null);
 
-  var count = 0;
   useEffect(() => {
-    count++;
-    if (count == 0) {
-      console.log(isOpen, "isOpen");
-      setOpen(isOpen);
-      count = 0;
-    }
+    setOpen(isOpen);
+    checkLobbyStatus();
   }, [isOpen]);
+
+  async function checkLobbyStatus() {
+    const response = await fetch(`http://localhost:3000/lobby/open-lobbies`);
+    const data = await response.json();
+    const matchingLobby = data.find((lobby) => lobby.code === LobbyId);
+    if (matchingLobby.isGameStarted) {
+      clearTimeout(checkLobbyStatusTimeout);
+      if (startingPlayer === ownName) {
+      } else {
+      }
+    } else {
+      console.log("Warte auf Spielstart...");
+      setCheckLobbyStatusTimeout(setTimeout(checkLobbyStatus, 2000)); // Alle 2 Sekunden erneut überprüfen
+    }
+  }
 
   return (
     <div>

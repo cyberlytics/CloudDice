@@ -173,10 +173,8 @@ const Scorecard = ({
         console.log("Erfolg:", data);
         if (data.success) {
           if (data.nextPlayer === ownName) {
-            console.log("setWaitingForPlayer");
             setWaitingForPlayer(false);
           } else {
-            console.log("setWaitingForPlayer");
             setWaitingForPlayer(true);
           }
         }

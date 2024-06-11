@@ -64,7 +64,6 @@ function Game() {
   };
 
   useEffect(() => {
-    console.log(starting, "Starting");
     setWaitingForPlayer(!starting);
   }, [starting]);
 
@@ -115,6 +114,7 @@ function Game() {
               onClick={() => {
                 clickWuerfeln(checked);
               }}
+              disabled={countWurf > 3}
             >
               Würfeln
             </Button>
