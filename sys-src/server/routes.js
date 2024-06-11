@@ -88,7 +88,7 @@ router.get("/lobby/open-lobbies", (req, res) => {
   }
 });
 
-router.get("/lobby/:lobbyCode/player/:playerName", (req, res) => {
+router.post("/lobby/:lobbyCode/player/:playerName", (req, res) => {
   const lobbyCode = req.params.lobbyCode;
   const playerName = req.params.playerName;
   const requestedProperties = req.query.properties;
