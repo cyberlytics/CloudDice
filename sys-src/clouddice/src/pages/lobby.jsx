@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Button,
   Typography,
@@ -18,7 +18,8 @@ function Lobby() {
     id: LobbyId = 0,
     ownName = "Default",
   } = location.state || {};
-  const [checkLobbyStatusTimeout, setCheckLobbyStatusTimeout] = useState(null);
+  const checkLobbyStatusTimeout = useRef();
+  const playerTimeoutRef = useRef();
 
   const startGame = async () => {
     try {
@@ -63,21 +64,14 @@ function Lobby() {
     }
   };
 
-  function getPlayerNames() {
-    fetch("http://localhost:3000/lobby/open-lobbies")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Netzwerkantwort war nicht ok");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        const matchingLobby = data.find((lobby) => lobby.code === LobbyId);
-        setPlayers(matchingLobby.players);
-      })
-      .catch((error) => {
-        console.error("Fehler beim Abrufen der offenen Lobbys:", error);
-      });
+  async function getPlayerNames() {
+    const response = await fetch("http://localhost:3000/lobby/open-lobbies");
+    const data = await response.json();
+    const matchingLobby = data.find((lobby) => lobby.code === LobbyId);
+    console.log("Setplayer", matchingLobby.players);
+    setPlayers(matchingLobby.players);
+    playerTimeoutRef.current = setTimeout(getPlayerNames, 2000);
+    console.log(playerTimeoutRef.current);
   }
 
   async function checkLobbyStatus() {
@@ -85,7 +79,8 @@ function Lobby() {
     const data = await response.json();
     const matchingLobby = data.find((lobby) => lobby.code === LobbyId);
     if (matchingLobby.isGameStarted) {
-      clearTimeout(checkLobbyStatusTimeout);
+      clearTimeout(checkLobbyStatusTimeout.current);
+      clearTimeout(playerTimeoutRef.current);
       if (startingPlayer === ownName) {
         navigate("/game", {
           state: {
@@ -107,15 +102,27 @@ function Lobby() {
       }
     } else {
       console.log("Warte auf Spielstart...");
-      setCheckLobbyStatusTimeout(setTimeout(checkLobbyStatus, 2000)); // Alle 2 Sekunden erneut überprüfen
+      checkLobbyStatusTimeout.current = setTimeout(checkLobbyStatus, 2000); // Alle 2 Sekunden erneut überprüfen
     }
   }
 
+  let count = 0;
   useEffect(() => {
-    getPlayerNames();
-    if (host == false) {
-      checkLobbyStatus();
+    if (count == 0) {
+      getPlayerNames();
+      if (host == false) {
+        checkLobbyStatus();
+      }
     }
+    count++;
+    return () => {
+      if (checkLobbyStatusTimeout.current) {
+        clearTimeout(checkLobbyStatusTimeout.current);
+      }
+      if (playerTimeoutRef.current) {
+        clearTimeout(playerTimeoutRef.current);
+      }
+    };
   }, []);
 
   return (

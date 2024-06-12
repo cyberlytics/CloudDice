@@ -22,7 +22,9 @@ function Game() {
     ownName = "Default",
     starting = false,
   } = location.state || {};
-  const players = playerNames.map((name) => ({ name, points: 0 }));
+  //const [players, setPlayers] = useState(playersTemp);
+  const playersRef = useRef(playerNames);
+  const [playerPoints, setPlayerPoints] = useState(playerNames.map(() => 0));
 
   const dice = [true, true, true, true, true];
   const [checked, setChecked] = useState(dice.map(() => true));
@@ -30,13 +32,40 @@ function Game() {
   const [possibleCombinations, setPossibleCombinations] = useState([]);
   const [countWurf, setCountWurf] = useState(0);
   const [waitingForPlayer, setWaitingForPlayer] = useState(false);
+  const checkWaitingTimeout = useRef();
+
+  //Da Übergabe nicht immer Fehlerfrei ist, werden hier nochmald die Player-Namen geholt
+  async function getPlayerNames() {
+    const response = await fetch("http://localhost:3000/lobby/open-lobbies");
+    const data = await response.json();
+    const matchingLobby = data.find((lobby) => lobby.code === LobbyId);
+    playersRef.current = matchingLobby.players;
+  }
+
+  function getPlayerPoints(playerName) {
+    const url = `http://localhost:3000/lobby/${LobbyId}/player/${playerName}?properties=totalPoints`;
+
+    fetch(url)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Netzwerkantwort war nicht ok");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        return data.totalPoints;
+      })
+      .catch((error) => {
+        console.error("Es gab ein Problem mit der Fetch-Operation:", error);
+      });
+  }
 
   function clickWuerfeln(count_dices = [true, true, true, true, true]) {
-    setCountWurf(countWurf + 1);
-    if (countWurf > 3) {
-      //Es darf nicht mehr als drei mal gewürfelt werden
-      return;
+    if (countWurf >= 3) {
+      setChecked([true, true, true, true, true]);
+      setDiceResults([0, 0, 0, 0, 0]);
     } else {
+      setCountWurf(countWurf + 1);
       fetch(`http://localhost:3000/lobby/${LobbyId}/roll-dice`, {
         method: "POST",
         headers: {
@@ -63,9 +92,39 @@ function Game() {
     });
   };
 
+  async function checkWaitingStatus() {
+    const response = await fetch(`http://localhost:3000/lobby/open-lobbies`);
+    const data = await response.json();
+    const matchingLobby = data.find((lobby) => lobby.code === LobbyId);
+    const currentIndex = matchingLobby.currentPlayerIndex;
+    if (matchingLobby.players[currentIndex] === ownName) {
+      setCountWurf(0);
+      setWaitingForPlayer(false);
+    } else {
+      setWaitingForPlayer(true);
+    }
+    getPlayerNames();
+
+    checkWaitingTimeout.current = setTimeout(checkWaitingStatus, 2000); // Alle 2 Sekunden erneut überprüfen
+  }
+
   useEffect(() => {
     setWaitingForPlayer(!starting);
   }, [starting]);
+
+  useEffect(() => {
+    checkWaitingStatus();
+    let points = [];
+    playersRef.current.forEach((player, index) => {
+      const tempPoints = getPlayerPoints(player);
+      if (tempPoints == undefined) {
+        points[index] = 0;
+      } else {
+        points[index] = tempPoints;
+      }
+    });
+    setPlayerPoints(points);
+  }, []);
 
   return (
     <div>
@@ -87,14 +146,14 @@ function Game() {
               Liste der Spieler und deren Punkte:
             </Typography>
             <List>
-              {players.map((player, index) => (
+              {playersRef.current.map((player, index) => (
                 <ListItem key={index}>
                   <ListItemAvatar>
-                    <Avatar>{player.name.charAt(8)}</Avatar>
+                    <Avatar>{player.charAt(8)}</Avatar>
                   </ListItemAvatar>
                   <ListItemText
-                    primary={player.name}
-                    secondary={`Punkte: ${player.points}`}
+                    primary={player}
+                    secondary={`Punkte: ${playerPoints[index]}`}
                   />
                 </ListItem>
               ))}
@@ -114,7 +173,7 @@ function Game() {
               onClick={() => {
                 clickWuerfeln(checked);
               }}
-              disabled={countWurf > 3}
+              disabled={countWurf >= 3}
             >
               Würfeln
             </Button>
@@ -136,6 +195,7 @@ function Game() {
       </Grid>
       <Button
         onClick={() => {
+          clearTimeout(checkWaitingTimeout.current);
           navigate("/result", {
             state: { id: LobbyId, players: players, ownName: ownName },
           });

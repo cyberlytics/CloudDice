@@ -1,5 +1,12 @@
 // ScoreCard.jsx
-import { Box, Button, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Typography,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+} from "@mui/material";
 import React, { useState, useRef, useEffect } from "react";
 
 // Ergebnisblatt-Kategorien
@@ -12,6 +19,27 @@ const scorecardCategories = [
   "Sechser",
   "Gesamter oberer Bereich",
   "Bonus (bei 63 Punkten oder mehr)",
+  "Dreierpasch",
+  "Viererpasch",
+  "Full House",
+  "Kleine Straße",
+  "Große Straße",
+  "Kniffel",
+  "Chance",
+  "Gesamtsumme",
+];
+const upperHalfCategories = [
+  "Einser",
+  "Zweier",
+  "Dreier",
+  "Vierer",
+  "Fünfer",
+  "Sechser",
+  "Gesamter oberer Bereich",
+  "Bonus (bei 63 Punkten oder mehr)",
+];
+
+const lowerHalfCategories = [
   "Dreierpasch",
   "Viererpasch",
   "Full House",
@@ -51,7 +79,6 @@ const Scorecard = ({
 
   const [usedCombinations, setUsedCombinations] = useState([]);
 
-  // Funktion handleClickCategory hier einfügen
   function handleClickCategory(combination) {
     const url = `http://localhost:3000/lobby/${LobbyId}/select-combination`;
     const requestOptions = {
@@ -72,7 +99,6 @@ const Scorecard = ({
         return response.json();
       })
       .then((data) => {
-        console.log("Erfolg:", data);
         if (data.success) {
           setCategoryScores((prevScores) => ({
             ...prevScores,
@@ -122,13 +148,13 @@ const Scorecard = ({
           }));
         }
         /// Buttons, die in usedCombinations enthalten sind, bleiben deaktiviert
+        console.log(usedCombinations, "usedCombinations");
         usedCombinations.forEach((usedCombination) => {
-          const combinationValue = usedCombination.value; // Zugriff auf den Wert der Kombination
-          if (buttonRefs.current[combinationValue]) {
-            buttonRefs.current[combinationValue].disabled = true;
+          if (buttonRefs.current[usedCombination]) {
+            buttonRefs.current[usedCombination].disabled = true;
             setButtonDisabled((prevState) => ({
               ...prevState,
-              [combinationValue]: true,
+              [usedCombination]: true,
             }));
           }
         });
@@ -147,7 +173,7 @@ const Scorecard = ({
         return response.json();
       })
       .then((data) => {
-        setUsedCombinations(data.usedCombinations.value);
+        setUsedCombinations(Object.keys(data.usedCombinations));
       })
       .catch((error) => {
         console.error("Es gab ein Problem mit der Fetch-Operation:", error);
@@ -170,7 +196,6 @@ const Scorecard = ({
         return response.json();
       })
       .then((data) => {
-        console.log("Erfolg:", data);
         if (data.success) {
           if (data.nextPlayer === ownName) {
             setWaitingForPlayer(false);
@@ -187,7 +212,7 @@ const Scorecard = ({
   useEffect(() => {
     getUsedCombinations();
     enableButtonsBasedOnCombinations(possibleCombinations);
-  }, [possibleCombinations]);
+  }, [possibleCombinations, buttonRefs]);
 
   return (
     <Box border={1} p={2} m={2}>

@@ -51,7 +51,7 @@ function Home() {
     })
       .then((response) => response.json())
       .then((data) => {
-        console.log(data);
+        //console.log(data);
         joinLobby(data.code, ownName, true);
       })
       .catch((error) => {
@@ -74,6 +74,7 @@ function Home() {
     );
 
     if (response.ok) {
+      console.log(response.json());
       navigate("/lobby", {
         state: {
           host: isHost,
