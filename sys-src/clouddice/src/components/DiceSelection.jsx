@@ -1,6 +1,6 @@
 // DiceSwitches.jsx
 import React from "react";
-import { FormGroup, FormControlLabel, Switch } from "@mui/material";
+import { FormGroup, FormControlLabel, Switch, Typography } from "@mui/material";
 
 const DiceSelection = ({ diceResults, checked, handleChange }) => {
   return (
@@ -14,7 +14,11 @@ const DiceSelection = ({ diceResults, checked, handleChange }) => {
               size="small"
             />
           }
-          label={`Würfel ${index + 1} Augenzahl: ${die}`}
+          label={
+            <Typography style={{ fontSize: "1.2rem" }}>
+              {`Würfel ${index + 1} Augenzahl: ${die}`}
+            </Typography>
+          }
           key={index}
         />
       ))}

@@ -13,6 +13,25 @@ import DiceSelection from "../components/DiceSelection";
 import Scorecard from "../components/ScoreCard";
 import AlertWaitingForNextPlayer from "../components/AlertWaitingForNextPlayer";
 
+const scorecardCategories = [
+  "Einser",
+  "Zweier",
+  "Dreier",
+  "Vierer",
+  "Fünfer",
+  "Sechser",
+  "Gesamter oberer Bereich",
+  "Bonus (bei 63 Punkten oder mehr)",
+  "Dreierpasch",
+  "Viererpasch",
+  "Full House",
+  "Kleine Straße",
+  "Große Straße",
+  "Kniffel",
+  "Chance",
+  "Gesamtsumme",
+];
+
 function Game() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -23,8 +42,6 @@ function Game() {
     starting = false,
   } = location.state || {};
   //const [players, setPlayers] = useState(playersTemp);
-  const playersRef = useRef(playerNames);
-  const [playerPoints, setPlayerPoints] = useState(playerNames.map(() => 0));
 
   const dice = [true, true, true, true, true];
   const [checked, setChecked] = useState(dice.map(() => true));
@@ -33,32 +50,6 @@ function Game() {
   const [countWurf, setCountWurf] = useState(0);
   const [waitingForPlayer, setWaitingForPlayer] = useState(false);
   const checkWaitingTimeout = useRef();
-
-  //Da Übergabe nicht immer Fehlerfrei ist, werden hier nochmald die Player-Namen geholt
-  async function getPlayerNames() {
-    const response = await fetch("http://localhost:3000/lobby/open-lobbies");
-    const data = await response.json();
-    const matchingLobby = data.find((lobby) => lobby.code === LobbyId);
-    playersRef.current = matchingLobby.players;
-  }
-
-  function getPlayerPoints(playerName) {
-    const url = `http://localhost:3000/lobby/${LobbyId}/player/${playerName}?properties=totalPoints`;
-
-    fetch(url)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Netzwerkantwort war nicht ok");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        return data.totalPoints;
-      })
-      .catch((error) => {
-        console.error("Es gab ein Problem mit der Fetch-Operation:", error);
-      });
-  }
 
   function clickWuerfeln(count_dices = [true, true, true, true, true]) {
     if (countWurf >= 3) {
@@ -103,31 +94,111 @@ function Game() {
     } else {
       setWaitingForPlayer(true);
     }
-    getPlayerNames();
 
     checkWaitingTimeout.current = setTimeout(checkWaitingStatus, 2000); // Alle 2 Sekunden erneut überprüfen
   }
 
   useEffect(() => {
     setWaitingForPlayer(!starting);
+    console.log("starting");
+    console.log(!playerScores.hasOwnProperty("Spieler1"));
+    if (
+      playerScores != undefined &&
+      playerScores != null &&
+      !playerScores.hasOwnProperty("Spieler1")
+    ) {
+      const updatedScores = { ...playerScores };
+      Object.keys(playerScores).forEach((playerName) => {
+        console.log(playerScores[playerName]);
+        const points = getPlayerPoints(playerName);
+        if (!updatedScores[playerName]) {
+          console.log("Sollte eig. nicht vorkommen.");
+          updatedScores[playerName] = {};
+        }
+        Object.keys(points).forEach((key) => {
+          updatedScores[playerName][key] = points[key]; // Speichert die Punkte unter dem entsprechenden Key
+        });
+      });
+      setPlayerScores(updatedScores); // Aktualisiert playerScores mit den neuen Werten
+    }
   }, [starting]);
 
   useEffect(() => {
     checkWaitingStatus();
-    let points = [];
-    playersRef.current.forEach((player, index) => {
-      const tempPoints = getPlayerPoints(player);
-      if (tempPoints == undefined) {
-        points[index] = 0;
-      } else {
-        points[index] = tempPoints;
-      }
+  }, []);
+
+  //________________________________
+  const playersRef = useRef([]);
+
+  const [playerScores, setPlayerScores] = useState({
+    Spieler1: Object.fromEntries(
+      scorecardCategories.map((category) => [category, 0])
+    ),
+    Spieler2: Object.fromEntries(
+      scorecardCategories.map((category) => [category, 0])
+    ),
+    Spieler3: Object.fromEntries(
+      scorecardCategories.map((category) => [category, 0])
+    ),
+    Spieler4: Object.fromEntries(
+      scorecardCategories.map((category) => [category, 0])
+    ),
+  });
+
+  const createInitialScores = (players, categories) => {
+    const initialScores = {};
+    players.forEach((player) => {
+      initialScores[player] = {};
+      categories.forEach((category) => {
+        initialScores[player][category] = 0;
+      });
     });
-    setPlayerPoints(points);
+    return initialScores;
+  };
+
+  //Da Übergabe nicht immer Fehlerfrei ist, werden hier nochmald die Player-Namen geholt
+  async function getPlayerNames() {
+    const response = await fetch("http://localhost:3000/lobby/open-lobbies");
+    const data = await response.json();
+    const matchingLobby = data.find((lobby) => lobby.code === LobbyId);
+    playersRef.current = matchingLobby.players;
+    setPlayerScores(
+      createInitialScores(playersRef.current, scorecardCategories)
+    );
+  }
+
+  function getPlayerPoints(playerName) {
+    const url = `http://localhost:3000/lobby/${LobbyId}/player/${playerName}?properties=usedCombinations`;
+
+    fetch(url)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Netzwerkantwort war nicht ok");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        console.log(data.usedCombinations, "usedCombinations");
+        return data.usedCombinations;
+      })
+      .catch((error) => {
+        console.error("Es gab ein Problem mit der Fetch-Operation:", error);
+      });
+  }
+
+  useEffect(() => {
+    getPlayerNames();
   }, []);
 
   return (
-    <div>
+    <div
+      style={{
+        height: "100vh",
+        width: "90vw",
+        overflowX: "hidden",
+        overflowY: "auto",
+      }}
+    >
       <Typography variant="h1" component="h2">
         Cloud Dice
       </Typography>
@@ -135,32 +206,26 @@ function Game() {
         Eine Kniffel-Mehrspielerarena
       </Typography>
 
-      <Box border={1} p={1} m={2}>
+      <Box
+        border={1}
+        p={1}
+        m={2}
+        style={{ maxHeight: "calc(100vh - 100px)", overflow: "auto" }}
+      >
         <Typography variant="h6">Runde: 1, Aktueller Spieler: 1</Typography>
       </Box>
 
-      <Grid container spacing={2}>
-        <Grid item xs={3}>
-          <Box border={1} p={2} m={2}>
-            <Typography variant="body1">
-              Liste der Spieler und deren Punkte:
-            </Typography>
-            <List>
-              {playersRef.current.map((player, index) => (
-                <ListItem key={index}>
-                  <ListItemAvatar>
-                    <Avatar>{player.charAt(8)}</Avatar>
-                  </ListItemAvatar>
-                  <ListItemText
-                    primary={player}
-                    secondary={`Punkte: ${playerPoints[index]}`}
-                  />
-                </ListItem>
-              ))}
-            </List>
-          </Box>
+      <Grid container spacing={2} style={{ flexGrow: 1 }}>
+        <Grid item xs={8}>
+          <Scorecard
+            LobbyId={LobbyId}
+            ownName={ownName}
+            possibleCombinations={possibleCombinations}
+            setWaitingForPlayer={setWaitingForPlayer}
+            players={playerScores}
+          />
         </Grid>
-        <Grid item xs={6}>
+        <Grid item xs={4}>
           <Box border={1} p={2} m={2}>
             <Typography variant="h6">Würfelbereich:</Typography>
             <DiceSelection
@@ -178,14 +243,6 @@ function Game() {
               Würfeln
             </Button>
           </Box>
-        </Grid>
-        <Grid item xs={3}>
-          <Scorecard
-            LobbyId={LobbyId}
-            ownName={ownName}
-            possibleCombinations={possibleCombinations}
-            setWaitingForPlayer={setWaitingForPlayer}
-          />
         </Grid>
       </Grid>
       <Grid item xs={6}>

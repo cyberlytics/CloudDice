@@ -1,11 +1,13 @@
 // ScoreCard.jsx
 import {
-  Box,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
   Button,
-  Typography,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
 } from "@mui/material";
 import React, { useState, useRef, useEffect } from "react";
 
@@ -55,7 +57,11 @@ const Scorecard = ({
   ownName,
   possibleCombinations,
   setWaitingForPlayer,
+  players,
 }) => {
+  const playerScores = useRef(players);
+  const [usedCombinations, setUsedCombinations] = useState([]);
+
   const buttonRefs = useRef(
     scorecardCategories.reduce((acc, category) => {
       acc[category] = null;
@@ -70,14 +76,12 @@ const Scorecard = ({
     }, {})
   );
 
-  const [categoryScores, setCategoryScores] = useState(
+  /*const [categoryScores, setCategoryScores] = useState(
     scorecardCategories.reduce((acc, category) => {
       acc[category] = 0;
       return acc;
     }, {})
-  );
-
-  const [usedCombinations, setUsedCombinations] = useState([]);
+  );*/
 
   function handleClickCategory(combination) {
     const url = `http://localhost:3000/lobby/${LobbyId}/select-combination`;
@@ -100,10 +104,10 @@ const Scorecard = ({
       })
       .then((data) => {
         if (data.success) {
-          setCategoryScores((prevScores) => ({
+          /*setPlayerScores((prevScores) => ({
             ...prevScores,
             [data.combination]: data.points,
-          }));
+          }));*/
           endTurn();
         }
       })
@@ -148,7 +152,6 @@ const Scorecard = ({
           }));
         }
         /// Buttons, die in usedCombinations enthalten sind, bleiben deaktiviert
-        console.log(usedCombinations, "usedCombinations");
         usedCombinations.forEach((usedCombination) => {
           if (buttonRefs.current[usedCombination]) {
             buttonRefs.current[usedCombination].disabled = true;
@@ -212,24 +215,68 @@ const Scorecard = ({
   useEffect(() => {
     getUsedCombinations();
     enableButtonsBasedOnCombinations(possibleCombinations);
-  }, [possibleCombinations, buttonRefs]);
+    //getPlayerPoints();
+  }, [possibleCombinations]);
 
   return (
-    <Box border={1} p={2} m={2}>
-      <Typography variant="h6">Ergebnisblatt:</Typography>
-      {scorecardCategories.map((category, index) => (
-        <Box key={index} display="flex" alignItems="center">
-          <Button
-            disabled={isButtonDisabled[category]}
-            onClick={() => handleClickCategory(category)}
-            ref={(el) => (buttonRefs.current[category] = el)}
-          >
-            {category}:
-          </Button>
-          <Typography variant="body1">{categoryScores[category]}</Typography>
-        </Box>
-      ))}
-    </Box>
+    <TableContainer component={Paper}>
+      <Table aria-label="score card" size="small">
+        <TableHead>
+          <TableRow>
+            <TableCell>Kategorie</TableCell>
+            {Object.keys(players).map((playerName) => (
+              <TableCell key={playerName} align="right">
+                {playerName}
+              </TableCell>
+            ))}
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {upperHalfCategories.map((category, index) => (
+            <TableRow key={index}>
+              <TableCell component="th" scope="row">
+                <Button
+                  disabled={isButtonDisabled[category]}
+                  onClick={() => handleClickCategory(category)}
+                  ref={(el) => (buttonRefs.current[category] = el)}
+                >
+                  {category}
+                </Button>
+              </TableCell>
+              {Object.keys(players).map((playerName) => (
+                <TableCell key={playerName} align="right">
+                  {Object.values(players[playerName]).reduce(
+                    (a, b) => a + b,
+                    0
+                  )}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))}
+          {lowerHalfCategories.map((category, index) => (
+            <TableRow key={index}>
+              <TableCell component="th" scope="row">
+                <Button
+                  disabled={isButtonDisabled[category]}
+                  onClick={() => handleClickCategory(category)}
+                  ref={(el) => (buttonRefs.current[category] = el)}
+                >
+                  {category}
+                </Button>
+              </TableCell>
+              {Object.keys(players).map((playerName) => (
+                <TableCell key={playerName} align="right">
+                  {Object.values(players[playerName]).reduce(
+                    (a, b) => a + b,
+                    0
+                  )}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
   );
 };
 
