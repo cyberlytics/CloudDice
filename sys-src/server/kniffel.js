@@ -223,7 +223,13 @@ function getPossibleCombinations(player) {
     if (maxCount >= 4) {
         combinations.push({ value: 'Viererpasch', sum: totalSum });
     }
-    if (combinations.some(comb => comb.count === 2) && combinations.some(comb => comb.count === 3)) {
+    let counts = new Array(6).fill(0);
+    for (let i = 0; i < sortedResults.length; i++) {
+        counts[sortedResults[i] - 1]++;
+    }
+    let pairCount = counts.filter(count => count === 2).length;
+    let threeOfAKindCount = counts.filter(count => count === 3).length;
+    if (pairCount === 1 && threeOfAKindCount === 1) {
         combinations.push({ value: 'Full House', sum: 25 });
     }
     if (sortedResults.join(',').includes('1,2,3,4') || sortedResults.join(',').includes('2,3,4,5') || sortedResults.join(',').includes('3,4,5,6')) {
@@ -341,18 +347,19 @@ function resetScores(lobbyCode) {
 
 // Beispielaufruf zur Überprüfung
 
-const lobby = createLobby();
-const player = joinLobby(lobby.code, 'Alice');
-console.log(getOpenLobbies());
-console.log(startGame(lobby.code));
-console.log(getOpenLobbies());
-console.log(rollDice(player));
-console.log(rollDice(player, [true, true, false, false, false]));
-console.log(rollDice(player, [false, false, false, true, true]));
-console.log(selectCombination(lobby.code, player.name, 'Zweier'));
-console.log(player.results);
-console.log(player.usedCombinations);
-console.log(endTurnAndSelectNextPlayer(lobby.code));
+//const lobby = createLobby();
+//const player = joinLobby(lobby.code, 'Alice');
+//console.log(getOpenLobbies());
+//console.log(startGame(lobby.code));
+//console.log(getOpenLobbies());
+//console.log(player);
+//console.log(rollDice(player));
+//console.log(rollDice(player, [true, true, false, false, false]));
+//console.log(rollDice(player, [false, false, false, true, true]));
+//console.log(selectCombination(lobby.code, player.name, 'Zweier'));
+//console.log(player.results);
+//console.log(player.usedCombinations);
+//console.log(endTurnAndSelectNextPlayer(lobby.code));
 //console.log(rollDice(player));
 //console.log(rollDice(player, [true, true, false, false, false]));
 //console.log(rollDice(player, [false, false, false, true, true]));
