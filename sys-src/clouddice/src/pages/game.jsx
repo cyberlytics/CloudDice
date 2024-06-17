@@ -47,16 +47,16 @@ function Game() {
   const [checked, setChecked] = useState(dice.map(() => true));
   const [diceResults, setDiceResults] = useState([0, 0, 0, 0, 0]);
   const [possibleCombinations, setPossibleCombinations] = useState([]);
-  const [countWurf, setCountWurf] = useState(0);
+  const [countWurf, setCountWurf] = useState(1);
   const [waitingForPlayer, setWaitingForPlayer] = useState(false);
   const checkWaitingTimeout = useRef();
+  const [playersChanged, setPlayersChanged] = useState(false);
+  const [countRounds, setCountRounds] = useState(1);
 
   function clickWuerfeln(count_dices = [true, true, true, true, true]) {
-    if (countWurf >= 3) {
-      setChecked([true, true, true, true, true]);
-      setDiceResults([0, 0, 0, 0, 0]);
-    } else {
-      setCountWurf(countWurf + 1);
+    setCountWurf(countWurf + 1);
+    console.log(countWurf, "countWurf");
+    if (countWurf <= 3) {
       fetch(`http://localhost:3000/lobby/${LobbyId}/roll-dice`, {
         method: "POST",
         headers: {
@@ -89,7 +89,6 @@ function Game() {
     const matchingLobby = data.find((lobby) => lobby.code === LobbyId);
     const currentIndex = matchingLobby.currentPlayerIndex;
     if (matchingLobby.players[currentIndex] === ownName) {
-      setCountWurf(0);
       setWaitingForPlayer(false);
     } else {
       setWaitingForPlayer(true);
@@ -100,32 +99,26 @@ function Game() {
 
   useEffect(() => {
     setWaitingForPlayer(!starting);
-    console.log("starting");
-    console.log(!playerScores.hasOwnProperty("Spieler1"));
-    if (
-      playerScores != undefined &&
-      playerScores != null &&
-      !playerScores.hasOwnProperty("Spieler1")
-    ) {
-      const updatedScores = { ...playerScores };
-      Object.keys(playerScores).forEach((playerName) => {
-        console.log(playerScores[playerName]);
-        const points = getPlayerPoints(playerName);
-        if (!updatedScores[playerName]) {
-          console.log("Sollte eig. nicht vorkommen.");
-          updatedScores[playerName] = {};
-        }
-        Object.keys(points).forEach((key) => {
-          updatedScores[playerName][key] = points[key]; // Speichert die Punkte unter dem entsprechenden Key
-        });
-      });
-      setPlayerScores(updatedScores); // Aktualisiert playerScores mit den neuen Werten
-    }
   }, [starting]);
 
   useEffect(() => {
     checkWaitingStatus();
   }, []);
+
+  useEffect(() => {
+    if (!playerScores.hasOwnProperty("Spieler1")) {
+      Object.keys(playerScores).forEach((playerName) => {
+        getPlayerPoints(playerName);
+      });
+      setPlayersChanged(!playersChanged);
+    }
+    if (countWurf > 3) {
+      setCountWurf(1);
+      setChecked([true, true, true, true, true]);
+      setDiceResults([0, 0, 0, 0, 0]);
+      setCountRounds(countRounds + 1);
+    }
+  }, [waitingForPlayer]);
 
   //________________________________
   const playersRef = useRef([]);
@@ -178,8 +171,16 @@ function Game() {
         return response.json();
       })
       .then((data) => {
-        console.log(data.usedCombinations, "usedCombinations");
-        return data.usedCombinations;
+        const updatedScores = { ...playerScores };
+        const points = data.usedCombinations;
+        if (!updatedScores[playerName]) {
+          console.log("Sollte eig. nicht vorkommen.");
+          updatedScores[playerName] = {};
+        }
+        Object.keys(points).forEach((key) => {
+          updatedScores[playerName][key] = points[key];
+        });
+        setPlayerScores(updatedScores);
       })
       .catch((error) => {
         console.error("Es gab ein Problem mit der Fetch-Operation:", error);
@@ -212,7 +213,7 @@ function Game() {
         m={2}
         style={{ maxHeight: "calc(100vh - 100px)", overflow: "auto" }}
       >
-        <Typography variant="h6">Runde: 1, Aktueller Spieler: 1</Typography>
+        <Typography variant="h6">Runde: {countRounds} / 13</Typography>
       </Box>
 
       <Grid container spacing={2} style={{ flexGrow: 1 }}>
@@ -238,7 +239,7 @@ function Game() {
               onClick={() => {
                 clickWuerfeln(checked);
               }}
-              disabled={countWurf >= 3}
+              disabled={countWurf > 3}
             >
               Würfeln
             </Button>

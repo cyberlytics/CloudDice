@@ -59,7 +59,6 @@ const Scorecard = ({
   setWaitingForPlayer,
   players,
 }) => {
-  const playerScores = useRef(players);
   const [usedCombinations, setUsedCombinations] = useState([]);
 
   const buttonRefs = useRef(
@@ -75,6 +74,8 @@ const Scorecard = ({
       return acc;
     }, {})
   );
+
+  const combinations = possibleCombinations;
 
   /*const [categoryScores, setCategoryScores] = useState(
     scorecardCategories.reduce((acc, category) => {
@@ -104,10 +105,6 @@ const Scorecard = ({
       })
       .then((data) => {
         if (data.success) {
-          /*setPlayerScores((prevScores) => ({
-            ...prevScores,
-            [data.combination]: data.points,
-          }));*/
           endTurn();
         }
       })
@@ -205,6 +202,16 @@ const Scorecard = ({
           } else {
             setWaitingForPlayer(true);
           }
+          // Zuerst deaktivieren wir alle Buttons
+          Object.values(buttonRefs.current).forEach((button) => {
+            button.disabled = true;
+          });
+          setButtonDisabled(
+            scorecardCategories.reduce((acc, category) => {
+              acc[category] = true;
+              return acc;
+            }, {})
+          );
         }
       })
       .catch((error) => {
@@ -215,11 +222,14 @@ const Scorecard = ({
   useEffect(() => {
     getUsedCombinations();
     enableButtonsBasedOnCombinations(possibleCombinations);
-    //getPlayerPoints();
+    console.log(combinations);
   }, [possibleCombinations]);
 
   return (
-    <TableContainer component={Paper}>
+    <TableContainer
+      component={Paper}
+      style={{ maxHeight: "500px", overflowY: "auto" }}
+    >
       <Table aria-label="score card" size="small">
         <TableHead>
           <TableRow>
@@ -245,10 +255,11 @@ const Scorecard = ({
               </TableCell>
               {Object.keys(players).map((playerName) => (
                 <TableCell key={playerName} align="right">
-                  {Object.values(players[playerName]).reduce(
-                    (a, b) => a + b,
-                    0
-                  )}
+                  {players[playerName][category] === 0
+                    ? combinations.find(
+                        (combination) => combination.value === category
+                      )?.sum || 0
+                    : players[playerName][category]}
                 </TableCell>
               ))}
             </TableRow>
@@ -266,10 +277,11 @@ const Scorecard = ({
               </TableCell>
               {Object.keys(players).map((playerName) => (
                 <TableCell key={playerName} align="right">
-                  {Object.values(players[playerName]).reduce(
-                    (a, b) => a + b,
-                    0
-                  )}
+                  {players[playerName][category] === 0
+                    ? combinations.find(
+                        (combination) => combination.value === category
+                      )?.sum || 0
+                    : players[playerName][category]}
                 </TableCell>
               ))}
             </TableRow>
