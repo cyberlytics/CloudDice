@@ -20,19 +20,19 @@ function Home() {
   const navigate = useNavigate();
   const [lobbies, setLobbies] = useState([]);
   const [open, setOpen] = useState(true);
-  const [playerName, setPlayerName] = useState("");
+  const [ownName, setOwnName] = useState("");
 
   const handleClose = () => {
     setOpen(false);
   };
 
   const handleAbbrechen = () => {
-    setPlayerName("Default");
+    setOwnName("Default");
     setOpen(false);
   };
 
   const handleNameChange = (event) => {
-    setPlayerName(event.target.value);
+    setOwnName(event.target.value);
   };
 
   const fetchLobbies = async () => {
@@ -51,7 +51,8 @@ function Home() {
     })
       .then((response) => response.json())
       .then((data) => {
-        joinLobby(data.code, playerName, true);
+        //console.log(data);
+        joinLobby(data.code, ownName, true);
       })
       .catch((error) => {
         console.error("Fehler beim Erstellen einer neuen Lobby:", error);
@@ -73,7 +74,14 @@ function Home() {
     );
 
     if (response.ok) {
-      navigate("/lobby", { state: { host: isHost, id: lobbyId } });
+      console.log(response.json());
+      navigate("/lobby", {
+        state: {
+          host: isHost,
+          id: lobbyId,
+          ownName: ownName,
+        },
+      });
     } else {
       console.error("Fehler beim Beitreten der Lobby:", response.statusText);
     }
@@ -142,7 +150,7 @@ function Home() {
             ) : (
               <ListItemButton
                 onClick={() => {
-                  joinLobby(lobby.code, playerName, false);
+                  joinLobby(lobby.code, ownName, false);
                 }}
               >
                 <ListItemText primary="Lobby beitreten" />

@@ -1,8 +1,8 @@
-const { createLobby, closeLobby, joinLobby, rollDice, selectCombination, getOpenLobbies, disconnectFromLobby, getPossibleCombinations, Player} = require('./kniffel');
+const { createLobby, closeLobby, joinLobby, rollDice, selectCombination, getOpenLobbies, disconnectFromLobby, getPossibleCombinations, Player, endTurnAndSelectNextPlayer, startGame, endGame, resetScores, calculateWinner} = require('./kniffel');
+const { getLobbies } = require('./lobbies.js');
 const request = require('supertest');
 const app = require('./server');
 const http = require('http');
-const { join } = require('path');
 
 describe('kniffel.js-Test', () => {
 
@@ -34,10 +34,35 @@ describe('kniffel.js-Test', () => {
         closeLobby(lobby.code);
     });
 
+    // Testfall für das Hinzufügen von Spielern zu einer vollen Lobby
+    test('joinLobby - should throw an error if lobby is full', () => {
+        const lobby = createLobby();
+        joinLobby(lobby.code, 'Player 1');
+        joinLobby(lobby.code, 'Player 2');
+        joinLobby(lobby.code, 'Player 3');
+        joinLobby(lobby.code, 'Player 4');
+        expect(() => joinLobby(lobby.code, 'Player 5')).toThrow('Lobby is full');
+        closeLobby(lobby.code);
+    });
+
+    // Testfall für das Hinzufügen eines Spielers mit bereits existierendem Namen in der Lobby
+    test('joinLobby - should throw an error if player with the same name already exists in the lobby', () => {
+        const lobby = createLobby();
+        joinLobby(lobby.code, 'Existing Player');
+        expect(() => joinLobby(lobby.code, 'Existing Player')).toThrow('Player with this name already exists in the lobby');
+        closeLobby(lobby.code);
+    });
+
+    // Testfall für das Hinzufügen eines Spielers zu einer nicht vorhandenen Lobby
+    test('joinLobby - should throw an error if lobby does not exist', () => {
+        expect(() => joinLobby('nonexistentcode', 'New Player')).toThrow('Lobby with this code does not exist');
+    });
+
     //Test für rollDice, überprüft ob die richtige Anzahl an Würfelergebnissen zurückgegeben wird
     test('rollDice - should return correct number of dice results', () => {
         const lobby = createLobby();
         const player = joinLobby(lobby.code, 'Test Player');
+        startGame(lobby.code);
         const { diceResults } = rollDice(player);
         expect(diceResults).toHaveLength(5);
         closeLobby(lobby.code);
@@ -47,6 +72,7 @@ describe('kniffel.js-Test', () => {
     test('rollDice - each dice result should be a number between 1 and 6', () => {
         const lobby = createLobby();
         const player = joinLobby(lobby.code, 'Test Player');
+        startGame(lobby.code);
         const { diceResults } = rollDice(player);
         diceResults.forEach(result => {
             expect(result).toBeGreaterThanOrEqual(1);
@@ -55,17 +81,45 @@ describe('kniffel.js-Test', () => {
         closeLobby(lobby.code);
     });
 
+    // Test für rollDice, überprüft ob die korrekten Würfelergebnisse zurückgegeben werden, wenn bestimmte Würfel gehalten werden
+    test('rollDice - should return correct dice results when certain dice are held', () => {
+        const lobby = createLobby();
+        const player = joinLobby(lobby.code, 'Test Player');
+        startGame(lobby.code);
+        const firstRoll = rollDice(player);
+        expect(firstRoll.diceResults).toHaveLength(5);
+        const rerolledResults = rollDice(player, [true, false, true, false, true]);
+        expect(rerolledResults.diceResults).toHaveLength(5);
+        expect(rerolledResults.diceResults[1]).toBe(firstRoll.diceResults[1]);        
+        closeLobby(lobby.code);
+    });
+
+    // Test für rollDice, überprüft ob ein Fehler ausgelöst wird, wenn das Spiel nicht gestartet wurde
+    test('rollDice - should throw an error if game has not been started yet', () => {
+        const lobby = createLobby();
+        const player = joinLobby(lobby.code, 'Test Player');
+        expect(() => rollDice(player)).toThrow('Game has not been started yet');
+        closeLobby(lobby.code);
+    });
+
+    // Test für rollDice, überprüft ob ein Fehler ausgelöst wird, wenn der Spieler nicht in einer Lobby ist
+    test('rollDice - should throw an error if player is not in any lobby', () => {
+        const player = new Player('Test Player');
+        expect(() => rollDice(player)).toThrow('Player not found in any lobby');
+    });
+
+
     //Test für getPossibleCombinations, überprüft ob die richtigen Kombinationen zurückgegeben werden
     test('getPossibleCombinations - should return correct combinations', () => {
         const player = new Player('Test Player');
         player.addRoll([1, 1, 1, 2, 3]);
         const combinations = getPossibleCombinations(player);
         expect(combinations).toEqual(expect.arrayContaining([
-            { value: 'Einser', count: 3, sum: 3 },
-            { value: 'Zweier', count: 1, sum: 2 },
-            { value: 'Dreier', count: 1, sum: 3 },
-            { value: 'Dreierpasch', count: 8},
-            { value: 'Chance', count: 8 },
+            { value: 'Einser', sum: 3 },
+            { value: 'Zweier',  sum: 2 },
+            { value: 'Dreier', sum: 3 },
+            { value: 'Dreierpasch', sum: 8},
+            { value: 'Chance', sum: 8 },
         ]));
     });
 
@@ -117,7 +171,8 @@ describe('kniffel.js-Test', () => {
 
     //Test für disconnectFromLobby, überprüft ob Fehler ausgegeben wird, wenn die Lobby nicht existiert
     test('disconnectFromLobby - should throw an error if the lobby does not exist', () => {
-        lobbies = [];
+        const lobbies = getLobbies();
+        lobbies.length = 0; // Leert das Array
         expect(() => disconnectFromLobby('123', 'Player1')).toThrow('Lobby with this code does not exist');
     });
 
@@ -131,17 +186,56 @@ describe('kniffel.js-Test', () => {
 
     //Lobbies werden nicht global gespeichert, deshalb kann dieser Test nicht funktionieren
     test('getOpenLobbies - should return a list of open lobbies', () => {
-        lobbies = [
+        const lobbies = getLobbies();
+        lobbies.length = 0;
+        lobbies.push(
             { code: '123', players: [{ name: 'Player1' }, { name: 'Player2' }] },
             { code: '456', players: [{ name: 'Player3' }, { name: 'Player4' }, { name: 'Player5' }, { name: 'Player6' }] }
-        ];
+        );
         const openLobbies = getOpenLobbies();
         const expectedOpenLobbies = [
-            { code: '123', playerCount: 2, isFull: false },
-            { code: '456', playerCount: 4, isFull: true }
+            { code: '123', playerCount: 2, isGameStarted: false, isFull: false, players: ['Player1', 'Player2' ]},
+            { code: '456', playerCount: 4, isGameStarted: false, isFull: true, players: ['Player3', 'Player4', 'Player5', 'Player6' ] }
         ];
         expect(openLobbies).toEqual(expectedOpenLobbies);
     });
+
+    // Test für startGame, überprüft ob das Spiel gestartet wird und ein Spieler zurückgegeben wird
+    test('startGame - should start the game and return a player', () => {
+        const lobby = createLobby();
+        const player = joinLobby(lobby.code, 'Test Player');
+        const startingPlayer = startGame(lobby.code);
+        expect(lobby.gameData.started).toBe(true);
+        expect(startingPlayer).toBeInstanceOf(Player);
+        closeLobby(lobby.code);
+    });
+
+    // Test für calculateWinner, überprüft ob der Gewinner korrekt berechnet wird
+    test('calculateWinner - should calculate the winner', () => {
+        const lobby = createLobby();
+        const player1 = joinLobby(lobby.code, 'Player 1');
+        const player2 = joinLobby(lobby.code, 'Player 2');
+        player1.useCombination('Chance', 20);
+        player2.useCombination('Chance', 30);
+        const winner = calculateWinner(lobby);
+        expect(winner).toBe(player2);
+        closeLobby(lobby.code);
+    });
+    
+    // Test für resetScores, überprüft ob die Punkte der Spieler zurückgesetzt und ein neues Spiel gestartet wird
+    test('resetScores - should reset scores and start a new game', () => {
+        const lobby = createLobby();
+        const player1 = joinLobby(lobby.code, 'Player 1');
+        const player2 = joinLobby(lobby.code, 'Player 2');
+        player1.useCombination('Chance', 20);
+        player2.useCombination('Chance', 30);
+        resetScores(lobby.code);
+        expect(player1.results).toEqual({});
+        expect(player2.results).toEqual({});
+        expect(lobby.gameData.started).toBe(true);
+        closeLobby(lobby.code);
+    });
+
 });
 
 

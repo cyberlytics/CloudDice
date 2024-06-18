@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router();
+const { getLobbies, addLobby, removeLobby } = require('./lobbies.js');
 const {
   createLobby,
   closeLobby,
@@ -8,8 +9,11 @@ const {
   selectCombination,
   getOpenLobbies,
   disconnectFromLobby,
+  endTurnAndSelectNextPlayer,
+  startGame,
+  endGame,
+  resetScores
 } = require("./kniffel");
-let lobbies = [];
 
 router.post("/lobby", (req, res) => {
   try {
@@ -47,6 +51,7 @@ router.post("/lobby/:lobbyCode/roll-dice", (req, res) => {
   const playerName = req.body.playerName;
   const reroll = req.body.reroll || [true, true, true, true, true];
   try {
+    const lobbies = getLobbies();
     const lobby = lobbies.find((lobby) => lobby.code === lobbyCode);
     if (!lobby) {
       throw new Error("Lobby with this code does not exist");
@@ -89,6 +94,7 @@ router.get("/lobby/:lobbyCode/player/:playerName", (req, res) => {
   const requestedProperties = req.query.properties;
 
   try {
+    const lobbies = getLobbies();
     const lobby = lobbies.find((lobby) => lobby.code === lobbyCode);
     if (!lobby) {
       throw new Error("Lobby with this code does not exist");
@@ -132,6 +138,49 @@ router.delete("/lobby/:lobbyCode/players/:playerName", (req, res) => {
     res.status(200).send({ message: "Player disconnected from the lobby" });
   } catch (error) {
     res.status(400).json({ error: error.message });
+  }
+});
+
+
+router.post("/lobby/:lobbyCode/start", (req, res) => {
+  const lobbyCode = req.params.lobbyCode;
+  try {
+      const startingPlayer = startGame(lobbyCode);
+      res.json({ success: true, startingPlayer });
+  } catch (error) {
+      res.status(400).json({ error: error.message });
+  }
+});
+
+
+router.post("/lobby/:lobbyCode/end", (req, res) => {
+  const lobbyCode = req.params.lobbyCode;
+  try {
+      endGame(lobbyCode);
+      res.json({ success: true, message: 'Game ended' });
+  } catch (error) {
+      res.status(400).json({ error: error.message });
+  }
+});
+
+
+router.post("/lobby/:lobbyCode/reset", (req, res) => {
+  const lobbyCode = req.params.lobbyCode;
+  try {
+      const startingPlayer = resetScores(lobbyCode);
+      res.json({ success: true, message: 'Scores reset. Starting new game.', startingPlayer });
+  } catch (error) {
+      res.status(400).json({ error: error.message });
+  }
+});
+
+router.post("/lobby/:lobbyCode/endturn", (req, res) => {
+  const lobbyCode = req.params.lobbyCode;
+  try {
+      const result = endTurnAndSelectNextPlayer(lobbyCode);
+      res.json(result);
+  } catch (error) {
+      res.status(400).json({ error: error.message });
   }
 });
 
