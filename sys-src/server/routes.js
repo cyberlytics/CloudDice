@@ -184,4 +184,26 @@ router.post("/lobby/:lobbyCode/endturn", (req, res) => {
   }
 });
 
+router.get("/lobby/:lobbyCode/player/:playerName/uppersectionpoints", (req, res) => {
+  const lobbyCode = req.params.lobbyCode;
+  const playerName = req.params.playerName;
+
+  try {
+    const lobbies = getLobbies();
+    const lobby = lobbies.find((lobby) => lobby.code === lobbyCode);
+    if (!lobby) {
+      throw new Error("Lobby with this code does not exist");
+    }
+    const player = lobby.players.find((player) => player.name === playerName);
+    if (!player) {
+      throw new Error("Player not found in this lobby");
+    }
+
+    const upperSectionPoints = player.calculateUpperSectionPoints();
+    res.json({ upperSectionPoints });
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+});
+
 module.exports = router;

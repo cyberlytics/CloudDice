@@ -325,7 +325,7 @@ function calculateWinner(lobby) {
 function endGame(lobbyCode) {
   const lobby = getLobbies().find(lobby => lobby.code === lobbyCode);
   if (lobby) {
-      closeLobby(lobbyCode);
+    lobby.gameEnded = true;
   } else {
       throw new Error('Lobby with this code does not exist');
   }
