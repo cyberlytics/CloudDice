@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: server_container
+    ports:
+      - "3000:3000"
+    environment:
+      - ENV_VAR1=value1
+    networks:
+      - app-network
+
+  clouddice:
+    build:
+      context: ./clouddice
+      dockerfile: Dockerfile
+    container_name: clouddice_container
+    ports:
+      - "5173:5173"
+    environment:
+      - ENV_VAR2=value2
+    networks:
+      - app-network
+networks:
+  app-network:
+    driver: bridge
