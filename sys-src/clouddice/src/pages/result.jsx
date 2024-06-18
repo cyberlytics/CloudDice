@@ -1,6 +1,7 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
+import { useNavigate } from "react-router-dom";
 
 function Result() {
   const {
@@ -10,9 +11,10 @@ function Result() {
   } = location.state || {};
   const [winner, setWinner] = useState("");
   const [scores, setScores] = useState({});
+  const navigate = useNavigate();
 
-  //Gewinner und Punktestand abfragen
   function checkEndresults() {
+    console.log(playerNames);
     playerNames.map((player) => {
       const url = `http://localhost:3000/lobby/${LobbyId}/player/${player}`;
 
@@ -54,6 +56,42 @@ function Result() {
     setWinner(highestScorer);
   };
 
+  async function resetLobby() {
+    const url = `http://localhost:3000/lobby/${LobbyId}/reset`;
+    fetch(url)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Fehler beim Neustarten der Lobby");
+        } else {
+          navigate("/lobby", {
+            state: {
+              host: true,
+              id: LobbyId,
+              ownName: ownName,
+            },
+          });
+        }
+      })
+      .catch((error) => {
+        console.error("Fehler:", error);
+      });
+  }
+
+  async function closeLobby() {
+    const url = `http://localhost:3000/lobby/${LobbyId}/close`;
+    fetch(url)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Fehler beim Beenden der Lobby");
+        } else {
+          navigate("/");
+        }
+      })
+      .catch((error) => {
+        console.error("Fehler:", error);
+      });
+  }
+
   useEffect(() => {
     checkEndresults();
   }, []);
@@ -77,15 +115,29 @@ function Result() {
       <Typography variant="h2" component="h3">
         Endstand:
       </Typography>
-      {scores.map((score, index) => (
-        <Typography key={index} variant="body1">
-          - Spieler {index + 1}: {score} Punkte
+      {Object.entries(scores).map(([playerName, score]) => (
+        <Typography key={playerName} variant="body1">
+          - {playerName}: {score} Punkte
         </Typography>
       ))}
 
-      <Button variant="contained">Neues Spiel</Button>
+      <Button
+        variant="contained"
+        onClick={() => {
+          resetLobby();
+        }}
+      >
+        Neues Spiel
+      </Button>
 
-      <Button variant="contained">Zur Startseite</Button>
+      <Button
+        variant="contained"
+        onClick={() => {
+          closeLobby();
+        }}
+      >
+        Zur Startseite
+      </Button>
     </div>
   );
 }

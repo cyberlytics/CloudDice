@@ -1,13 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import Avatar from "@mui/material/Avatar";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
-import ListItemAvatar from "@mui/material/ListItemAvatar";
-import ListItemText from "@mui/material/ListItemText";
 import Button from "@mui/material/Button";
 import DiceSelection from "../components/DiceSelection";
 import Scorecard from "../components/ScoreCard";
@@ -50,7 +45,7 @@ function Game() {
   const [countWurf, setCountWurf] = useState(1);
   const [waitingForPlayer, setWaitingForPlayer] = useState(false);
   const checkWaitingTimeout = useRef();
-  const [playersChanged, setPlayersChanged] = useState(false);
+  const checkEndTimeout = useRef();
   const [countRounds, setCountRounds] = useState(1);
 
   function clickWuerfeln(count_dices = [true, true, true, true, true]) {
@@ -97,12 +92,22 @@ function Game() {
     checkWaitingTimeout.current = setTimeout(checkWaitingStatus, 2000); // Alle 2 Sekunden erneut überprüfen
   }
 
+  async function checkForGameEnd() {
+    const response = await fetch(`http://localhost:3000/lobby/${LobbyId}/end`);
+    const data = await response.json();
+    if (data.end) {
+      endGame();
+    }
+    checkEndTimeout.current = setTimeout(checkForGameEnd, 2000); // Alle 2 Sekunden erneut überprüfen
+  }
+
   useEffect(() => {
     setWaitingForPlayer(!starting);
   }, [starting]);
 
   useEffect(() => {
     checkWaitingStatus();
+    checkForGameEnd();
   }, []);
 
   useEffect(() => {
@@ -110,7 +115,6 @@ function Game() {
       Object.keys(playerScores).forEach((playerName) => {
         getPlayerPoints(playerName);
       });
-      setPlayersChanged(!playersChanged);
     }
     if (countWurf > 3) {
       setCountWurf(1);
@@ -118,7 +122,41 @@ function Game() {
       setDiceResults([0, 0, 0, 0, 0]);
       setCountRounds(countRounds + 1);
     }
+    if (countRounds > 13) {
+      endGame();
+    }
   }, [waitingForPlayer]);
+
+  useEffect(() => {
+    if (countWurf === 1) {
+      setChecked([true, true, true, true, true]);
+      setDiceResults([0, 0, 0, 0, 0]);
+      setCountRounds(countRounds + 1);
+    }
+  }, [countWurf]);
+
+  async function endGame() {
+    const url = `http://localhost:3000/lobby/${LobbyId}/end`;
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      const data = await response.json();
+      if (response.ok) {
+        clearTimeout(checkWaitingTimeout.current);
+        navigate("/result", {
+          state: { id: LobbyId, players: playersRef, ownName: ownName },
+        });
+      } else {
+        throw new Error(data.error);
+      }
+    } catch (error) {
+      console.error("Fehler beim Beenden des Spiels:", error.message);
+    }
+  }
 
   //________________________________
   const playersRef = useRef([]);
@@ -224,11 +262,13 @@ function Game() {
             possibleCombinations={possibleCombinations}
             setWaitingForPlayer={setWaitingForPlayer}
             players={playerScores}
+            setCountWurf={setCountWurf}
           />
         </Grid>
         <Grid item xs={4}>
           <Box border={1} p={2} m={2}>
             <Typography variant="h6">Würfelbereich:</Typography>
+            <Typography variant="body1">Wurf {countWurf - 1}/3</Typography>
             <DiceSelection
               diceResults={diceResults}
               checked={checked}
@@ -253,10 +293,7 @@ function Game() {
       </Grid>
       <Button
         onClick={() => {
-          clearTimeout(checkWaitingTimeout.current);
-          navigate("/result", {
-            state: { id: LobbyId, players: players, ownName: ownName },
-          });
+          endGame();
         }}
       >
         Spiel beenden

@@ -8,6 +8,7 @@ import {
   TableRow,
   Paper,
   Button,
+  Tab,
 } from "@mui/material";
 import React, { useState, useRef, useEffect } from "react";
 
@@ -19,8 +20,6 @@ const scorecardCategories = [
   "Vierer",
   "Fünfer",
   "Sechser",
-  "Gesamter oberer Bereich",
-  "Bonus (bei 63 Punkten oder mehr)",
   "Dreierpasch",
   "Viererpasch",
   "Full House",
@@ -28,7 +27,6 @@ const scorecardCategories = [
   "Große Straße",
   "Kniffel",
   "Chance",
-  "Gesamtsumme",
 ];
 const upperHalfCategories = [
   "Einser",
@@ -37,8 +35,6 @@ const upperHalfCategories = [
   "Vierer",
   "Fünfer",
   "Sechser",
-  "Gesamter oberer Bereich",
-  "Bonus (bei 63 Punkten oder mehr)",
 ];
 
 const lowerHalfCategories = [
@@ -49,7 +45,6 @@ const lowerHalfCategories = [
   "Große Straße",
   "Kniffel",
   "Chance",
-  "Gesamtsumme",
 ];
 
 const Scorecard = ({
@@ -58,8 +53,13 @@ const Scorecard = ({
   possibleCombinations,
   setWaitingForPlayer,
   players,
+  setCountWurf,
 }) => {
   const [usedCombinations, setUsedCombinations] = useState([]);
+  const [
+    possibleCombinationsForOwnPlayer,
+    setPossibleCombinationsForOwnPlayer,
+  ] = useState(possibleCombinations);
 
   const buttonRefs = useRef(
     scorecardCategories.reduce((acc, category) => {
@@ -70,19 +70,10 @@ const Scorecard = ({
 
   const [isButtonDisabled, setButtonDisabled] = useState(
     scorecardCategories.reduce((acc, category) => {
-      acc[category] = true;
+      acc[category] = false;
       return acc;
     }, {})
   );
-
-  const combinations = possibleCombinations;
-
-  /*const [categoryScores, setCategoryScores] = useState(
-    scorecardCategories.reduce((acc, category) => {
-      acc[category] = 0;
-      return acc;
-    }, {})
-  );*/
 
   function handleClickCategory(combination) {
     const url = `http://localhost:3000/lobby/${LobbyId}/select-combination`;
@@ -114,41 +105,31 @@ const Scorecard = ({
   }
 
   const enableButtonsBasedOnCombinations = (combinationsState) => {
-    // Zuerst deaktivieren wir alle Buttons
+    // Zuerst setzen wir die Farbe aller Buttons auf Standard
     Object.values(buttonRefs.current).forEach((button) => {
-      button.disabled = true;
+      button.style.backgroundColor = ""; // Standardfarbe, entfernt die grüne Farbe
+      button.style.color = "";
     });
-    setButtonDisabled(
-      scorecardCategories.reduce((acc, category) => {
-        acc[category] = true;
-        return acc;
-      }, {})
-    );
 
-    // Dann aktivieren wir die Buttons, die in den möglichen Kombinationen enthalten sind
-    // und nicht in usedCombinations enthalten sind
+    // Dann setzen wir die Farbe der Buttons, die in den möglichen Kombinationen enthalten sind
+    // und nicht in usedCombinations enthalten sind, auf Grün
     Object.entries(combinationsState).forEach((combination) => {
-      //console.log(combination[1].value, "combination");
       if (usedCombinations === undefined) {
         if (buttonRefs.current[combination[1].value]) {
-          buttonRefs.current[combination[1].value].disabled = false;
-          setButtonDisabled((prevState) => ({
-            ...prevState,
-            [combination[1].value]: false,
-          }));
+          buttonRefs.current[combination[1].value].style.backgroundColor =
+            "green";
+          buttonRefs.current[combination[1].value].style.color = "black";
         }
       } else {
         if (
           buttonRefs.current[combination[1].value] &&
           !(combination[1].value in usedCombinations)
         ) {
-          buttonRefs.current[combination[1].value].disabled = false;
-          setButtonDisabled((prevState) => ({
-            ...prevState,
-            [combination[1].value]: false,
-          }));
+          buttonRefs.current[combination[1].value].style.backgroundColor =
+            "green";
+          buttonRefs.current[combination[1].value].style.color = "black";
         }
-        /// Buttons, die in usedCombinations enthalten sind, bleiben deaktiviert
+        // Buttons, die in usedCombinations enthalten sind, behalten ihre Standardfarbe
         usedCombinations.forEach((usedCombination) => {
           if (buttonRefs.current[usedCombination]) {
             buttonRefs.current[usedCombination].disabled = true;
@@ -156,6 +137,8 @@ const Scorecard = ({
               ...prevState,
               [usedCombination]: true,
             }));
+            buttonRefs.current[usedCombination].style.backgroundColor = ""; // Standardfarbe
+            buttonRefs.current[usedCombination].style.color = "";
           }
         });
       }
@@ -174,6 +157,7 @@ const Scorecard = ({
       })
       .then((data) => {
         setUsedCombinations(Object.keys(data.usedCombinations));
+        console.log(data.usedCombinations);
       })
       .catch((error) => {
         console.error("Es gab ein Problem mit der Fetch-Operation:", error);
@@ -202,16 +186,12 @@ const Scorecard = ({
           } else {
             setWaitingForPlayer(true);
           }
-          // Zuerst deaktivieren wir alle Buttons
           Object.values(buttonRefs.current).forEach((button) => {
-            button.disabled = true;
+            button.style.backgroundColor = "";
+            button.style.color = "";
           });
-          setButtonDisabled(
-            scorecardCategories.reduce((acc, category) => {
-              acc[category] = true;
-              return acc;
-            }, {})
-          );
+          setPossibleCombinationsForOwnPlayer([]);
+          setCountWurf(1);
         }
       })
       .catch((error) => {
@@ -222,7 +202,8 @@ const Scorecard = ({
   useEffect(() => {
     getUsedCombinations();
     enableButtonsBasedOnCombinations(possibleCombinations);
-    console.log(combinations);
+    setPossibleCombinationsForOwnPlayer(possibleCombinations);
+    console.log(possibleCombinations);
   }, [possibleCombinations]);
 
   return (
@@ -254,16 +235,49 @@ const Scorecard = ({
                 </Button>
               </TableCell>
               {Object.keys(players).map((playerName) => (
-                <TableCell key={playerName} align="right">
-                  {players[playerName][category] === 0
-                    ? combinations.find(
-                        (combination) => combination.value === category
-                      )?.sum || 0
+                <TableCell
+                  key={playerName}
+                  align="right"
+                  sx={{
+                    color:
+                      playerName === ownName
+                        ? usedCombinations.includes(category)
+                          ? "black"
+                          : "green"
+                        : "black",
+                  }}
+                >
+                  {playerName === ownName
+                    ? players[playerName][category] === 0
+                      ? possibleCombinationsForOwnPlayer.find(
+                          (combination) => combination.value === category
+                        )?.sum || 0
+                      : players[playerName][category]
                     : players[playerName][category]}
                 </TableCell>
               ))}
             </TableRow>
           ))}
+          <TableRow key={"UpperArea"}>
+            <TableCell component="th" scope="row">
+              Gesamter oberer Bereich
+            </TableCell>
+            {Object.keys(players).map((playerName) => (
+              <TableCell key={playerName} align="right">
+                {players[playerName]["Gesamter oberer Bereich"]}
+              </TableCell>
+            ))}
+          </TableRow>
+          <TableRow key={"Bonus"}>
+            <TableCell component="th" scope="row">
+              Bonus (bei 63 Punkten oder mehr)
+            </TableCell>
+            {Object.keys(players).map((playerName) => (
+              <TableCell key={playerName} align="right">
+                {players[playerName]["Bonus"]}
+              </TableCell>
+            ))}
+          </TableRow>
           {lowerHalfCategories.map((category, index) => (
             <TableRow key={index}>
               <TableCell component="th" scope="row">
@@ -276,16 +290,39 @@ const Scorecard = ({
                 </Button>
               </TableCell>
               {Object.keys(players).map((playerName) => (
-                <TableCell key={playerName} align="right">
-                  {players[playerName][category] === 0
-                    ? combinations.find(
-                        (combination) => combination.value === category
-                      )?.sum || 0
+                <TableCell
+                  key={playerName}
+                  align="right"
+                  sx={{
+                    color:
+                      playerName === ownName
+                        ? usedCombinations.includes(category)
+                          ? "black"
+                          : "green"
+                        : "black",
+                  }}
+                >
+                  {playerName === ownName
+                    ? players[playerName][category] === 0
+                      ? possibleCombinationsForOwnPlayer.find(
+                          (combination) => combination.value === category
+                        )?.sum || 0
+                      : players[playerName][category]
                     : players[playerName][category]}
                 </TableCell>
               ))}
             </TableRow>
           ))}
+          <TableRow key={"Gesamtsumme"}>
+            <TableCell component="th" scope="row">
+              Gesamtsumme
+            </TableCell>
+            {Object.keys(players).map((playerName) => (
+              <TableCell key={playerName} align="right">
+                {players[playerName]["Gesamtsumme"]}
+              </TableCell>
+            ))}
+          </TableRow>
         </TableBody>
       </Table>
     </TableContainer>
