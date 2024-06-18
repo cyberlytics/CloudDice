@@ -38,7 +38,6 @@ function Home() {
   const fetchLobbies = async () => {
     const response = await fetch("http://localhost:3000/lobby/open-lobbies");
     const data = await response.json();
-    console.log(data);
     setLobbies(data);
   };
 
@@ -51,7 +50,6 @@ function Home() {
     })
       .then((response) => response.json())
       .then((data) => {
-        //console.log(data);
         joinLobby(data.code, ownName, true);
       })
       .catch((error) => {
@@ -74,7 +72,6 @@ function Home() {
     );
 
     if (response.ok) {
-      console.log(response.json());
       navigate("/lobby", {
         state: {
           host: isHost,

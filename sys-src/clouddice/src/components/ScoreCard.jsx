@@ -54,8 +54,12 @@ const Scorecard = ({
   setWaitingForPlayer,
   players,
   setCountWurf,
+  waitingForPlayer,
 }) => {
   const [usedCombinations, setUsedCombinations] = useState([]);
+  const [upperHalfScore, setUpperHalfScore] = useState({});
+  const [bonusAchieved, setBonusAchieved] = useState(false);
+  const [totalPoints, setTotalPoints] = useState({});
   const [
     possibleCombinationsForOwnPlayer,
     setPossibleCombinationsForOwnPlayer,
@@ -157,7 +161,6 @@ const Scorecard = ({
       })
       .then((data) => {
         setUsedCombinations(Object.keys(data.usedCombinations));
-        console.log(data.usedCombinations);
       })
       .catch((error) => {
         console.error("Es gab ein Problem mit der Fetch-Operation:", error);
@@ -199,12 +202,63 @@ const Scorecard = ({
       });
   }
 
+  function getUpperHalfScore(playerName) {
+    const url = `http://localhost:3000/lobby/${LobbyId}/player/${playerName}/uppersectionpoints`;
+    fetch(url)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Netzwerkantwort war nicht ok");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setUpperHalfScore((prevScores) => ({
+          ...prevScores,
+          [playerName]: data.upperSectionPoints,
+        }));
+      })
+      .catch((error) => {
+        console.error("Es gab ein Problem mit der Fetch-Operation:", error);
+      });
+  }
+
+  function checkForBonus(playerName) {
+    const url = `http://localhost:3000/lobby/${LobbyId}/player/${playerName}`;
+    fetch(url)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Netzwerkantwort war nicht ok");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        if (data.bonusAchieved) {
+          setBonusAchieved(true);
+        }
+        setTotalPoints((prevScores) => ({
+          ...prevScores,
+          [playerName]: data.totalPoints,
+        }));
+      })
+      .catch((error) => {
+        console.error("Es gab ein Problem mit der Fetch-Operation:", error);
+      });
+  }
+
   useEffect(() => {
     getUsedCombinations();
     enableButtonsBasedOnCombinations(possibleCombinations);
     setPossibleCombinationsForOwnPlayer(possibleCombinations);
-    console.log(possibleCombinations);
   }, [possibleCombinations]);
+
+  useEffect(() => {
+    if (!players.hasOwnProperty("Spieler1") && players !== undefined) {
+      Object.keys(players).forEach((playerName) => {
+        getUpperHalfScore(playerName);
+        checkForBonus(playerName);
+      });
+    }
+  }, [waitingForPlayer]);
 
   return (
     <TableContainer
@@ -264,7 +318,7 @@ const Scorecard = ({
             </TableCell>
             {Object.keys(players).map((playerName) => (
               <TableCell key={playerName} align="right">
-                {players[playerName]["Gesamter oberer Bereich"]}
+                {upperHalfScore[playerName] || 0}
               </TableCell>
             ))}
           </TableRow>
@@ -274,7 +328,7 @@ const Scorecard = ({
             </TableCell>
             {Object.keys(players).map((playerName) => (
               <TableCell key={playerName} align="right">
-                {players[playerName]["Bonus"]}
+                {bonusAchieved ? 35 : 0}
               </TableCell>
             ))}
           </TableRow>
@@ -319,7 +373,7 @@ const Scorecard = ({
             </TableCell>
             {Object.keys(players).map((playerName) => (
               <TableCell key={playerName} align="right">
-                {players[playerName]["Gesamtsumme"]}
+                {totalPoints[playerName] || 0}
               </TableCell>
             ))}
           </TableRow>

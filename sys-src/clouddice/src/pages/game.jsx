@@ -36,7 +36,6 @@ function Game() {
     ownName = "Default",
     starting = false,
   } = location.state || {};
-  //const [players, setPlayers] = useState(playersTemp);
 
   const dice = [true, true, true, true, true];
   const [checked, setChecked] = useState(dice.map(() => true));
@@ -46,12 +45,14 @@ function Game() {
   const [waitingForPlayer, setWaitingForPlayer] = useState(false);
   const checkWaitingTimeout = useRef();
   const checkEndTimeout = useRef();
+  const [gameEnded, setGameEnded] = useState(false);
   const [countRounds, setCountRounds] = useState(1);
 
   function clickWuerfeln(count_dices = [true, true, true, true, true]) {
     setCountWurf(countWurf + 1);
-    console.log(countWurf, "countWurf");
-    if (countWurf <= 3) {
+    if (count_dices.every((d) => !d)) {
+      return;
+    } else if (countWurf <= 3) {
       fetch(`http://localhost:3000/lobby/${LobbyId}/roll-dice`, {
         method: "POST",
         headers: {
@@ -93,10 +94,12 @@ function Game() {
   }
 
   async function checkForGameEnd() {
-    const response = await fetch(`http://localhost:3000/lobby/${LobbyId}/end`);
+    const response = await fetch(`http://localhost:3000/lobby/open-lobbies`);
     const data = await response.json();
-    if (data.end) {
+    const matchingLobby = data.find((lobby) => lobby.code === LobbyId);
+    if (matchingLobby.gameEnded) {
       endGame();
+      setGameEnded(true);
     }
     checkEndTimeout.current = setTimeout(checkForGameEnd, 2000); // Alle 2 Sekunden erneut überprüfen
   }
@@ -147,6 +150,7 @@ function Game() {
       const data = await response.json();
       if (response.ok) {
         clearTimeout(checkWaitingTimeout.current);
+        clearTimeout(checkEndTimeout.current);
         navigate("/result", {
           state: { id: LobbyId, players: playersRef, ownName: ownName },
         });
@@ -263,6 +267,7 @@ function Game() {
             setWaitingForPlayer={setWaitingForPlayer}
             players={playerScores}
             setCountWurf={setCountWurf}
+            waitingForPlayer={waitingForPlayer}
           />
         </Grid>
         <Grid item xs={4}>

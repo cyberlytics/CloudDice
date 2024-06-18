@@ -36,7 +36,6 @@ function Lobby() {
         throw new Error("Netzwerkantwort war nicht ok");
       }
       const data = await response.json();
-      console.log(data.startingPlayer.name);
       if (data.success) {
         setStartingPlayer(data.startingPlayer.name);
         if (data.startingPlayer.name === ownName) {
@@ -68,10 +67,8 @@ function Lobby() {
     const response = await fetch("http://localhost:3000/lobby/open-lobbies");
     const data = await response.json();
     const matchingLobby = data.find((lobby) => lobby.code === LobbyId);
-    console.log("Setplayer", matchingLobby.players);
     setPlayers(matchingLobby.players);
     playerTimeoutRef.current = setTimeout(getPlayerNames, 2000);
-    console.log(playerTimeoutRef.current);
   }
 
   async function checkLobbyStatus() {
@@ -101,7 +98,6 @@ function Lobby() {
         });
       }
     } else {
-      console.log("Warte auf Spielstart...");
       checkLobbyStatusTimeout.current = setTimeout(checkLobbyStatus, 2000); // Alle 2 Sekunden erneut überprüfen
     }
   }

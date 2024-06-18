@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 function Result() {
+  const navigate = useNavigate();
+  const location = useLocation();
   const {
     id: LobbyId = 0,
     players: playerNames = [],
@@ -11,22 +13,21 @@ function Result() {
   } = location.state || {};
   const [winner, setWinner] = useState("");
   const [scores, setScores] = useState({});
-  const navigate = useNavigate();
+  const playersRef = useRef([]);
+
+  //Da Übergabe nicht immer Fehlerfrei ist, werden hier nochmald die Player-Namen geholt
+  async function getPlayerNames() {
+    const response = await fetch("http://localhost:3000/lobby/open-lobbies");
+    const data = await response.json();
+    const matchingLobby = data.find((lobby) => lobby.code === LobbyId);
+    playersRef.current = matchingLobby.players;
+  }
 
   function checkEndresults() {
-    console.log(playerNames);
-    playerNames.map((player) => {
-      const url = `http://localhost:3000/lobby/${LobbyId}/player/${player}`;
+    playersRef.current.map((player) => {
+      const url = `http://localhost:3000/lobby/${LobbyId}/player/${player}?properties=totalPoints`;
 
-      fetch(url, {
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          playerName: player,
-          requestedProperties: "totalPoints",
-        }),
-      })
+      fetch(url)
         .then((response) => {
           if (!response.ok) {
             throw new Error("Netzwerkantwort war nicht ok");
@@ -34,7 +35,6 @@ function Result() {
           return response.json();
         })
         .then((data) => {
-          console.log(data);
           updateScore(player, data.totalPoints);
         })
         .catch((error) => {
@@ -58,7 +58,7 @@ function Result() {
 
   async function resetLobby() {
     const url = `http://localhost:3000/lobby/${LobbyId}/reset`;
-    fetch(url)
+    fetch(url, { method: "POST" })
       .then((response) => {
         if (!response.ok) {
           throw new Error("Fehler beim Neustarten der Lobby");
@@ -78,21 +78,29 @@ function Result() {
   }
 
   async function closeLobby() {
-    const url = `http://localhost:3000/lobby/${LobbyId}/close`;
-    fetch(url)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Fehler beim Beenden der Lobby");
-        } else {
-          navigate("/");
-        }
-      })
-      .catch((error) => {
-        console.error("Fehler:", error);
-      });
+    const response = await fetch(`http://localhost:3000/lobby/open-lobbies`);
+    const data = await response.json();
+    const matchingLobby = data.find((lobby) => lobby.code === LobbyId);
+    if (matchingLobby) {
+      const url = `http://localhost:3000/lobby/${LobbyId}/close`;
+      fetch(url, { method: "DELETE" })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Fehler beim Beenden der Lobby");
+          } else {
+            navigate("/");
+          }
+        })
+        .catch((error) => {
+          console.error("Fehler:", error);
+        });
+    } else {
+      navigate("/");
+    }
   }
 
   useEffect(() => {
+    getPlayerNames();
     checkEndresults();
   }, []);
 
@@ -104,15 +112,15 @@ function Result() {
       <Typography variant="h3" component="h3">
         Eine Kniffel-Mehrspielerarena
       </Typography>
-      <Typography variant="h1" component="h2">
+      <Typography variant="h4" component="h2">
         Spiel beendet
       </Typography>
 
-      <Typography variant="h2" component="h3">
+      <Typography variant="h3" component="h3">
         Gewinner: {winner}
       </Typography>
 
-      <Typography variant="h2" component="h3">
+      <Typography variant="h4" component="h3">
         Endstand:
       </Typography>
       {Object.entries(scores).map(([playerName, score]) => (
