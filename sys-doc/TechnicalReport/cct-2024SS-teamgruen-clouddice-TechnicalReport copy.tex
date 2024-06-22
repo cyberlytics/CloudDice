@@ -92,48 +92,48 @@
 %\end{IEEEkeywords}
 
 \section{Mission Statement}
-    CloudDice ist eine cloud-basierte Webanwendung, die es Benutzern ermöglicht, das klassische Würfelspiel Kniffel online zu spielen. 
-    Dieses Spiel, auch bekannt als Yahtzee, wird mit fünf Würfeln, einem Würfelbecher und einem speziellen Spielblock gespielt und orientiert sich im Design am Original Pen-and-Paper/Brettspiel. 
-    Das Hauptaugenmerk der Anwendung liegt auf der Containerisierung, wodurch das Spiel sehr leicht auf verschiedenen Plattformen ausführbar ist. 
-    Um auf die Webanwendung zuzugreifen ist lediglich ein Gerät mit Webbrowser und eine Internetverbindung nötig.
+    CloudDice ist eine Cloud-basierte Webanwendung, mit der Nutzer das klassische Würfelspiel Kniffel online spielen können. 
+    Das Spiel, das auch als Yahtzee bekannt ist, wird mit fünf Würfeln, einem Würfelbecher und einem speziellen Spielblock gespielt und ist an das ursprüngliche Pen-and-Paper/Brettspiel angelehnt. 
+    Der Schwerpunkt der Anwendung liegt auf der Containerisierung, wodurch das Spiel sehr einfach auf verschiedenen Plattformen ausgeführt werden kann. 
+    Für den Zugriff auf die Webanwendung ist lediglich ein Gerät mit Webbrowser und eine Internetverbindung erforderlich.
 
 \section{Kontextabgrenzung}
-    Die Webanwendung wird im Rahmen einer Studienarbeit an der OTH Amberg-Weiden entwickelt. 
-    Sie dient zu Lern- und Testzwecken und wird nicht kommerziell genutzt. 
-    Es besteht die Möglichkeit, die Anwendung bei persönlichem Interesse in Zukunft weiterzuentwickeln.
+    Die Webanwendung wurde im Rahmen einer Studienarbeit an der OTH Amberg-Weiden entwickelt. 
+    Sie dient Lern- und Testzwecken und wird nicht kommerziell genutzt. 
+    Es besteht die Möglichkeit, die Anwendung bei eigenem Interesse in Zukunft weiterzuentwickeln.
 
 \section{Qualitätsziele}
     \begin{itemize}
-        \item \textbf{Gute Benutzbarkeit:} CloudDice ist intuitiv und ohne Erklärung für Benutzer aller Altersklassen bedienbar.
-        \item \textbf{Hohe Zuverlässigkeit:} Das System steht den Spielern jederzeit zur Verfügung und stellt offene Lobbies in Echtzeit dar.
-        \item \textbf{Gute Wartbarkeit:} Die Webanwendung ist ohne großen Administrationsaufwand betreibbar und leicht um zusätzliche Features erweiterbar. Der Code ist ausreichend kommentiert und sauber geschrieben. Die Funktionen der Anwendung sind durch Tests geprüft und funktionieren wie erwartet.
-        \item \textbf{Skalierbarkeit:} Das System kann problemlos auf eine größere Anzahl von Benutzern und Spielelobbys skaliert werden, ohne Leistungseinbußen.
-        \item \textbf{Kompatibilität:} CloudDice läuft auf verschiedenen Geräten und Webbrowsern reibungslos und gewährleistet eine konsistente Benutzererfahrung.
+        \item \textbf{Gute Benutzbarkeit:} CloudDice ist intuitiv und ohne Erklärung für Benutzer aller Altersgruppen nutzbar.
+        \item \textbf{Hohe Zuverlässigkeit:} Das System steht den Spielern jederzeit zur Verfügung und zeigt offene Lobbys in Echtzeit an.
+        \item \textbf{Gute Wartbarkeit:} Die Webanwendung kann ohne großen Administrationsaufwand betrieben und leicht um zusätzliche Funktionen erweitert werden. Der Code ist ausreichend kommentiert und sauber geschrieben. Die Funktionen der Anwendung sind durch Tests verifiziert und funktionieren wie erwartet.
+        \item \textbf{Skalierbarkeit:} Das System kann leicht auf eine größere Anzahl von Benutzern und Spiele-Lobbys skaliert werden, ohne dass die Performance darunter leidet.
+        \item \textbf{Kompatibilität:} CloudDice läuft reibungslos auf verschiedenen Geräten und Webbrowsern und garantiert eine konsistente Benutzererfahrung.
     \end{itemize}
 \section{Rahmenbedingungn}
     \begin{itemize}
-        \item \textbf{Zeitlicher Rahmen:} Das Projekt ist innerhalb von fünf Kalenderwochen abzuschließen.
-        \item \textbf{Technischer Anspruch:} Die Anwendung soll so einfach gestaltet werden, dass sie im gegebenen Zeitraum umgesetzt werden kann. Zudem muss sie eindeutig dem Themenbereich Cloud-Computing zugeordnet werden können.
+        \item \textbf{Zeitlicher Rahmen:} Das Projekt muss innerhalb von fünf Kalenderwochen abgeschlossen sein.
+        \item \textbf{Technischer Anspruch:} Die Anwendung muss so einfach gestaltet sein, dass sie in der vorgegebenen Zeit umgesetzt werden kann. Außerdem muss sie eindeutig dem Themenbereich Cloud Computing zugeordnet werden können.
     \end{itemize}
 \section{Architekturentscheidung}
-Bei der Umsetzung von CloudDice haben wir uns für eine Web-Anwendung entschieden, um eine breite Zugänglichkeit über verschiedene Geräte und Plattformen hinweg zu gewährleisten. 
-Es wird die bewährte Skriptsprache JavaScript verwendet, welche eine dynamische Typisierung ermöglicht und eine flexible Entwicklung unterstützt.
+Bei der Umsetzung von CloudDice haben wir uns für eine Webanwendung entschieden, um eine breite Zugänglichkeit auf verschiedenen Geräten und Plattformen zu gewährleisten. 
+Zum Einsatz kommt die bewährte Skriptsprache JavaScript, die eine dynamische Typisierung ermöglicht und eine flexible Entwicklung unterstützt.
 
-Für die Entwicklung der Benutzeroberfläche wird das REACT-Framwork verwendet, zusatzlich Vyte % Ergänzen durch Franzi
+Für die Entwicklung der Benutzeroberfläche wird das REACT-Framework verwendet. Zusätzlich wird Vite als Build-Tool eingesetzt, das eine schnelle und effiziente Entwicklungsumgebung bietet. Vite ermöglicht ein schnelleres Hot Module Replacement (HMR), was die Entwicklungszyklen verkürzt und die Produktivität erhöht. Durch den Einsatz dieser Technologien konnten wir eine leistungsfähige und reaktionsschnelle Benutzeroberfläche entwickeln, die ein nahtloses und ansprechendes Spielerlebnis für die Benutzer von CloudDice gewährleistet.
 
-Für die serverseitige Entwicklung wird die plattformübergreifende Node.js-Laufzeitumgebung genutzt. 
-Der serverseitige Code wird in JavaScript geschrieben. 
+
+Für die serverseitige Entwicklung wird die plattformübergreifende Laufzeitumgebung Node.js verwendet. 
+Der serverseitige Code ist in JavaScript geschrieben. 
 Node.js bietet eine effiziente und skalierbare Plattform für die Ausführung der Webanwendung.
-Außerdem wird das Express.js-Framework eingesetzt, da es zahlreiche leistungsfähige Features und Funktionen für Webanwendungen bietet und Node.js erweitert.
+Zusätzlich wird das Express.js-Framework eingesetzt, da es zahlreiche mächtige Features und Funktionen für Webanwendungen bietet und Node.js erweitert.
 
-Für die Echtzeitkommunikation wird die JavaScript-Bibliothek Socket.io verwendet. 
-Diese ermöglicht eine bidirektionale Kommunikation zwischen Server und Client und nutzt das WebSocket-Protokoll.
+Für die Echtzeitkommunikation kommt die JavaScript-Bibliothek Socket.io zum Einsatz. 
+Diese ermöglicht eine bidirektionale Kommunikation zwischen Server und Client und verwendet das WebSocket-Protokoll.
 
-Für die Containerisierung der Anwendung wird Docker eingesetzt. 
-Dies gewährleistet eine konsistente und skalierbare Bereitstellung, da Docker die Anwendung in isolierten Containern ausführt, die unabhängig von der zugrunde liegenden Infrastruktur arbeiten.
+Für die Containerisierung der Anwendung wird Docker verwendet. 
+Dies gewährleistet eine konsistente und skalierbare Bereitstellung, da Docker die Anwendung in isolierten Containern ausführt, die unabhängig von der zugrunde liegenden Infrastruktur funktionieren.
 
-Die ordnungsgemäße Kombination dieser Technologien und Frameworks ermöglicht die Erstellung einer benutzerfreundlichen und leistungsfähigen Webanwendung, die ein umfangreiches Spielerlebnis bietet.
-
+Die richtige Kombination dieser Technologien und Frameworks ermöglicht die Erstellung einer benutzerfreundlichen und leistungsstarken Webanwendung, die ein umfassendes Spielerlebnis bietet.
 %AWS für Deployment
 %Docker für Containerisierung
 %REST-Schnittstelle?
@@ -157,15 +157,15 @@ Der folgende Dockerfile-Code beschreibt die Schritte zur Erstellung eines Server
     \begin{itemize}
         \item \textbf{FROM node:14}: Verwendet das Node.js-Image in der Version 14 als Basis.
         \item \textbf{WORKDIR /app}: Setzt das Arbeitsverzeichnis im Container auf /app.
-        \item \textbf{COPY package*.json ./}: Kopiert die Package-Dateien in das Arbeitsverzeichnis.
-        \item \textbf{RUN npm install}: Installiert die notwendigen Abhängigkeiten.
-        \item \textbf{COPY . .}: Kopiert den gesamten Anwendungscode in das Arbeitsverzeichnis.
+        \item \textbf{COPY package*.json ./}: Kopiert die Paketdateien in das Arbeitsverzeichnis.
+        \item \textbf{RUN npm install}: Installiert die benötigten Abhängigkeiten.
+        \item \textbf{COPY . .}: Kopiert den gesamten Applikationscode in das Arbeitsverzeichnis.
         \item \textbf{ENV PORT=3000}: Setzt die Umgebungsvariable für den Port.
         \item \textbf{EXPOSE 3000}: Öffnet den Port 3000, um den Container zugänglich zu machen.
         \item \textbf{CMD [ `npm', `start' ]}: Startet die Anwendung.
     \end{itemize}
-Die beiden Container, Server und Client, werden über Docker Compose zusammengeführt.
-Diese docker-compose.yml-Datei definiert die Konfiguration für die beiden Container:
+    Die beiden Container, Server und Client, werden mit Docker Compose zusammengefügt.
+    Die Datei docker-compose.yml definiert die Konfiguration der beiden Container:
 
 \begin{lstlisting}[basicstyle=\normalsize\ttfamily]
     version: '3.8'
@@ -200,45 +200,47 @@ Diese docker-compose.yml-Datei definiert die Konfiguration für die beiden Conta
     \item \textbf{Version 3.8}: Gibt die Docker Compose-Version an.
     \item \textbf{Services}: Definiert die beiden Dienste (Server und CloudDice).
     \begin{itemize}
-            \item Baut den Container mit den angegebenen Kontext- und Dockerfile-Pfaden.
-            \item Legt den Containernamen fest.
+            \item Erstellt den Container mit den angegebenen Kontext- und Dockerfile-Pfaden.
+            \item Setzt den Containernamen.
             \item Mappt den Port.
-            \item Setzt Umgebungsvariablen.
+            \item Setzt die Umgebungsvariablen.
             \item Verbindet ihn mit dem \texttt{app-network}.
     \end{itemize}
-    \item \textbf{Networks}: Definiert das Netzwerk \texttt{app-network} mit dem Treiber \texttt{bridge} zur Kommunikation zwischen den Containern.
+    \item \textbf{Networks}: Definiert das Netzwerk \texttt{app-network} mit dem Treiber \texttt{bridge} für die Kommunikation zwischen den Containern.
 \end{itemize}
 
-Um die Container zu erstellen und zu starten, müssen folgenden Befehle im richtigen Verzeichnis ausgeführt werden:
+Um die Container zu erstellen und zu starten, müssen die folgenden Befehle im richtigen Verzeichnis ausgeführt werden:
 \begin{lstlisting}[basicstyle=\normalsize\ttfamily]
     docker build -t kniffel-node-server ./server
     docker build -t clouddice-frontend ./clouddice
     docker-compose up --build
 \end{lstlisting}
 Diese Befehle bauen die Docker-Images für den Server und den Client und starten anschließend die Container mit Docker Compose.
+
+
 \section{Herausforderungen und Learnings während der Entwicklung}
 
-Im Verlauf der Entwicklung von CloudDice traten verschiedene Herausforderungen auf, die es zu bewältigen galt.
-Eine dieser Herausforderungen bestand aus der Teamgröße von zwei Mitgliedern, die eine effiziente Kommunikation und Koordination erforderte.
-Durch die kleine Teamgröße und die kurze Entwicklungszeit war es notwendig, die Aufgaben klar zu definieren und regelmäßige Meetings abzuhalten, um den Fortschritt zu überwachen und Probleme zu lösen.
-Hierbei machte sich vorallem bemerkbar, dass trotz gemeinsamer Besprechung der Ideen unterschiedliche Vorstellungen des Spiels bestanden, die es zu vereinen galt.
-Als Learning-Outcome kann festgehalten werden, dass eine klare Kommunikation und regelmäßige Absprachen essentiell für den Erfolg des Projekts sind.
-Dazu gehören auch MockUps um die Vorstellungen zu visualisieren und zu vereinen, bevor die Entwicklung stattfindet.
+Während der Entwicklung von CloudDice traten verschiedene Herausforderungen auf, die es zu bewältigen galt.
+Eine dieser Herausforderungen war die Teamgröße von zwei Personen, die eine effiziente Kommunikation und Koordination erforderte.
+Aufgrund der kleinen Teamgröße und der kurzen Entwicklungszeit war es notwendig, die Aufgaben klar zu definieren und regelmäßige Meetings abzuhalten, um den Fortschritt zu überwachen und Probleme zu lösen.
+Hier zeigte sich vor allem, dass es trotz gemeinsamer Diskussion der Ideen unterschiedliche Vorstellungen vom Spiel gab, die es zu vereinen galt.
+Als Learning-Outcome kann festgehalten werden, dass eine klare Kommunikation und regelmäßige Absprachen für den Erfolg des Projektes essentiell sind.
+Dazu gehören auch MockUps, um die Ideen vor der Entwicklung zu visualisieren und zu vereinen.
 
-Eine weitere Herausforderungen bestand in der Ordnerstruktur, welche zunächst während der Entwicklung auf eigenen Branches nicht wichtig ist.
-Durch die spätere Zusammenführung der Branches entstanden jedoch unklare Strukturen, auf welche es beim nächsten mal zu achten gilt.
+Eine weitere Herausforderung stellte die Ordnerstruktur dar, die während der Entwicklung in getrennten Branches zunächst keine Rolle spielt.
+Durch das spätere Zusammenführen der Branches entstanden jedoch unklare Strukturen, auf die beim nächsten Mal geachtet werden muss.
 
-Des weiteren sollte auf die Kommunikation zwischen Server und Client das nächste mal mehr Wert gelegt werden, da dies ein zentraler Bestandteil der Anwendung ist und die Kommunikation zwischen den beiden Komponenten essentiell für das Spiel ist.
-Durch die momentane Verwendung mittels Socket.io ist die Kommunikation zwar gegeben, jedoch nicht optimal gelöst.
+Des Weiteren sollte beim nächsten Mal mehr Wert auf die Kommunikation zwischen Server und Client gelegt werden, da dies ein zentraler Bestandteil der Anwendung ist und die Kommunikation zwischen den beiden Komponenten essentiell für das Spiel ist.
+Durch die momentane Verwendung von Socket.io ist die Kommunikation zwar gegeben, aber nicht optimal gelöst.
 Der Server sollte die Daten an den Client senden, sobald Änderungen stattfinden und nicht der Client die Daten abfragen.
 
 \section{Ausblick}
 
-Aufgrund der zeitlichen Begrenzung des Projekts konnten nicht alle geplanten Features umgesetzt werden.
-Die Anwendung ist dennoch einsatzbereit und bietet bereits jetzt ein umfangreiches Spielerlebnis.
-Des weiteren ist die Anwendung noch nicht auf AWS deployed und kann dadurch nur lokal per Container, bzw. Docker genutzt werden.
-Bei persönlichem Interesse besteht die Möglichkeit, die Anwendung weiterzuentwickeln und zusätzliche Features hinzuzufügen.
-Dazu gehören zum Beispiel die Implementierung eines Chat-Systems oder die Erstellung einer Animation des Würfelns.
+Aufgrund der zeitlichen Begrenzung des Projektes konnten nicht alle geplanten Features umgesetzt werden.
+Dennoch ist die Anwendung einsatzbereit und bietet bereits ein umfangreiches Spielerlebnis.
+Des Weiteren ist die Anwendung noch nicht auf AWS deployed und kann daher nur lokal per Container bzw. Docker genutzt werden.
+Bei eigenem Interesse besteht die Möglichkeit, die Anwendung weiterzuentwickeln und weitere Features hinzuzufügen.
+Dazu gehört beispielsweise die Implementierung eines Chatsystems oder die Erstellung einer Animation des Würfelns.
 
 % ======== References =========
 \sloppy
