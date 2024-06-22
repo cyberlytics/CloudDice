@@ -1,11 +1,11 @@
 import React, { useEffect, useState, useRef } from "react";
-import Button from "@mui/material/Button";
-import Typography from "@mui/material/Typography";
+import { Button, Typography } from "@mui/material";
 import { useLocation, useNavigate } from "react-router-dom";
 
 function Result() {
   const navigate = useNavigate();
   const location = useLocation();
+  // Extrahiert Variablen aus dem Location-State
   const {
     id: LobbyId = 0,
     players: playerNames = [],
@@ -15,7 +15,7 @@ function Result() {
   const [scores, setScores] = useState({});
   const playersRef = useRef([]);
 
-  //Da Übergabe nicht immer Fehlerfrei ist, werden hier nochmald die Player-Namen geholt
+  // Holt Spieler-Namen basierend auf der Lobby-ID
   async function getPlayerNames() {
     const response = await fetch("http://localhost:3000/lobby/open-lobbies");
     const data = await response.json();
@@ -23,6 +23,7 @@ function Result() {
     playersRef.current = matchingLobby.players;
   }
 
+  // Überprüft die Endpunktzahlen der Spieler
   function checkEndresults() {
     playersRef.current.map((player) => {
       const url = `http://localhost:3000/lobby/${LobbyId}/player/${player}?properties=totalPoints`;
@@ -43,6 +44,7 @@ function Result() {
     });
   }
 
+  // Aktualisiert die Punktzahl eines Spielers
   const updateScore = (playerName, newScore) => {
     setScores((prevScores) => ({
       ...prevScores,
@@ -56,6 +58,7 @@ function Result() {
     setWinner(highestScorer);
   };
 
+  // Setzt die Lobby zurück für ein neues Spiel
   async function resetLobby() {
     const url = `http://localhost:3000/lobby/${LobbyId}/reset`;
     fetch(url, { method: "POST" })
@@ -77,6 +80,7 @@ function Result() {
       });
   }
 
+  // Schließt die Lobby und navigiert zurück zur Startseite
   async function closeLobby() {
     const response = await fetch(`http://localhost:3000/lobby/open-lobbies`);
     const data = await response.json();
@@ -99,11 +103,13 @@ function Result() {
     }
   }
 
+  // Initialisiert die Komponente
   useEffect(() => {
     getPlayerNames();
     checkEndresults();
   }, []);
 
+  // Render-Funktion der Komponente
   return (
     <div>
       <Typography variant="h1" component="h2">

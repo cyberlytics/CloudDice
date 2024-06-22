@@ -16,33 +16,39 @@ import {
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
+// Hauptkomponente für die Home-Seite
 function Home() {
   const navigate = useNavigate();
-  const [lobbies, setLobbies] = useState([]);
-  const [open, setOpen] = useState(true);
-  const [ownName, setOwnName] = useState("");
+  const [lobbies, setLobbies] = useState([]); // Zustand zum Speichern der offenen Lobbies
+  const [open, setOpen] = useState(true); // Zustand zum Steuern des Dialogs
+  const [ownName, setOwnName] = useState(""); // Zustand zum Speichern des Spielernamens
 
+  // Funktion zum Schließen des Dialogs
   const handleClose = () => {
     setOpen(false);
   };
 
+  // Funktion zum Abbrechen und Setzen eines Default-Namens
   const handleAbbrechen = () => {
     setOwnName("Default");
     setOpen(false);
   };
 
+  // Funktion zum Ändern des Spielernamens
   const handleNameChange = (event) => {
     setOwnName(event.target.value);
   };
 
+  // Funktion zum Abrufen der offenen Lobbies vom Server
   const fetchLobbies = async () => {
     const response = await fetch("http://localhost:3000/lobby/open-lobbies");
     const data = await response.json();
     setLobbies(data);
   };
 
+  // Funktion zum Erstellen einer neuen Lobby
   const createNewLobby = async () => {
-    const response = await fetch("http://localhost:3000/lobby", {
+    await fetch("http://localhost:3000/lobby", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -50,13 +56,14 @@ function Home() {
     })
       .then((response) => response.json())
       .then((data) => {
-        joinLobby(data.code, ownName, true);
+        joinLobby(data.code, ownName, true); // Neue Lobby erstellen und direkt beitreten
       })
       .catch((error) => {
         console.error("Fehler beim Erstellen einer neuen Lobby:", error);
       });
   };
 
+  // Funktion zum Beitreten einer Lobby
   const joinLobby = async (lobbyId, playerName, isHost) => {
     const response = await fetch(
       `http://localhost:3000/lobby/${lobbyId}/join`,
@@ -72,6 +79,7 @@ function Home() {
     );
 
     if (response.ok) {
+      // Navigation zur Lobby-Seite nach erfolgreichem Beitritt
       navigate("/lobby", {
         state: {
           host: isHost,
@@ -84,6 +92,7 @@ function Home() {
     }
   };
 
+  // useEffect-Hook zum Abrufen der Lobbies bei der ersten Darstellung der Komponente
   useEffect(() => {
     fetchLobbies();
   }, []);
