@@ -67,10 +67,10 @@
 % singular, beginning of sentence = \Ac{gui}
 % plural, within sentence         = \acp{gui}
 % plural, beginning of sentence   = \Acp{gui}
-\begin{acronym}
-    \acro{gui}[GUI]{Graphical User Interface}
-    \acro{ide}[IDE]{Integrated Development Environment}
-\end{acronym}
+%\begin{acronym}
+%    \acro{gui}[GUI]{Graphical User Interface}
+%    \acro{ide}[IDE]{Integrated Development Environment}
+%\end{acronym}
 
 % https://www.silbentrennung24.de/
 % https://www.hyphenation24.com/
@@ -82,14 +82,14 @@
 \maketitle
 
 \begin{abstract}
-    Web-Anwendung - React - Express - AWS - Docker - JavaScript - Node.js - Socket.io - REST
+CloudDice ist eine cloudbasierte Webanwendung, die das klassische Würfelspiel Kniffel in die digitale Welt überträgt. Entwickelt von einem Team der Ostbayerischen Technischen Hochschule Amberg-Weiden, ermöglicht die Anwendung Nutzern, das Spiel online auf verschiedenen Geräten und Plattformen zu spielen. Die Benutzeroberfläche wurde mit dem React-Framework und Vite als Build-Tool erstellt, um eine schnelle und effiziente Entwicklung zu gewährleisten. Auf der Serverseite kommt Node.js mit dem Express-Framework zum Einsatz, um eine skalierbare und performante Umgebung zu bieten. Die Anwendung nutzt Docker zur Containerisierung, was eine einfache Bereitstellung und Skalierbarkeit ermöglicht. Herausforderungen wie Teamkoordination und Kommunikationsmethoden zwischen Client und Server wurden bewältigt, und die Anwendung bietet trotz der zeitlichen Begrenzungen ein umfassendes Spielerlebnis. Zukünftige Erweiterungen wie ein Chatsystem und eine Animation des Würfelns sind geplant, um die Benutzererfahrung weiter zu verbessern.
 \end{abstract}
 
 % A list of IEEE Computer Society appoved keywords can be obtained at
 % http://www.computer.org/mc/keywords/keywords.htm
-%\begin{IEEEkeywords}
-%template; lorem ipsum.
-%\end{IEEEkeywords}
+\begin{IEEEkeywords}
+Web-Anwendung - React - Express - AWS - Docker - JavaScript - Node.js - Socket.io - REST
+\end{IEEEkeywords}
 
 \section{Mission Statement}
     CloudDice ist eine Cloud-basierte Webanwendung, mit der Nutzer das klassische Würfelspiel Kniffel online spielen können. 
@@ -119,7 +119,7 @@
 Bei der Umsetzung von CloudDice haben wir uns für eine Webanwendung entschieden, um eine breite Zugänglichkeit auf verschiedenen Geräten und Plattformen zu gewährleisten. 
 Zum Einsatz kommt die bewährte Skriptsprache JavaScript, die eine dynamische Typisierung ermöglicht und eine flexible Entwicklung unterstützt.
 
-Für die Entwicklung der Benutzeroberfläche wird das REACT-Framework verwendet. Zusätzlich wird Vite als Build-Tool eingesetzt, das eine schnelle und effiziente Entwicklungsumgebung bietet. Vite ermöglicht ein schnelleres Hot Module Replacement (HMR), was die Entwicklungszyklen verkürzt und die Produktivität erhöht. Durch den Einsatz dieser Technologien konnten wir eine leistungsfähige und reaktionsschnelle Benutzeroberfläche entwickeln, die ein nahtloses und ansprechendes Spielerlebnis für die Benutzer von CloudDice gewährleistet.
+Für die Entwicklung der Benutzeroberfläche wird das React-Framework verwendet. Zusätzlich wird Vite als Build-Tool eingesetzt, das eine schnelle und effiziente Entwicklungsumgebung bietet. Vite ermöglicht ein schnelleres Hot Module Replacement (HMR), was die Entwicklungszyklen verkürzt und die Produktivität erhöht. Durch den Einsatz dieser Technologien konnten wir eine leistungsfähige und reaktionsschnelle Benutzeroberfläche entwickeln, die ein nahtloses und ansprechendes Spielerlebnis für die Benutzer von CloudDice gewährleistet.
 
 
 Für die serverseitige Entwicklung wird die plattformübergreifende Laufzeitumgebung Node.js verwendet. 
@@ -127,8 +127,7 @@ Der serverseitige Code ist in JavaScript geschrieben.
 Node.js bietet eine effiziente und skalierbare Plattform für die Ausführung der Webanwendung.
 Zusätzlich wird das Express.js-Framework eingesetzt, da es zahlreiche mächtige Features und Funktionen für Webanwendungen bietet und Node.js erweitert.
 
-Für die Echtzeitkommunikation kommt die JavaScript-Bibliothek Socket.io zum Einsatz. 
-Diese ermöglicht eine bidirektionale Kommunikation zwischen Server und Client und verwendet das WebSocket-Protokoll.
+Für die Kommunikation zwischen Frontend und Backend kommt das HTML Anfragen System zum Einsatz. Durch POST und GET-Requests werden die Daten zwischen Client und Server ausgetauscht.
 
 Für die Containerisierung der Anwendung wird Docker verwendet. 
 Dies gewährleistet eine konsistente und skalierbare Bereitstellung, da Docker die Anwendung in isolierten Containern ausführt, die unabhängig von der zugrunde liegenden Infrastruktur funktionieren.
@@ -230,9 +229,8 @@ Dazu gehören auch MockUps, um die Ideen vor der Entwicklung zu visualisieren un
 Eine weitere Herausforderung stellte die Ordnerstruktur dar, die während der Entwicklung in getrennten Branches zunächst keine Rolle spielt.
 Durch das spätere Zusammenführen der Branches entstanden jedoch unklare Strukturen, auf die beim nächsten Mal geachtet werden muss.
 
-Des Weiteren sollte beim nächsten Mal mehr Wert auf die Kommunikation zwischen Server und Client gelegt werden, da dies ein zentraler Bestandteil der Anwendung ist und die Kommunikation zwischen den beiden Komponenten essentiell für das Spiel ist.
-Durch die momentane Verwendung von Socket.io ist die Kommunikation zwar gegeben, aber nicht optimal gelöst.
-Der Server sollte die Daten an den Client senden, sobald Änderungen stattfinden und nicht der Client die Daten abfragen.
+Des Weiteren sollte beim nächsten Mal mehr Diskussionszeit für die Kommunikationsart zwischen Server und Client eingeplant werden, da dies ein zentraler Bestandteil der Anwendung ist und die Kommunikation zwischen den beiden Komponenten essentiell für das Spiel ist.
+Durch die momentane Verwendung von POST/GET-Requests ist keine bidirektionale Kommunikation möglich. Da man bei einer Mehrspieleranwendung jedoch auch vom Server Informationen erhalten möchte, ohne sie explizit abrufen zu müssen, wäre eine Kommunikation über eine andere Technologie besser geeignet gewesen. Dazu würde sich z.B. die Socket.io Schnittstelle anbieten. Dadurch kann der Server direkt Daten an den Client senden, ohne dass der Client explizit danach fragen muss.
 
 \section{Ausblick}
 
@@ -243,7 +241,7 @@ Bei eigenem Interesse besteht die Möglichkeit, die Anwendung weiterzuentwickeln
 Dazu gehört beispielsweise die Implementierung eines Chatsystems oder die Erstellung einer Animation des Würfelns.
 
 % ======== References =========
-\sloppy
-\printbibliography[notcategory=selfref]
+%\sloppy
+%\printbibliography[notcategory=selfref]
 
 \end{document}
