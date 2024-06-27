@@ -123,7 +123,7 @@ Web-Anwendung - React - Express - AWS - Docker - JavaScript - Node.js - Socket.i
 Bei der Umsetzung von CloudDice haben wir uns für eine Webanwendung entschieden, um eine breite Zugänglichkeit auf verschiedenen Geräten und Plattformen zu gewährleisten. 
 Zum Einsatz kommt die bewährte Skriptsprache JavaScript, die eine dynamische Typisierung ermöglicht und eine flexible Entwicklung unterstützt.
 
-\begin{figure}
+\begin{figure}[!ht]
     \centering
     \includegraphics[width=0.45\textwidth]{Architekturdiagramm.png}
     \caption{Architektur von CloudDice}
@@ -240,7 +240,7 @@ Eine weitere Herausforderung stellte die Ordnerstruktur dar, die während der En
 Durch das spätere Zusammenführen der Branches entstanden jedoch unklare Strukturen, auf die beim nächsten Mal geachtet werden muss.
 
 Des Weiteren sollte beim nächsten Mal mehr Diskussionszeit für die Kommunikationsart zwischen Server und Client eingeplant werden, da dies ein zentraler Bestandteil der Anwendung ist und die Kommunikation zwischen den beiden Komponenten essentiell für das Spiel ist.
-Durch die momentane Verwendung von POST/GET-Requests ist keine bidirektionale Kommunikation möglich. Da man bei einer Mehrspieleranwendung jedoch auch vom Server Informationen erhalten möchte, ohne sie explizit abrufen zu müssen, wäre eine Kommunikation über eine andere Technologie besser geeignet gewesen. Dazu würde sich z.B. die Socket.io Schnittstelle anbieten. Dadurch kann der Server direkt Daten an den Client senden, ohne dass der Client explizit danach fragen muss.
+Durch die momentane Verwendung von POST/GET-Requests ist keine bidirektionale Kommunikation möglich. Da man bei einer Mehrspieleranwendung jedoch auch vom Server Informationen erhalten möchte, ohne sie explizit abrufen zu müssen, wäre eine Kommunikation über eine andere Technologie besser geeignet gewesen. Dazu würde sich z.B. die Socket.io API anbieten. Dadurch kann der Server direkt Daten an den Client senden, ohne dass der Client explizit danach fragen muss.
 
 \section{Ausblick}
 
