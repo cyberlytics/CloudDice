@@ -82,7 +82,11 @@
 \maketitle
 
 \begin{abstract}
-CloudDice ist eine cloudbasierte Webanwendung, die das klassische Würfelspiel Kniffel in die digitale Welt überträgt. Entwickelt von einem Team der Ostbayerischen Technischen Hochschule Amberg-Weiden, ermöglicht die Anwendung Nutzern, das Spiel online auf verschiedenen Geräten und Plattformen zu spielen. Die Benutzeroberfläche wurde mit dem React-Framework und Vite als Build-Tool erstellt, um eine schnelle und effiziente Entwicklung zu gewährleisten. Auf der Serverseite kommt Node.js mit dem Express-Framework zum Einsatz, um eine skalierbare und performante Umgebung zu bieten. Die Anwendung nutzt Docker zur Containerisierung, was eine einfache Bereitstellung und Skalierbarkeit ermöglicht. Herausforderungen wie Teamkoordination und Kommunikationsmethoden zwischen Client und Server wurden bewältigt, und die Anwendung bietet trotz der zeitlichen Begrenzungen ein umfassendes Spielerlebnis. Zukünftige Erweiterungen wie ein Chatsystem und eine Animation des Würfelns sind geplant, um die Benutzererfahrung weiter zu verbessern.
+    CloudDice ist eine cloudbasierte Webanwendung, die das Würfelspiel Kniffel digitalisiert und Nutzern ermöglicht, es online auf verschiedenen Geräten zu spielen. 
+    Die Anwendung verwendet React und Vite für die Benutzeroberfläche und Node.js mit Express auf der Serverseite. 
+    Docker wird zur Containerisierung genutzt, was die Bereitstellung vereinfacht. 
+    Die Anwendung überwindet Herausforderungen wie Teamkoordination und Kommunikationsmethoden zwischen Client und Server und bietet ein umfassendes Spielerlebnis. 
+    Zukünftige Erweiterungen wie ein Chatsystem und Würfelanimationen sind geplant, um die Benutzererfahrung zu verbessern.
 \end{abstract}
 
 % A list of IEEE Computer Society appoved keywords can be obtained at
@@ -118,6 +122,12 @@ Web-Anwendung - React - Express - AWS - Docker - JavaScript - Node.js - Socket.i
 \section{Architekturentscheidung}
 Bei der Umsetzung von CloudDice haben wir uns für eine Webanwendung entschieden, um eine breite Zugänglichkeit auf verschiedenen Geräten und Plattformen zu gewährleisten. 
 Zum Einsatz kommt die bewährte Skriptsprache JavaScript, die eine dynamische Typisierung ermöglicht und eine flexible Entwicklung unterstützt.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.45\textwidth]{Architekturdiagramm.png}
+    \caption{Architektur von CloudDice}
+\end{figure}
 
 Für die Entwicklung der Benutzeroberfläche wird das React-Framework verwendet. Zusätzlich wird Vite als Build-Tool eingesetzt, das eine schnelle und effiziente Entwicklungsumgebung bietet. Vite ermöglicht ein schnelleres Hot Module Replacement (HMR), was die Entwicklungszyklen verkürzt und die Produktivität erhöht. Durch den Einsatz dieser Technologien konnten wir eine leistungsfähige und reaktionsschnelle Benutzeroberfläche entwickeln, die ein nahtloses und ansprechendes Spielerlebnis für die Benutzer von CloudDice gewährleistet.
 
