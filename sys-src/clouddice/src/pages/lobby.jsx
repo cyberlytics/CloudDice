@@ -8,19 +8,21 @@ import {
 } from "@mui/material";
 import { useLocation, useNavigate } from "react-router-dom";
 
+// Hauptkomponente für die Lobby-Seite
 function Lobby() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [players, setPlayers] = useState([]);
-  const [startingPlayer, setStartingPlayer] = useState("");
+  const [players, setPlayers] = useState([]); // Zustand zum Speichern der Spieler in der Lobby
+  const [startingPlayer, setStartingPlayer] = useState(""); // Zustand zum Speichern des Startspielers
   const {
-    host = false,
-    id: LobbyId = 0,
-    ownName = "Default",
+    host = false, // Zustand, ob der aktuelle Spieler der Host ist
+    id: LobbyId = 0, // ID der Lobby
+    ownName = "Default", // Eigenen Spielernamen
   } = location.state || {};
-  const checkLobbyStatusTimeout = useRef();
-  const playerTimeoutRef = useRef();
+  const checkLobbyStatusTimeout = useRef(); // Referenz zum Timeout für das Überprüfen des Lobby-Status
+  const playerTimeoutRef = useRef(); // Referenz zum Timeout für das Abrufen der Spielerliste
 
+  // Funktion zum Starten des Spiels
   const startGame = async () => {
     try {
       const response = await fetch(
@@ -63,6 +65,7 @@ function Lobby() {
     }
   };
 
+  // Funktion zum Abrufen der Spielernamen
   async function getPlayerNames() {
     const response = await fetch("http://localhost:3000/lobby/open-lobbies");
     const data = await response.json();
@@ -71,6 +74,7 @@ function Lobby() {
     playerTimeoutRef.current = setTimeout(getPlayerNames, 2000);
   }
 
+  // Funktion zum Überprüfen des Lobby-Status
   async function checkLobbyStatus() {
     const response = await fetch(`http://localhost:3000/lobby/open-lobbies`);
     const data = await response.json();
@@ -106,11 +110,12 @@ function Lobby() {
   useEffect(() => {
     if (count == 0) {
       getPlayerNames();
-      if (host == false) {
+      if (host === false) {
         checkLobbyStatus();
       }
     }
     count++;
+    // Aufräumen der Timeouts bei unmount
     return () => {
       if (checkLobbyStatusTimeout.current) {
         clearTimeout(checkLobbyStatusTimeout.current);

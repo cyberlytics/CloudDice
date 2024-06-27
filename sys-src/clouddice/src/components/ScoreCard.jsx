@@ -1,4 +1,3 @@
-// ScoreCard.jsx
 import {
   Table,
   TableBody,
@@ -8,7 +7,6 @@ import {
   TableRow,
   Paper,
   Button,
-  Tab,
 } from "@mui/material";
 import React, { useState, useRef, useEffect } from "react";
 
@@ -47,6 +45,7 @@ const lowerHalfCategories = [
   "Chance",
 ];
 
+// Hauptkomponente für das Ergebnisblatt
 const Scorecard = ({
   LobbyId,
   ownName,
@@ -56,6 +55,7 @@ const Scorecard = ({
   setCountWurf,
   waitingForPlayer,
 }) => {
+  // Zustände für verschiedene Aspekte des Ergebnisblatts
   const [usedCombinations, setUsedCombinations] = useState([]);
   const [upperHalfScore, setUpperHalfScore] = useState({});
   const [bonusAchieved, setBonusAchieved] = useState(false);
@@ -65,6 +65,7 @@ const Scorecard = ({
     setPossibleCombinationsForOwnPlayer,
   ] = useState(possibleCombinations);
 
+  // Referenzen für die Buttons, um deren Zustände dynamisch zu ändern
   const buttonRefs = useRef(
     scorecardCategories.reduce((acc, category) => {
       acc[category] = null;
@@ -72,6 +73,7 @@ const Scorecard = ({
     }, {})
   );
 
+  // Zustand für die Deaktivierung der Buttons
   const [isButtonDisabled, setButtonDisabled] = useState(
     scorecardCategories.reduce((acc, category) => {
       acc[category] = false;
@@ -79,6 +81,7 @@ const Scorecard = ({
     }, {})
   );
 
+  // Funktion zum Behandeln der Klicks auf die Kategorien
   function handleClickCategory(combination) {
     const url = `http://localhost:3000/lobby/${LobbyId}/select-combination`;
     const requestOptions = {
@@ -108,15 +111,16 @@ const Scorecard = ({
       });
   }
 
+  // Funktion zum Aktivieren der Buttons basierend auf den möglichen Kombinationen
   const enableButtonsBasedOnCombinations = (combinationsState) => {
-    // Zuerst setzen wir die Farbe aller Buttons auf Standard
+    // Zuerst wird die Farbe aller Buttons auf Standard gesetzt
     Object.values(buttonRefs.current).forEach((button) => {
-      button.style.backgroundColor = ""; // Standardfarbe, entfernt die grüne Farbe
+      button.style.backgroundColor = "";
       button.style.color = "";
     });
 
-    // Dann setzen wir die Farbe der Buttons, die in den möglichen Kombinationen enthalten sind
-    // und nicht in usedCombinations enthalten sind, auf Grün
+    // Dann wird die Farbe der Buttons, die in combinationsState enthalten sind
+    // und nicht in usedCombinations enthalten sind, auf Grün gesetzt
     Object.entries(combinationsState).forEach((combination) => {
       if (usedCombinations === undefined) {
         if (buttonRefs.current[combination[1].value]) {
@@ -141,7 +145,7 @@ const Scorecard = ({
               ...prevState,
               [usedCombination]: true,
             }));
-            buttonRefs.current[usedCombination].style.backgroundColor = ""; // Standardfarbe
+            buttonRefs.current[usedCombination].style.backgroundColor = "";
             buttonRefs.current[usedCombination].style.color = "";
           }
         });
@@ -149,6 +153,7 @@ const Scorecard = ({
     });
   };
 
+  // Funktion zum Abrufen der verwendeten Kombinationen
   function getUsedCombinations() {
     const url = `http://localhost:3000/lobby/${LobbyId}/player/${ownName}?properties=usedCombinations`;
 
@@ -167,6 +172,7 @@ const Scorecard = ({
       });
   }
 
+  // Funktion zum Beenden des Zugs
   function endTurn() {
     const url = `http://localhost:3000/lobby/${LobbyId}/endturn`;
     const requestOptions = {
@@ -178,7 +184,7 @@ const Scorecard = ({
     fetch(url, requestOptions)
       .then((response) => {
         if (!response.ok) {
-          throw new Error("Fehler beim Auswählen der Kombination");
+          throw new Error("Fehler beim Beenden des Zugs");
         }
         return response.json();
       })
@@ -202,6 +208,7 @@ const Scorecard = ({
       });
   }
 
+  // Funktion zum Abrufen der oberen Punktehälfte
   function getUpperHalfScore(playerName) {
     const url = `http://localhost:3000/lobby/${LobbyId}/player/${playerName}/uppersectionpoints`;
     fetch(url)
@@ -222,6 +229,7 @@ const Scorecard = ({
       });
   }
 
+  // Funktion zum Überprüfen des Bonus
   function checkForBonus(playerName) {
     const url = `http://localhost:3000/lobby/${LobbyId}/player/${playerName}`;
     fetch(url)
@@ -245,12 +253,14 @@ const Scorecard = ({
       });
   }
 
+  // Effekt zum Abrufen der verwendeten Kombinationen und zum Aktivieren der Buttons bei Änderungen der möglichen Kombinationen
   useEffect(() => {
     getUsedCombinations();
     enableButtonsBasedOnCombinations(possibleCombinations);
     setPossibleCombinationsForOwnPlayer(possibleCombinations);
   }, [possibleCombinations]);
 
+  // Effekt zum Abrufen der oberen Punktehälfte und zum Überprüfen des Bonus bei Änderungen des Wartestatus
   useEffect(() => {
     if (!players.hasOwnProperty("Spieler1") && players !== undefined) {
       Object.keys(players).forEach((playerName) => {

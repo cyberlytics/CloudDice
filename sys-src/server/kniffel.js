@@ -1,5 +1,6 @@
 const { addLobby, getLobbies, removeLobby } = require('./lobbies');
 
+// Spielerklasse für das Spiel
 class Player {
     constructor(name) {
         this.name = name;
@@ -9,10 +10,13 @@ class Player {
         this.bonusAchieved = false;
     }
 
+    // Fügt einen Wurf zum aktuellen Zug hinzu
     addRoll(roll) {
         this.currentTurn.addRoll(roll);
     }
 
+    // Beendet den Zug des Spielers und speichert die Würfelergebnisse
+    // Wenn der Spieler den Bonus erreicht hat, wird dieser ebenfalls gespeichert
     endTurn() {
         this.results = { ...this.results, ...this.currentTurn.getRollResults() };
         this.currentTurn = new Turn();
@@ -25,15 +29,18 @@ class Player {
         }
     }
 
+    // Überprüft, ob eine Kombination bereits verwendet wurde
     hasUsedCombination(combination) {
         return this.usedCombinations.hasOwnProperty(combination);
     }
 
+     // Verwendet eine Kombination und speichert die Punkte
     useCombination(combination, points) {
         this.usedCombinations[combination] = points;
         this.checkBonus();
     }
 
+    // Überprüft, ob der Bonus erreicht wurde
     checkBonus() {
         const upperSectionCombinations = ['Einser', 'Zweier', 'Dreier', 'Vierer', 'Fünfer', 'Sechser'];
         let upperSectionPoints = 0;
@@ -46,6 +53,7 @@ class Player {
         }
     }
 
+    // Berechnet die Punkte des oberen Abschnitts
     calculateUpperSectionPoints() {
         const upperSectionCombinations = ['Einser', 'Zweier', 'Dreier', 'Vierer', 'Fünfer', 'Sechser'];
         let points = 0;
@@ -55,6 +63,7 @@ class Player {
         return points;
     }
 
+    // Berechnet die Punkte des unteren Abschnitts
     calculateLowerSectionPoints() {
         const lowerSectionCombinations = ['Dreierpasch', 'Viererpasch', 'Full House', 'Kleine Straße', 'Große Straße', 'Kniffel', 'Chance', 'Bonus'];
         let points = 0;
@@ -64,16 +73,19 @@ class Player {
         return points;
     }
 
+    // Berechnet die Gesamtpunktzahl des Spielers
     calculateTotalPoints() {
         return this.calculateUpperSectionPoints() + this.calculateLowerSectionPoints();
     }
 }
 
+// Spielzug-Klasse für den aktuellen Wurf
 class Turn {
     constructor() {
         this.rolls = [];
     }
 
+    // Fügt einen Wurf hinzu, wenn weniger als drei Würfe gemacht wurden
     addRoll(roll) {
         if (this.rolls.length >= 3) {
             throw new Error('You can only roll three times per turn');
@@ -81,6 +93,7 @@ class Turn {
         this.rolls.push(roll);
     }
 
+    // Gibt die Ergebnisse des letzten Wurfs zurück
     getRollResults() {
         if (this.rolls.length === 0) {
             return {};
@@ -89,6 +102,7 @@ class Turn {
     }
 }
 
+// Funktion zur Erstellung einer neuen Lobby
 function createLobby() {
     const lobbyCode = generateLobbyCode();
     const newLobby = {
@@ -100,6 +114,7 @@ function createLobby() {
     return newLobby;
 }
 
+// Funktion zum Schließen einer Lobby
 function closeLobby(lobbyCode) {
     const lobbyIndex = getLobbies().findIndex(lobby => lobby.code === lobbyCode);
     if (lobbyIndex !== -1) {
@@ -109,6 +124,7 @@ function closeLobby(lobbyCode) {
     }
 }
 
+// Funktion zum Generieren eines zufälligen Lobby-Codes
 function generateLobbyCode() {
     let code = '';
     const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -124,6 +140,7 @@ function generateLobbyCode() {
     return code;
 }
 
+// Funktion zum Beitreten einer Lobby
 function joinLobby(lobbyCode, playerName) {
     const lobby = getLobbies().find(lobby => lobby.code === lobbyCode);
     if (!lobby) {
@@ -141,6 +158,7 @@ function joinLobby(lobbyCode, playerName) {
     return player;
 }
 
+// Funktion zum Abrufen aller offenen Lobbies
 function getOpenLobbies() {
     return getLobbies().map(lobby => {
         return {
@@ -155,6 +173,7 @@ function getOpenLobbies() {
     });
 }
 
+// Funktion zum Trennen eines Spielers von einer Lobby
 function disconnectFromLobby(lobbyCode, playerName) {
     const lobby = getLobbies().find(lobby => lobby.code === lobbyCode);
     if (!lobby) {
@@ -167,7 +186,7 @@ function disconnectFromLobby(lobbyCode, playerName) {
     lobby.players.splice(playerIndex, 1);
 }
 
-//prüft noch nicht ob spiel bereits begonnen hat
+// Funktion zum Würfeln der Würfel für einen Spieler
 function rollDice(player, reroll = [true, true, true, true, true]) {
     const lobby = getLobbies().find(lobby => lobby.players.some(p => p === player));
     if (!lobby) {
@@ -186,6 +205,7 @@ function rollDice(player, reroll = [true, true, true, true, true]) {
     return { diceResults, possibleCombinations };
 }
 
+// Funktion zur Ermittlung der möglichen Kombinationen für einen Spieler
 function getPossibleCombinations(player) {
     let diceResults = player.currentTurn.getRollResults();
     if (!Array.isArray(diceResults)) {
@@ -247,6 +267,7 @@ function getPossibleCombinations(player) {
     return combinations;
 }
 
+// Funktion zur Auswahl einer Kombination für einen Spieler
 function selectCombination(lobbyCode, playerName, combination) {
     const lobby = getLobbies().find(lobby => lobby.code === lobbyCode);
     if (!lobby) {
@@ -270,6 +291,7 @@ function selectCombination(lobbyCode, playerName, combination) {
     return { success: true, combination, points };
 }
 
+// Funktion zum Starten des Spiels in einer Lobby
 function startGame(lobbyCode) {
     const lobby = getLobbies().find(lobby => lobby.code === lobbyCode);
     if (!lobby) {
@@ -286,6 +308,7 @@ function startGame(lobbyCode) {
     return lobby.players[startingPlayerIndex];
 }
 
+// Funktion zum Beenden des Spiels in einer Lobby
 function endTurnAndSelectNextPlayer(lobbyCode) {
     const lobby = getLobbies().find(lobby => lobby.code === lobbyCode);
     if (!lobby) {
@@ -310,6 +333,7 @@ function endTurnAndSelectNextPlayer(lobbyCode) {
     return { success: true, nextPlayer: nextPlayer.name };
 }
 
+// Funktion zur Ermittlung des Gewinners in einer Lobby
 function calculateWinner(lobby) {
     let maxPoints = 0;
     let winner = null;
@@ -323,6 +347,7 @@ function calculateWinner(lobby) {
     return winner;
 }
 
+// Funktion zum Beenden des Spiels in einer Lobby
 function endGame(lobbyCode) {
   const lobby = getLobbies().find(lobby => lobby.code === lobbyCode);
   if (lobby) {
@@ -332,6 +357,7 @@ function endGame(lobbyCode) {
   }
 }
 
+// Funktion zum Zurücksetzen der Punkte und Zustände in einer Lobby
 function resetScores(lobbyCode) {
     const lobby = getLobbies().find(lobby => lobby.code === lobbyCode);
     if (!lobby) {
@@ -345,33 +371,6 @@ function resetScores(lobbyCode) {
     }
     return(startGame(lobbyCode));
 }
-
-// Beispielaufruf zur Überprüfung
-
-//const lobby = createLobby();
-//const player = joinLobby(lobby.code, 'Alice');
-//console.log(getOpenLobbies());
-//console.log(startGame(lobby.code));
-//console.log(getOpenLobbies());
-//console.log(player);
-//console.log(rollDice(player));
-//console.log(rollDice(player, [true, true, false, false, false]));
-//console.log(rollDice(player, [false, false, false, true, true]));
-//console.log(selectCombination(lobby.code, player.name, 'Zweier'));
-//console.log(player.results);
-//console.log(player.usedCombinations);
-//console.log(endTurnAndSelectNextPlayer(lobby.code));
-//console.log(rollDice(player));
-//console.log(rollDice(player, [true, true, false, false, false]));
-//console.log(rollDice(player, [false, false, false, true, true]));
-//console.log(selectCombination(lobby.code, player.name, 'Kniffel'));
-//console.log(player.results);
-//console.log(player.usedCombinations);
-//console.log(endTurnAndSelectNextPlayer(lobby.code));
-//console.log('Upper Section Points:', player.calculateUpperSectionPoints());
-//console.log('Lower Section Points:', player.calculateLowerSectionPoints());
-//console.log('Total Points:', player.calculateTotalPoints());
-//console.log(resetScores(lobby.code));
 
 
 module.exports = {

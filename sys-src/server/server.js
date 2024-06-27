@@ -37,6 +37,7 @@ app.get("/socket.io/socket.io.js", (req, res) => {
   );
 });
 
+// Socket.IO Event: Verbindung eines neuen Clients
 io.on("connection", (socket) => {
   console.log("A user connected");
 

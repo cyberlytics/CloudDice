@@ -15,6 +15,7 @@ const {
   resetScores
 } = require("./kniffel");
 
+// Endpoint zum Erstellen einer neuen Lobby
 router.post("/lobby", (req, res) => {
   try {
     const lobby = createLobby();
@@ -25,6 +26,7 @@ router.post("/lobby", (req, res) => {
   }
 });
 
+// Endpoint zum Schließen einer Lobby anhand des Lobbycodes
 router.delete("/lobby/:lobbyCode/close", (req, res) => {
   const lobbyCode = req.params.lobbyCode;
   try {
@@ -35,6 +37,7 @@ router.delete("/lobby/:lobbyCode/close", (req, res) => {
   }
 });
 
+// Endpoint zum Beitritt eines Spielers zu einer Lobby anhand des Lobbycodes und Spielername
 router.post("/lobby/:lobbyCode/join", (req, res) => {
   const lobbyCode = req.params.lobbyCode;
   const playerName = req.body.playerName;
@@ -46,6 +49,7 @@ router.post("/lobby/:lobbyCode/join", (req, res) => {
   }
 });
 
+// Endpoint zum Würfeln in einer Lobby für einen Spieler anhand des Lobbycodes und Spielername
 router.post("/lobby/:lobbyCode/roll-dice", (req, res) => {
   const lobbyCode = req.params.lobbyCode;
   const playerName = req.body.playerName;
@@ -67,6 +71,7 @@ router.post("/lobby/:lobbyCode/roll-dice", (req, res) => {
   }
 });
 
+// Endpoint zur Auswahl einer Kombination durch einen Spieler in einer Lobby
 router.post("/lobby/:lobbyCode/select-combination", (req, res) => {
   const lobbyCode = req.params.lobbyCode;
   const playerName = req.body.playerName;
@@ -79,6 +84,7 @@ router.post("/lobby/:lobbyCode/select-combination", (req, res) => {
   }
 });
 
+// Endpoint zum Abrufen aller offenen Lobbys
 router.get("/lobby/open-lobbies", (req, res) => {
   try {
     const openLobbies = getOpenLobbies();
@@ -88,6 +94,7 @@ router.get("/lobby/open-lobbies", (req, res) => {
   }
 });
 
+// Endpoint zum Abrufen von Spielerinformationen in einer Lobby
 router.get("/lobby/:lobbyCode/player/:playerName", (req, res) => {
   const lobbyCode = req.params.lobbyCode;
   const playerName = req.params.playerName;
@@ -132,6 +139,7 @@ router.get("/lobby/:lobbyCode/player/:playerName", (req, res) => {
   }
 });
 
+// Endpoint zum Trennen eines Spielers von einer Lobby
 router.delete("/lobby/:lobbyCode/players/:playerName", (req, res) => {
   try {
     disconnectFromLobby(req.params.lobbyCode, req.params.playerName);
@@ -141,7 +149,7 @@ router.delete("/lobby/:lobbyCode/players/:playerName", (req, res) => {
   }
 });
 
-
+// Endpoint zum Starten eines Spiels in einer Lobby
 router.post("/lobby/:lobbyCode/start", (req, res) => {
   const lobbyCode = req.params.lobbyCode;
   try {
@@ -152,7 +160,7 @@ router.post("/lobby/:lobbyCode/start", (req, res) => {
   }
 });
 
-
+// Endpoint zum Beenden eines Spiels in einer Lobby
 router.post("/lobby/:lobbyCode/end", (req, res) => {
   const lobbyCode = req.params.lobbyCode;
   try {
@@ -163,7 +171,7 @@ router.post("/lobby/:lobbyCode/end", (req, res) => {
   }
 });
 
-
+// Endpoint zum Zurücksetzen der Punkte in einer Lobby für ein neues Spiel
 router.post("/lobby/:lobbyCode/reset", (req, res) => {
   const lobbyCode = req.params.lobbyCode;
   try {
@@ -174,6 +182,7 @@ router.post("/lobby/:lobbyCode/reset", (req, res) => {
   }
 });
 
+// Endpoint zum Beenden des aktuellen Spielzugs und Auswahl des nächsten Spielers
 router.post("/lobby/:lobbyCode/endturn", (req, res) => {
   const lobbyCode = req.params.lobbyCode;
   try {
@@ -184,6 +193,7 @@ router.post("/lobby/:lobbyCode/endturn", (req, res) => {
   }
 });
 
+// Endpoint zum Abrufen der oberen Sektionspunkte eines Spielers in einer Lobby
 router.get("/lobby/:lobbyCode/player/:playerName/uppersectionpoints", (req, res) => {
   const lobbyCode = req.params.lobbyCode;
   const playerName = req.params.playerName;

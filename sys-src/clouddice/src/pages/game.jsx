@@ -1,13 +1,11 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import Button from "@mui/material/Button";
+import { Button, Typography, Box, Grid } from "@mui/material";
 import DiceSelection from "../components/DiceSelection";
 import Scorecard from "../components/ScoreCard";
 import AlertWaitingForNextPlayer from "../components/AlertWaitingForNextPlayer";
 
+// Kategorien für die Scorecard
 const scorecardCategories = [
   "Einser",
   "Zweier",
@@ -27,6 +25,7 @@ const scorecardCategories = [
   "Gesamtsumme",
 ];
 
+// Hauptkomponente für das Spiel
 function Game() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -37,6 +36,7 @@ function Game() {
     starting = false,
   } = location.state || {};
 
+  // Initiale Zustände und Referenzen
   const dice = [true, true, true, true, true];
   const [checked, setChecked] = useState(dice.map(() => true));
   const [diceResults, setDiceResults] = useState([0, 0, 0, 0, 0]);
@@ -47,7 +47,25 @@ function Game() {
   const checkEndTimeout = useRef();
   const [gameEnded, setGameEnded] = useState(false);
   const [countRounds, setCountRounds] = useState(1);
+  const playersRef = useRef([]);
 
+  // Initialisiere die Punktestände der Spieler
+  const [playerScores, setPlayerScores] = useState({
+    Spieler1: Object.fromEntries(
+      scorecardCategories.map((category) => [category, 0])
+    ),
+    Spieler2: Object.fromEntries(
+      scorecardCategories.map((category) => [category, 0])
+    ),
+    Spieler3: Object.fromEntries(
+      scorecardCategories.map((category) => [category, 0])
+    ),
+    Spieler4: Object.fromEntries(
+      scorecardCategories.map((category) => [category, 0])
+    ),
+  });
+
+  // Funktion zum Würfeln
   function clickWuerfeln(count_dices = [true, true, true, true, true]) {
     setCountWurf(countWurf + 1);
     if (count_dices.every((d) => !d)) {
@@ -71,6 +89,7 @@ function Game() {
     }
   }
 
+  // Funktion zum Ändern des Würfelzustands
   const handleChange = (index) => {
     setChecked((prevChecked) => {
       const newChecked = [...prevChecked];
@@ -79,6 +98,7 @@ function Game() {
     });
   };
 
+  // Funktion zum Überprüfen des Spielerstatus
   async function checkWaitingStatus() {
     const response = await fetch(`http://localhost:3000/lobby/open-lobbies`);
     const data = await response.json();
@@ -89,10 +109,10 @@ function Game() {
     } else {
       setWaitingForPlayer(true);
     }
-
     checkWaitingTimeout.current = setTimeout(checkWaitingStatus, 2000); // Alle 2 Sekunden erneut überprüfen
   }
 
+  // Funktion zum Überprüfen des Spielendes
   async function checkForGameEnd() {
     const response = await fetch(`http://localhost:3000/lobby/open-lobbies`);
     const data = await response.json();
@@ -104,15 +124,18 @@ function Game() {
     checkEndTimeout.current = setTimeout(checkForGameEnd, 2000); // Alle 2 Sekunden erneut überprüfen
   }
 
+  // Effekt zum Setzen des Wartestatus beim Start
   useEffect(() => {
     setWaitingForPlayer(!starting);
   }, [starting]);
 
+  // Effekt zum Überprüfen des Spielerstatus und des Spielendes bei der ersten Darstellung
   useEffect(() => {
     checkWaitingStatus();
     checkForGameEnd();
   }, []);
 
+  // Effekt zum Aktualisieren der Spielerpunkte und des Würfelzustands
   useEffect(() => {
     if (!playerScores.hasOwnProperty("Spieler1")) {
       Object.keys(playerScores).forEach((playerName) => {
@@ -130,6 +153,7 @@ function Game() {
     }
   }, [waitingForPlayer]);
 
+  // Effekt zum Zurücksetzen der Würfel beim neuen Wurf
   useEffect(() => {
     if (countWurf === 1) {
       setChecked([true, true, true, true, true]);
@@ -138,6 +162,7 @@ function Game() {
     }
   }, [countWurf]);
 
+  // Funktion zum Beenden des Spiels
   async function endGame() {
     const url = `http://localhost:3000/lobby/${LobbyId}/end`;
     try {
@@ -191,7 +216,7 @@ function Game() {
     return initialScores;
   };
 
-  //Da Übergabe nicht immer Fehlerfrei ist, werden hier nochmald die Player-Namen geholt
+  // Funktion zum Abrufen der Spielernamen
   async function getPlayerNames() {
     const response = await fetch("http://localhost:3000/lobby/open-lobbies");
     const data = await response.json();
@@ -202,6 +227,7 @@ function Game() {
     );
   }
 
+  // Funktion zum Abrufen der Spielerpunkte
   function getPlayerPoints(playerName) {
     const url = `http://localhost:3000/lobby/${LobbyId}/player/${playerName}?properties=usedCombinations`;
 
@@ -229,6 +255,7 @@ function Game() {
       });
   }
 
+  // Effekt zum Abrufen der Spielernamen bei der ersten Darstellung
   useEffect(() => {
     getPlayerNames();
   }, []);
