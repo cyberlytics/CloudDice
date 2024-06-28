@@ -46,7 +46,7 @@ function Game() {
   const checkWaitingTimeout = useRef();
   const checkEndTimeout = useRef();
   const [gameEnded, setGameEnded] = useState(false);
-  const [countRounds, setCountRounds] = useState(1);
+  const [countRounds, setCountRounds] = useState(0);
   const playersRef = useRef([]);
 
   // Initialisiere die Punktestände der Spieler
@@ -117,6 +117,7 @@ function Game() {
     const response = await fetch(`http://localhost:3000/lobby/open-lobbies`);
     const data = await response.json();
     const matchingLobby = data.find((lobby) => lobby.code === LobbyId);
+    console.log("Check for game ended", matchingLobby.gameEnded);
     if (matchingLobby.gameEnded) {
       endGame();
       setGameEnded(true);
@@ -173,7 +174,8 @@ function Game() {
         },
       });
       const data = await response.json();
-      if (response.ok) {
+      console.log("Endgame response", data);
+      if (data.success) {
         clearTimeout(checkWaitingTimeout.current);
         clearTimeout(checkEndTimeout.current);
         navigate("/result", {
@@ -186,24 +188,6 @@ function Game() {
       console.error("Fehler beim Beenden des Spiels:", error.message);
     }
   }
-
-  //________________________________
-  const playersRef = useRef([]);
-
-  const [playerScores, setPlayerScores] = useState({
-    Spieler1: Object.fromEntries(
-      scorecardCategories.map((category) => [category, 0])
-    ),
-    Spieler2: Object.fromEntries(
-      scorecardCategories.map((category) => [category, 0])
-    ),
-    Spieler3: Object.fromEntries(
-      scorecardCategories.map((category) => [category, 0])
-    ),
-    Spieler4: Object.fromEntries(
-      scorecardCategories.map((category) => [category, 0])
-    ),
-  });
 
   const createInitialScores = (players, categories) => {
     const initialScores = {};
