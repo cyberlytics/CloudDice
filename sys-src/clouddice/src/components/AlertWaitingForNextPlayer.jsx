@@ -18,8 +18,7 @@ function AlertWaitingForNextPlayer({ isOpen }) {
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-description"
       >
-        <Alert severity="info">Ein anderer Spieler ist gerade am Zug.</Alert> //
-        Inhalt des Dialogs
+        <Alert severity="info">Ein anderer Spieler ist gerade am Zug.</Alert>
       </Dialog>
     </div>
   );
