@@ -187,9 +187,6 @@ function Game() {
     }
   }
 
-  //________________________________
-  const playersRef = useRef([]);
-
   const [playerScores, setPlayerScores] = useState({
     Spieler1: Object.fromEntries(
       scorecardCategories.map((category) => [category, 0])
