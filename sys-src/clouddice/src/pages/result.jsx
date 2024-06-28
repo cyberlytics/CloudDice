@@ -21,10 +21,7 @@ function Result() {
     const data = await response.json();
     const matchingLobby = data.find((lobby) => lobby.code === LobbyId);
     playersRef.current = matchingLobby.players;
-  }
 
-  // Überprüft die Endpunktzahlen der Spieler
-  function checkEndresults() {
     playersRef.current.map((player) => {
       const url = `http://localhost:3000/lobby/${LobbyId}/player/${player}?properties=totalPoints`;
 
@@ -44,16 +41,18 @@ function Result() {
     });
   }
 
+  let playerScores = {};
   // Aktualisiert die Punktzahl eines Spielers
   const updateScore = (playerName, newScore) => {
     setScores((prevScores) => ({
       ...prevScores,
       [playerName]: newScore,
     }));
-    const highestScorer = Object.keys(scores).reduce((a, b) =>
+    playerScores[playerName] = newScore;
+    const highestScorer = Object.keys(playerScores).reduce((a, b) =>
       scores[a] > scores[b] ? a : b
     );
-
+    console.log(highestScorer, "Game end");
     // Aktualisieren des Gewinners
     setWinner(highestScorer);
   };
@@ -106,7 +105,6 @@ function Result() {
   // Initialisiert die Komponente
   useEffect(() => {
     getPlayerNames();
-    checkEndresults();
   }, []);
 
   // Render-Funktion der Komponente

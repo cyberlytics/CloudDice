@@ -117,8 +117,7 @@ function Game() {
     const response = await fetch(`http://localhost:3000/lobby/open-lobbies`);
     const data = await response.json();
     const matchingLobby = data.find((lobby) => lobby.code === LobbyId);
-    console.log("Check for game ended", matchingLobby.gameEnded);
-    if (matchingLobby.gameEnded) {
+    if (matchingLobby.isGameEnded) {
       endGame();
       setGameEnded(true);
     }
