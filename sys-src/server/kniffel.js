@@ -168,7 +168,7 @@ function getOpenLobbies() {
             players: lobby.players.map(player => player.name),
             isGameStarted: lobby.gameData ? lobby.gameData.started : false,
             currentPlayerIndex: lobby.gameData ? lobby.gameData.currentPlayerIndex : null,
-            gameEnded: lobby.gameEnded ? lobby.gameData.gameEnded : false
+            isGameEnded: lobby.gameData ? lobby.gameData.ended : false
         };
     });
 }
@@ -351,7 +351,9 @@ function calculateWinner(lobby) {
 function endGame(lobbyCode) {
   const lobby = getLobbies().find(lobby => lobby.code === lobbyCode);
   if (lobby) {
-    lobby.gameEnded = true;
+    lobby.gameData = {
+        ended: true
+    };
   } else {
       throw new Error('Lobby with this code does not exist');
   }
