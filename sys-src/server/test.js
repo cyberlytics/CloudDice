@@ -194,8 +194,8 @@ describe('kniffel.js-Test', () => {
         );
         const openLobbies = getOpenLobbies();
         const expectedOpenLobbies = [
-            { code: '123', playerCount: 2, isGameStarted: false, isFull: false, players: ['Player1', 'Player2' ]},
-            { code: '456', playerCount: 4, isGameStarted: false, isFull: true, players: ['Player3', 'Player4', 'Player5', 'Player6' ] }
+            { code: '123', playerCount: 2, currentPlayerIndex: null, gameEnded: false, isGameStarted: false, isFull: false, players: ['Player1', 'Player2' ]},
+            { code: '456', playerCount: 4, currentPlayerIndex: null, gameEnded: false, isGameStarted: false, isFull: true, players: ['Player3', 'Player4', 'Player5', 'Player6' ] }
         ];
         expect(openLobbies).toEqual(expectedOpenLobbies);
     });

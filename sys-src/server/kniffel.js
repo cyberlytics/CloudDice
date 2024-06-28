@@ -168,7 +168,7 @@ function getOpenLobbies() {
             players: lobby.players.map(player => player.name),
             isGameStarted: lobby.gameData ? lobby.gameData.started : false,
             currentPlayerIndex: lobby.gameData ? lobby.gameData.currentPlayerIndex : null,
-            gameEnded: lobby.gameEnded
+            gameEnded: lobby.gameEnded ? lobby.gameData.gameEnded : false
         };
     });
 }
