@@ -187,21 +187,6 @@ function Game() {
     }
   }
 
-  const [playerScores, setPlayerScores] = useState({
-    Spieler1: Object.fromEntries(
-      scorecardCategories.map((category) => [category, 0])
-    ),
-    Spieler2: Object.fromEntries(
-      scorecardCategories.map((category) => [category, 0])
-    ),
-    Spieler3: Object.fromEntries(
-      scorecardCategories.map((category) => [category, 0])
-    ),
-    Spieler4: Object.fromEntries(
-      scorecardCategories.map((category) => [category, 0])
-    ),
-  });
-
   const createInitialScores = (players, categories) => {
     const initialScores = {};
     players.forEach((player) => {
